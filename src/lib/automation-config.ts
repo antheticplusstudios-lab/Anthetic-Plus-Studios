@@ -162,9 +162,7 @@ export function receptionistPrompt(st: Settings) {
     block("Outside business hours say", st["after_hours_message"]) +
     block("Escalate to a human when", st["escalation_rules"]) +
     block("Human handoff contact", st["handoff_contact"]) +
-    "
-
-Never invent prices, availability or bookings that are not stated above." +
+    "\n\nNever invent prices, availability or bookings that are not stated above." +
     MULTILINGUAL_RULES
   );
 }
