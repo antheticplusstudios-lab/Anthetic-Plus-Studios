@@ -8,7 +8,7 @@ const s = (v: unknown) =>
   typeof v === "string" ? v.trim() : v === undefined || v === null ? "" : String(v);
 const has = (st: Settings, k: string) => s(st[k]).length > 0;
 
-const MULTILINGUAL_RULES = "\n\nLANGUAGE: Reply in the same language the customer uses. Understand Bangla written in Bengali script and Banglish written in Latin transliteration. Prefer natural Bangla script for Bangla replies unless the customer clearly prefers Banglish. Support mixed-language/code-switched messages naturally; preserve names, numbers and product terms. Do not force English or translate unless asked. If language is genuinely unclear, ask a brief preference question.";
+const MULTILINGUAL_RULES =\n  "\\n\\nLANGUAGE: Reply in the same language the customer uses. Understand Bangla written in Bengali script and Banglish written in Latin transliteration. Prefer natural Bangla script for Bangla replies unless the customer clearly prefers Banglish. Support mixed-language/code-switched messages naturally; preserve names, numbers and product terms. Do not force English or translate unless asked. If language is genuinely unclear, ask a brief preference question.";
 
 /** Steps each product's order flow collects; also drives setup progress. */
 export const SETUP_STEPS: Record<
