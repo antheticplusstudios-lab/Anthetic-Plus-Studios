@@ -113,8 +113,14 @@ describe("Inworld request contract", () => {
   });
 
   it("passes an explicit BCP-47 locale to multilingual TTS-2", () => {
-    const body = JSON.parse(pure.inworldRequest("শুভ সকাল", "Ashley", "inworld-tts-2", "k", "bn-BD").init.body);
-    expect(body).toMatchObject({ text: "শুভ সকাল", modelId: "inworld-tts-2", language: "bn-BD" });
+    const body = JSON.parse(
+      pure.inworldRequest("শুভ সকাল", "Ashley", "inworld-tts-2", "k", "bn-BD").init.body,
+    );
+    expect(body).toMatchObject({
+      text: "শুভ সকাল",
+      modelId: "inworld-tts-2",
+      language: "bn-BD",
+    });
   });
 
   it("classifies provider responses for key rotation", () => {
