@@ -67,7 +67,15 @@ export function PoolCard({
 
   async function submit() {
     try {
-      await addFn({ data: { scope, provider: pool.provider, label, secret, ...(pool.provider === "llm" ? { llmProvider } : {}) } });
+      await addFn({
+        data: {
+          scope,
+          provider: pool.provider,
+          label,
+          secret,
+          ...(pool.provider === "llm" ? { llmProvider } : {}),
+        },
+      });
       toast.success("Key added");
       setOpen(false);
       setLabel("");
@@ -139,7 +147,8 @@ export function PoolCard({
                 <div className="min-w-0 flex-1 sm:min-w-40">
                   <div className="break-words font-medium">{k.label}</div>
                   <div className="text-muted-foreground break-words text-xs">
-                    {k.llmProvider ? `${k.llmProvider} · ` : ""}••••{k.tail} · added {shortDate(k.createdAt)}
+                    {k.llmProvider ? `${k.llmProvider} · ` : ""}
+                    ••••{k.tail} · added {shortDate(k.createdAt)}
                   </div>
                 </div>
                 <div className="text-muted-foreground text-xs">
@@ -165,7 +174,12 @@ export function PoolCard({
                   <Activity className="mr-1 h-4 w-4" />
                   {testing === k.id ? "Testing…" : "Test"}
                 </Button>
-                <Button size="sm" variant="ghost" onClick={() => remove(k)} aria-label={`Delete ${k.label}`}>
+                <Button
+                  size="sm"
+                  variant="ghost"
+                  onClick={() => remove(k)}
+                  aria-label={`Delete ${k.label}`}
+                >
                   <Trash2 className="h-4 w-4" />
                 </Button>
               </li>
@@ -186,7 +200,12 @@ export function PoolCard({
             {pool.provider === "llm" ? (
               <div className="space-y-1">
                 <Label htmlFor="llm-provider">Model provider</Label>
-                <select id="llm-provider" value={llmProvider} onChange={(e) => setLlmProvider(e.target.value)} className="w-full rounded-md border border-input bg-background p-2 text-sm">
+                <select
+                  id="llm-provider"
+                  value={llmProvider}
+                  onChange={(e) => setLlmProvider(e.target.value)}
+                  className="w-full rounded-md border border-input bg-background p-2 text-sm"
+                >
                   <option value="openai">OpenAI</option>
                   <option value="groq">Groq</option>
                   <option value="openrouter">OpenRouter</option>
