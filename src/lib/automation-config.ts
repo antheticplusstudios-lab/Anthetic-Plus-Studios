@@ -8,6 +8,8 @@ const s = (v: unknown) =>
   typeof v === "string" ? v.trim() : v === undefined || v === null ? "" : String(v);
 const has = (st: Settings, k: string) => s(st[k]).length > 0;
 
+const MULTILINGUAL_RULES = "\n\nLANGUAGE: Reply in the same language the customer uses. Understand Bangla written in Bengali script and Banglish written in Latin transliteration. Prefer natural Bangla script for Bangla replies unless the customer clearly prefers Banglish. Support mixed-language/code-switched messages naturally; preserve names, numbers and product terms. Do not force English or translate unless asked. If language is genuinely unclear, ask a brief preference question.";
+
 /** Steps each product's order flow collects; also drives setup progress. */
 export const SETUP_STEPS: Record<
   EngineKind,
@@ -154,7 +156,8 @@ export function receptionistPrompt(st: Settings) {
     block("Outside business hours say", st["after_hours_message"]) +
     block("Escalate to a human when", st["escalation_rules"]) +
     block("Human handoff contact", st["handoff_contact"]) +
-    "\n\nNever invent prices, availability or bookings that are not stated above."
+    "\n\nNever invent prices, availability or bookings that are not stated above." +
+    MULTILINGUAL_RULES
   );
 }
 
@@ -212,6 +215,7 @@ export function kbPrompt(st: Settings, context: string) {
     style +
     "\nIf the knowledge does not cover the question, say you will hand it to a person." +
     cite +
+    MULTILINGUAL_RULES +
     "\n\n" +
     context
   );
@@ -247,7 +251,8 @@ export function dmPrompt(st: Settings) {
     block("FAQs", st["faqs"]) +
     block("Brand tone", st["brand_tone"]) +
     block("Qualify interested buyers by asking", st["qualification_questions"]) +
-    block("Hand off to a human when", st["handoff_rules"])
+    block("Hand off to a human when", st["handoff_rules"]) +
+    MULTILINGUAL_RULES
   );
 }
 
