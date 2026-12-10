@@ -53,22 +53,22 @@ const TITLES: Record<PoolScope, { title: string; tagline: string }> = {
   ai_receptionist: {
     title: "AI Receptionist",
     tagline:
-      "Own isolated language-model and Inworld voice pools for multilingual text and spoken conversations.",
+      "Own isolated language-model keys for AI responses; phone transport uses the connected Twilio account.",
   },
   workflow_automation: {
     title: "AI Customer Support Agent",
     tagline:
-      "Uses isolated language-model and Inworld voice pools for multilingual text and spoken support.",
+      "Uses its own isolated language-model key pool for knowledge-grounded support responses.",
   },
   ai_sales_agent: {
     title: "AI Lead Capture & Qualifier",
     tagline:
-      "Uses isolated language-model and Inworld voice pools for conversational lead qualification and spoken follow-up.",
+      "Uses its own isolated language-model pool for conversational lead qualification; deterministic scoring remains independent.",
   },
   message_ai: {
     title: "Social & Messaging AI",
     tagline:
-      "Uses isolated language-model and Inworld voice pools for multilingual messaging and voice-enabled conversations.",
+      "Uses its own isolated language-model pool alongside the client's connected messaging channels.",
   },
   website_assistant: {
     title: "Website Assistant",
