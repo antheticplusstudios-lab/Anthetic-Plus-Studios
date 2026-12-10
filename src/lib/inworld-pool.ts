@@ -3,13 +3,19 @@ import type { AttemptResult } from "./key-pool";
 import { classifyStatus } from "./key-pool";
 
 export const INWORLD_TTS_URL = "https://api.inworld.ai/tts/v1/voice";
-export const INWORLD_DEFAULT_MODEL = "inworld-tts-1";
+export const INWORLD_DEFAULT_MODEL = "inworld-tts-2";
 export const INWORLD_DEFAULT_VOICE = "Ashley";
 /** Inworld rejects any single request longer than 2,000 characters. Stay safely under it. */
 export const INWORLD_MAX_CHARS = 2000;
 export const INWORLD_CHUNK_CHARS = 1900;
 
-export function inworldRequest(text: string, voiceId: string, model: string, key: string) {
+export function inworldRequest(
+  text: string,
+  voiceId: string,
+  model: string,
+  key: string,
+  language?: string,
+) {
   return {
     url: INWORLD_TTS_URL,
     init: {
@@ -19,6 +25,7 @@ export function inworldRequest(text: string, voiceId: string, model: string, key
         text,
         voiceId: voiceId || INWORLD_DEFAULT_VOICE,
         modelId: model || INWORLD_DEFAULT_MODEL,
+        ...(language ? { language } : {}),
         audioConfig: { audioEncoding: "MP3" },
       }),
     },
