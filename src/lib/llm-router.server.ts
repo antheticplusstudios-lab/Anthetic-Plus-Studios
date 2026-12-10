@@ -64,6 +64,7 @@ const AUTOMATION_SCOPE: Record<string, string> = {
   kb_support: "workflow_automation",
   lead_capture: "ai_sales_agent",
   messaging_ai: "message_ai",
+  website_assistant: "website_assistant",
 };
 
 async function loadKeys(o: Opts, admin: Admin): Promise<ApiKeyRow[]> {
