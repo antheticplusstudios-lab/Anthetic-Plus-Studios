@@ -165,8 +165,8 @@ function About() {
             <SectionHead
               title={t("Let's talk about your business.", "চলুন আপনার ব্যবসা নিয়ে কথা বলি।")}
               lead={t(
-                "We reply to every message personally, usually within one business day.",
-                "আমরা প্রতিটি মেসেজের ব্যক্তিগতভাবে উত্তর দিই, সাধারণত এক কর্মদিবসের মধ্যে।",
+                "We review every message personally and respond as soon as possible.",
+                "আমরা প্রতিটি মেসেজ ব্যক্তিগতভাবে পর্যালোচনা করি এবং যত দ্রুত সম্ভব উত্তর দিই।",
               )}
             />
             <div className="flex flex-wrap gap-3">
