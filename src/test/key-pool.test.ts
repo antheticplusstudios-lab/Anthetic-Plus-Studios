@@ -100,9 +100,7 @@ describe("automation suite", () => {
       { provider: "llm", label: "Language model API keys", maxKeys: 10 },
       { provider: "inworld", label: "Inworld voice API keys", maxKeys: 10 },
     ];
-    expect(AUTOMATION_SUITE.find((a) => a.scope === "message_ai")!.pools).toEqual(
-      expectedPools,
-    );
+    expect(AUTOMATION_SUITE.find((a) => a.scope === "message_ai")!.pools).toEqual(expectedPools);
     expect(AUTOMATION_SUITE.find((a) => a.scope === "ai_sales_agent")!.pools).toEqual(
       expectedPools,
     );
