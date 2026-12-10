@@ -142,10 +142,12 @@ export function automationBadge(kind: EngineKind, state: DeploymentState) {
 
 function block(title: string, v: unknown) {
   const t = s(v);
-  return t ? `
+  return t
+    ? `
 
 ${title}:
-${t}` : "";
+${t}`
+    : "";
 }
 
 export function receptionistPrompt(st: Settings) {
@@ -215,8 +217,10 @@ export function kbPrompt(st: Settings, context: string) {
     s(st["citation_mode"]) === "none"
       ? ""
       : "\nCite sources inline as [1], [2] matching the numbered knowledge.";
-  const style = s(st["answer_style"]) ? `
-Answer style: ${s(st["answer_style"])}.` : "";
+  const style = s(st["answer_style"])
+    ? `
+Answer style: ${s(st["answer_style"])}.`
+    : "";
   return (
     (s(st["system_prompt"]) || "Answer ONLY from the provided knowledge.") +
     style +
