@@ -64,7 +64,9 @@ export function orderKeys<K extends PoolKey>(
     return allowed.sort(
       (a, b) =>
         (members.get(a.provider_key)!.priority ?? 100) -
-          (members.get(b.provider_key)!.priority ?? 100) || a.priority - b.priority,
+          (members.get(b.provider_key)!.priority ?? 100) ||
+        a.request_count - b.request_count ||
+        a.priority - b.priority,
     );
   }
   if (pool.strategy === "balanced") {
