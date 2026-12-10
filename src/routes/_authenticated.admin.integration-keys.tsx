@@ -16,7 +16,7 @@ export const Route = createFileRoute("/_authenticated/admin/integration-keys")({
       { title: "Integration Keys — Autumic Control Center" },
       {
         name: "description",
-        content: "Add and rotate Inworld, Twilio, Resend and AI keys for every automation.",
+        content: "Manage isolated language-model pools for every automation and voice keys for the Website Assistant.",
       },
       { property: "og:title", content: "Integration Keys" },
       {
