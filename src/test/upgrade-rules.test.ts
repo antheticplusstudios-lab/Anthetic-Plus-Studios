@@ -179,9 +179,7 @@ describe("automation capability catalog", () => {
   });
 
   it("advertises isolated LLM pools only for automations that call a model", () => {
-    const llmPool = [
-      { provider: "llm", label: "Language model API keys", maxKeys: 10 },
-    ];
+    const llmPool = [{ provider: "llm", label: "Language model API keys", maxKeys: 10 }];
     expect(automationBySlug("ai-receptionist")?.pools).toEqual(llmPool);
     expect(automationBySlug("workflow-automation")?.pools).toEqual(llmPool);
     expect(automationBySlug("message-ai")?.pools).toEqual(llmPool);
