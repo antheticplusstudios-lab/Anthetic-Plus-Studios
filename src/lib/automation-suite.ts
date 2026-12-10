@@ -188,6 +188,7 @@ export const AUTOMATION_SUITE: AutomationDef[] = [
 ];
 
 export const WEBSITE_ASSISTANT_POOLS = [
+  { provider: "llm" as const, label: "Language model API keys", maxKeys: 10 },
   { provider: "inworld" as const, label: "Inworld voice keys", maxKeys: 5 },
 ];
 
