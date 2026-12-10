@@ -20,8 +20,8 @@ const PROVIDER_HINTS: Record<PoolProvider, { hint: string; placeholder: string }
     placeholder: "Inworld API key",
   },
   llm: {
-    hint: "AI model keys power thinking and text. OpenAI-style keys work; rotation switches keys automatically on limits.",
-    placeholder: "sk-...",
+    hint: "Add keys from OpenAI, Groq, OpenRouter or Anthropic. Each automation rotates only its own keys and fails over when a provider is rate-limited.",
+    placeholder: "Provider API key",
   },
   resend: {
     hint: "Resend keys send email. Each platform keeps its own sending identity.",
@@ -52,12 +52,11 @@ function poolsFor(scope: PoolScope) {
 const TITLES: Record<PoolScope, { title: string; tagline: string }> = {
   ai_receptionist: {
     title: "AI Receptionist",
-    tagline:
-      "Telephone speech uses the connected Twilio line. Inworld voice keys are reserved for the website assistant.",
+    tagline: "Phone speech uses the connected Twilio line. Language-model keys are managed in this automation's isolated pool.",
   },
   workflow_automation: {
     title: "AI Customer Support Agent",
-    tagline: "Uses central AI infrastructure; no separate per-automation API key is required.",
+    tagline: "Uses its own isolated language-model key pool and the client's connected services.",
   },
   ai_sales_agent: {
     title: "AI Lead Capture & Qualifier",
@@ -66,8 +65,7 @@ const TITLES: Record<PoolScope, { title: string; tagline: string }> = {
   },
   message_ai: {
     title: "Social & Messaging AI",
-    tagline:
-      "Uses central AI infrastructure and the client's Meta channel connection; no Twilio key pool is used.",
+    tagline: "Uses its own isolated language-model key pool and the client's Meta channel connection.",
   },
   website_assistant: {
     title: "Website Assistant",
@@ -98,6 +96,7 @@ export const KEY_POOL_VIEW_FIELDS = [
 export type KeyPoolView = {
   id: string;
   provider: string;
+  llmProvider: string | null;
   label: string;
   /** last 4 characters only — the secret itself never leaves the server */
   tail: string;
@@ -111,6 +110,7 @@ export type KeyPoolView = {
 export function toKeyPoolView(row: {
   id: string;
   provider?: string;
+  llm_provider?: string | null;
   label: string;
   key_ciphertext: string;
   enabled: boolean;
@@ -127,6 +127,7 @@ export function toKeyPoolView(row: {
   return {
     id: row.id,
     provider: row.provider ?? "",
+    llmProvider: row.llm_provider ?? null,
     label: row.label,
     tail,
     enabled: row.enabled,
