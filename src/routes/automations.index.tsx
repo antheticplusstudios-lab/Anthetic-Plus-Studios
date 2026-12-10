@@ -22,6 +22,7 @@ export const Route = createFileRoute("/automations/")({
           "Practical AI automation for customer communication, sales and repetitive business workflows.",
       },
       { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
     ],
   }),
   component: AutomationsPage,
@@ -34,24 +35,31 @@ function AutomationsPage() {
       <SiteHeader />
       <main className="px-4 py-16 sm:px-6 sm:py-24">
         <div className="mx-auto max-w-7xl">
-          <p className="text-sm font-bold uppercase tracking-wide text-primary">
-            {t("Automation solutions", "অটোমেশন সমাধান")}
-          </p>
-          <h1 className="mt-3 max-w-3xl text-4xl font-semibold tracking-tight sm:text-6xl">
-            {t(
-              "Four focused systems. Built around real business work.",
-              "চারটি নির্দিষ্ট সিস্টেম। বাস্তব ব্যবসার কাজকে ঘিরে তৈরি।",
-            )}
-          </h1>
-          <p className="mt-5 max-w-2xl text-lg leading-8 text-muted-foreground">
-            {t(
-              "Explore the automation systems available through Autumic. Each can be configured to your business and combined with custom workflows when needed.",
-              "Autumic-এর অটোমেশন সিস্টেমগুলো দেখুন। প্রতিটি আপনার ব্যবসার জন্য কনফিগার করা এবং প্রয়োজনে কাস্টম ওয়ার্কফ্লোর সঙ্গে যুক্ত করা যায়।",
-            )}
-          </p>
-          <div className="mt-12 grid gap-5 md:grid-cols-2">
-            {automations.map((item) => (
-              <article key={item.slug} className="surface-card flex h-full flex-col p-6 sm:p-8">
+          <header className="grid gap-6 border-b border-border pb-9 md:grid-cols-[minmax(0,1.15fr)_minmax(18rem,.85fr)] md:items-end md:gap-10">
+            <div>
+              <p className="text-sm font-bold uppercase tracking-wide text-primary">
+                {t("Automation solutions", "অটোমেশন সমাধান")}
+              </p>
+              <h1 className="mt-3 max-w-3xl text-4xl font-semibold sm:text-6xl">
+                {t(
+                  "Four focused systems. Built around real business work.",
+                  "চারটি নির্দিষ্ট সিস্টেম। বাস্তব ব্যবসার কাজকে ঘিরে তৈরি।",
+                )}
+              </h1>
+            </div>
+            <p className="max-w-xl text-base leading-8 text-muted-foreground md:pb-1 md:text-lg">
+              {t(
+                "Explore the automation systems available through Autumic. Each can be configured to your business and combined with custom workflows when needed.",
+                "Autumic-এর অটোমেশন সিস্টেমগুলো দেখুন। প্রতিটি আপনার ব্যবসার জন্য কনফিগার করা এবং প্রয়োজনে কাস্টম ওয়ার্কফ্লোর সঙ্গে যুক্ত করা যায়।",
+              )}
+            </p>
+          </header>
+          <div className="mt-9 grid gap-4 md:grid-cols-12">
+            {automations.map((item, index) => (
+              <article
+                key={item.slug}
+                className={`surface-card flex h-full flex-col p-6 sm:p-8 ${index === 0 || index === 3 ? "md:col-span-7" : "md:col-span-5"}`}
+              >
                 <div className="flex items-center justify-between gap-4">
                   <span className="grid size-12 place-items-center rounded-2xl border border-border bg-muted">
                     <item.icon className="size-5" />

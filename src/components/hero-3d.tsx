@@ -12,7 +12,9 @@ const Hero3DScene = lazy(() => import("./hero-3d-scene"));
 export function Hero3D({ className }: { className?: string }) {
   const [enabled, setEnabled] = useState(false);
   useEffect(() => {
-    const mq = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const mq = window.matchMedia(
+      "(prefers-reduced-motion: reduce), (prefers-reduced-data: reduce), (max-width: 640px)",
+    );
     const update = () => setEnabled(!mq.matches);
     update();
     mq.addEventListener("change", update);

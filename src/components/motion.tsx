@@ -16,9 +16,9 @@ export function PageTransition({ children }: { children: ReactNode }) {
     <motion.div
       key={pathname}
       className="route-entrance"
-      initial={reduced ? false : { opacity: 0.92 }}
+      initial={reduced ? false : { opacity: 0.82 }}
       animate={{ opacity: 1 }}
-      transition={{ duration: reduced ? 0 : 0.35, ease: glide }}
+      transition={{ duration: reduced ? 0 : 0.46, ease: glide }}
     >
       {children}
     </motion.div>
@@ -38,7 +38,7 @@ export function Entrance({
   return (
     <motion.div
       className={className}
-      initial={reduced ? false : { opacity: 1, y: 16 }}
+      initial={reduced ? false : { opacity: 0, y: 14 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.65, delay, ease: glide }}
     >
@@ -65,7 +65,7 @@ export function Reveal({
   return (
     <motion.div
       className={className}
-      initial={{ opacity: 1, y }}
+      initial={{ opacity: 0, y }}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once, margin: "-80px" }}
       transition={{ duration: 0.7, delay, ease: glide }}
@@ -81,7 +81,7 @@ export const stagger: Variants = {
 };
 
 export const riseItem: Variants = {
-  hidden: { opacity: 1, y: 18 },
+  hidden: { opacity: 0, y: 18 },
   show: { opacity: 1, y: 0, transition: { duration: 0.55, ease: glide } },
 };
 
@@ -118,9 +118,9 @@ export function LiftCard({ children, className }: { children: ReactNode; classNa
   return (
     <motion.div
       className={className}
-      whileHover={{ y: -6, scale: 1.012 }}
-      whileTap={{ scale: 0.995 }}
-      transition={{ type: "spring", stiffness: 320, damping: 26, mass: 0.6 }}
+      whileHover={{ y: -3, scale: 1.006 }}
+      whileTap={{ scale: 0.992 }}
+      transition={{ type: "spring", stiffness: 260, damping: 30, mass: 0.7 }}
     >
       {children}
     </motion.div>

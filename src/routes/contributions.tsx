@@ -11,7 +11,12 @@ export const Route = createFileRoute("/contributions")({
       { title: "Contributions of Autumic — Build To Automate" },
       { name: "description", content: "Meet the people and contributors helping build Autumic." },
       { property: "og:title", content: "Contributions of Autumic" },
+      {
+        property: "og:description",
+        content: "Meet the people contributing their time, ideas, and expertise to build Autumic.",
+      },
       { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
     ],
   }),
   component: ContributionsPage,

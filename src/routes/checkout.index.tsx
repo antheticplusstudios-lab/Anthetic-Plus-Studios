@@ -14,6 +14,12 @@ export const Route = createFileRoute("/checkout/")({
         content: "Talk to Autumic about a custom AI automation package for your business.",
       },
       { property: "og:title", content: "Custom Automation Proposals — Autumic" },
+      {
+        property: "og:description",
+        content: "Talk with Autumic about a custom AI automation package shaped for your business.",
+      },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
     ],
   }),
   component: CheckoutPage,
@@ -24,7 +30,7 @@ function CheckoutPage() {
   return (
     <div className="min-h-screen bg-background">
       <SiteHeader />
-      <main className="container-page grid min-h-[65vh] items-center gap-10 py-20 lg:grid-cols-[1.1fr_.9fr]">
+      <main className="container-page grid min-h-[65vh] items-center gap-12 py-16 sm:py-20 lg:grid-cols-[minmax(0,1.2fr)_minmax(18rem,.8fr)] lg:gap-16">
         <section>
           <span className="eyebrow">{t("Custom packages", "কাস্টম প্যাকেজ")}</span>
           <h1 className="h-display mt-5">
@@ -45,7 +51,7 @@ function CheckoutPage() {
             </Link>
           </Button>
         </section>
-        <aside className="surface-card space-y-5 p-7">
+        <aside className="surface-card space-y-5 p-7 sm:p-8 lg:mt-10">
           <h2 className="text-xl font-semibold">
             {t("Talk to Autumic", "Autumic-এর সঙ্গে কথা বলুন")}
           </h2>
