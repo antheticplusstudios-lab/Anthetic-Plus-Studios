@@ -76,9 +76,7 @@ describe("automation suite", () => {
     expect(AUTOMATION_SUITE).toHaveLength(4);
     expect(RECEPTIONIST_SERVICES).toHaveLength(6);
     const rec = AUTOMATION_SUITE[0]!;
-    expect(rec.pools).toEqual([
-      { provider: "llm", label: "Language model API keys", maxKeys: 10 },
-    ]);
+    expect(rec.pools).toEqual([{ provider: "llm", label: "Language model API keys", maxKeys: 10 }]);
   });
   it("maps the admin suite to executable products with independent LLM pools", () => {
     expect(AUTOMATION_SUITE.map((a) => a.scope)).toEqual([
