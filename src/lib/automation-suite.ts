@@ -63,7 +63,10 @@ export const AUTOMATION_SUITE: AutomationDef[] = [
     tagline:
       "Handles inbound phone conversations, configured FAQs, appointment checks and staff escalation.",
     services: RECEPTIONIST_SERVICES,
-    pools: [{ provider: "llm", label: "Language model API keys", maxKeys: 10 }],
+    pools: [
+      { provider: "llm", label: "Language model API keys", maxKeys: 10 },
+      { provider: "inworld", label: "Inworld voice API keys", maxKeys: 10 },
+    ],
   },
   {
     // The database scope is retained for backwards compatibility; this is the kb_support engine.
@@ -99,7 +102,10 @@ export const AUTOMATION_SUITE: AutomationDef[] = [
         summary: "Keep support conversation and message history for follow-up.",
       },
     ],
-    pools: [{ provider: "llm", label: "Language model API keys", maxKeys: 10 }],
+    pools: [
+      { provider: "llm", label: "Language model API keys", maxKeys: 10 },
+      { provider: "inworld", label: "Inworld voice API keys", maxKeys: 10 },
+    ],
   },
   {
     // The database scope is retained for backwards compatibility; this is the lead_capture engine.
@@ -143,8 +149,11 @@ export const AUTOMATION_SUITE: AutomationDef[] = [
         summary: "POST lead.created events to the client's configured webhook URL.",
       },
     ],
-    // Lead scoring currently uses deterministic rules, not an LLM call or a per-scope API key.
-    pools: [],
+    // Conversational lead qualification has isolated LLM and optional spoken-response credentials.
+    pools: [
+      { provider: "llm", label: "Language model API keys", maxKeys: 10 },
+      { provider: "inworld", label: "Inworld voice API keys", maxKeys: 10 },
+    ],
   },
   {
     // The database scope is retained for backwards compatibility; this is the messaging_ai engine.
@@ -189,7 +198,7 @@ export const AUTOMATION_SUITE: AutomationDef[] = [
 
 export const WEBSITE_ASSISTANT_POOLS = [
   { provider: "llm" as const, label: "Language model API keys", maxKeys: 10 },
-  { provider: "inworld" as const, label: "Inworld voice keys", maxKeys: 5 },
+  { provider: "inworld" as const, label: "Inworld voice API keys", maxKeys: 10 },
 ];
 
 export function automationBySlug(slug: string) {
