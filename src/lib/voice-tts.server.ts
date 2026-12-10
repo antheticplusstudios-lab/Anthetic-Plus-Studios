@@ -46,7 +46,7 @@ const inworldProvider: TTSProvider = {
       text: input.text,
       voiceId: input.voiceId,
       model: input.model,
-      language: input.language,
+      ...(input.language ? { language: input.language } : {}),
       ...(input.signal ? { signal: input.signal } : {}),
     });
     return new Response(audio, { headers: { "content-type": "audio/mpeg" } });
