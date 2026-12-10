@@ -204,12 +204,12 @@ export async function routeChat(
 ): Promise<RouteResult | null> {
   const data = await loadKeys(o, admin);
   const now = Date.now();
-  const keys = orderKeys(
-    data.filter(
-      (k) => !k.cooldown_until || new Date(k.cooldown_until).getTime() < now,
-    ) as unknown as PoolKey[],
-    data.some((k) => k.source === "db2") ? null : o.pool ?? null,
+  const eligible = data.filter(
+    (k) => !k.cooldown_until || new Date(k.cooldown_until).getTime() < now,
   );
+  const keys = data.some((k) => k.source === "db2")
+    ? [...eligible].sort((a, b) => a.request_count - b.request_count || a.priority - b.priority)
+    : orderKeys(eligible as unknown as PoolKey[], o.pool ?? null);
 
   for (const k of keys) {
     const provider = String(k.provider_key);
