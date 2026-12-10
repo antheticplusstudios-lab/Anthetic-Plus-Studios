@@ -191,8 +191,11 @@ export const AUTOMATION_SUITE: AutomationDef[] = [
           "Escalate configured messages and assign the conversation to the client's Round Robin team.",
       },
     ],
-    // Messaging uses Meta's Graph API directly; its LLM credentials are isolated per automation.
-    pools: [{ provider: "llm", label: "Language model API keys", maxKeys: 10 }],
+    // Messaging uses Meta's Graph API directly and has isolated text + optional voice pools.
+    pools: [
+      { provider: "llm", label: "Language model API keys", maxKeys: 10 },
+      { provider: "inworld", label: "Inworld voice API keys", maxKeys: 10 },
+    ],
   },
 ];
 
