@@ -30,6 +30,7 @@ export const Route = createFileRoute("/docs")({
 type Doc = { id: string; en: [string, string[]]; bn: [string, string[]]; code?: string };
 
 const EMBED = `<script src="https://YOUR-AUTUMIC-HOST/assistant.js" data-site-id="YOUR_SITE_ID" defer></script>`;
+const AUTOMATION_EMBED = `<script src="https://YOUR-AUTUMIC-HOST/widget.js" data-client-id="YOUR_CLIENT_ID" data-automation-id="YOUR_AUTOMATION_ID" data-token="GENERATED_WIDGET_TOKEN" defer></script>`;
 
 const DOCS: Doc[] = [
   {
@@ -88,34 +89,52 @@ const DOCS: Doc[] = [
   {
     id: "installation",
     en: [
-      "Installing on your website",
+      "Installing the Website Assistant",
       [
-        "After activation we provision your site ID and bind it to your domain. Paste the single script tag before the closing </body> tag of your site.",
-        "Copy the exact snippet from your dashboard — it contains your real site ID (and site key when one is required).",
+        "After enabling the Website Assistant, copy its site ID and any required site key from Website Assistant settings. This assistant.js script is separate from customer automation widgets.",
+        "Paste the exact snippet from your dashboard before the closing </body> tag. Do not reuse a customer automation token here.",
       ],
     ],
     bn: [
-      "ওয়েবসাইটে ইনস্টল করা",
+      "Website Assistant ইনস্টল করা",
       [
-        "চালু হওয়ার পর আমরা আপনার সাইট আইডি তৈরি করে আপনার ডোমেইনে যুক্ত করি। সাইটের </body> ট্যাগের আগে একটি মাত্র স্ক্রিপ্ট ট্যাগ বসান।",
-        "আপনার ড্যাশবোর্ড থেকে হুবহু স্নিপেটটি কপি করুন — এতে আপনার আসল সাইট আইডি (প্রয়োজনে সাইট কী) থাকে।",
+        "Website Assistant চালু করার পর সেটিংস থেকে সাইট আইডি এবং প্রয়োজন হলে সাইট কী কপি করুন। এই assistant.js স্ক্রিপ্টটি গ্রাহকের অটোমেশন উইজেট থেকে আলাদা।",
+        "ড্যাশবোর্ডের হুবহু স্নিপেটটি </body> ট্যাগের আগে বসান। এখানে গ্রাহক অটোমেশনের টোকেন ব্যবহার করবেন না।",
       ],
     ],
     code: EMBED,
+  },
+  {
+    id: "automation-installation",
+    en: [
+      "Installing a customer automation widget",
+      [
+        "Use this for AI Receptionist, Customer Support, Lead Capture or Social & Messaging AI. It uses widget.js and is separate from the Website Assistant script.",
+        "Open the automation's Installation panel in your dashboard, generate a fresh token, and copy the exact script. Install one generated snippet per automation on its approved domain; never share the token publicly.",
+      ],
+    ],
+    bn: [
+      "গ্রাহক অটোমেশন উইজেট ইনস্টল করা",
+      [
+        "AI Receptionist, Customer Support, Lead Capture বা Social & Messaging AI-এর জন্য এটি ব্যবহার করুন। এটি widget.js ব্যবহার করে এবং Website Assistant স্ক্রিপ্ট থেকে আলাদা।",
+        "ড্যাশবোর্ডে অটোমেশনের Installation প্যানেল খুলে নতুন টোকেন তৈরি করে হুবহু স্ক্রিপ্ট কপি করুন। অনুমোদিত ডোমেইনে প্রতিটি অটোমেশনের জন্য আলাদা স্নিপেট বসান; টোকেন প্রকাশ্যে শেয়ার করবেন না।",
+      ],
+    ],
+    code: AUTOMATION_EMBED,
   },
   {
     id: "domain-lock",
     en: [
       "Domain lock & isolation",
       [
-        "One client ID is bound to one domain. The widget only loads on that origin and refuses to run anywhere else.",
+        "Each automation installation token is bound to one client automation and its approved domain. Requests from other origins are rejected. Website Assistant site IDs and keys are separate credentials.",
         "Your conversations, leads and billing records are isolated per account and are never shared with another client.",
       ],
     ],
     bn: [
       "ডোমেইন লক ও আইসোলেশন",
       [
-        "একটি ক্লায়েন্ট আইডি একটি ডোমেইনে আবদ্ধ। উইজেট শুধু সেই অরিজিনে লোড হয়, অন্য কোথাও চলে না।",
+        "প্রতিটি অটোমেশন ইনস্টলেশন টোকেন একটি ক্লায়েন্ট অটোমেশন ও তার অনুমোদিত ডোমেইনের সঙ্গে আবদ্ধ। অন্য অরিজিন থেকে আসা অনুরোধ প্রত্যাখ্যান করা হয়। Website Assistant-এর সাইট আইডি ও কী আলাদা ক্রেডেনশিয়াল।",
         "আপনার কথোপকথন, লিড ও বিলিং রেকর্ড প্রতিটি অ্যাকাউন্টে আলাদা এবং কখনো অন্য ক্লায়েন্টের সাথে শেয়ার হয় না।",
       ],
     ],
