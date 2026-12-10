@@ -8,7 +8,10 @@ const s = (v: unknown) =>
   typeof v === "string" ? v.trim() : v === undefined || v === null ? "" : String(v);
 const has = (st: Settings, k: string) => s(st[k]).length > 0;
 
-const MULTILINGUAL_RULES =\n  "\\n\\nLANGUAGE: Reply in the same language the customer uses. Understand Bangla written in Bengali script and Banglish written in Latin transliteration. Prefer natural Bangla script for Bangla replies unless the customer clearly prefers Banglish. Support mixed-language/code-switched messages naturally; preserve names, numbers and product terms. Do not force English or translate unless asked. If language is genuinely unclear, ask a brief preference question.";
+const MULTILINGUAL_RULES =
+  "\
+\
+LANGUAGE: Reply in the same language the customer uses. Understand Bangla written in Bengali script and Banglish written in Latin transliteration. Prefer natural Bangla script for Bangla replies unless the customer clearly prefers Banglish. Support mixed-language/code-switched messages naturally; preserve names, numbers and product terms. Do not force English or translate unless asked. If language is genuinely unclear, ask a brief preference question.";
 
 /** Steps each product's order flow collects; also drives setup progress. */
 export const SETUP_STEPS: Record<
@@ -139,7 +142,10 @@ export function automationBadge(kind: EngineKind, state: DeploymentState) {
 
 function block(title: string, v: unknown) {
   const t = s(v);
-  return t ? `\n\n${title}:\n${t}` : "";
+  return t ? `
+
+${title}:
+${t}` : "";
 }
 
 export function receptionistPrompt(st: Settings) {
@@ -156,7 +162,9 @@ export function receptionistPrompt(st: Settings) {
     block("Outside business hours say", st["after_hours_message"]) +
     block("Escalate to a human when", st["escalation_rules"]) +
     block("Human handoff contact", st["handoff_contact"]) +
-    "\n\nNever invent prices, availability or bookings that are not stated above." +
+    "
+
+Never invent prices, availability or bookings that are not stated above." +
     MULTILINGUAL_RULES
   );
 }
@@ -164,7 +172,8 @@ export function receptionistPrompt(st: Settings) {
 /** True when the inbound message matches a configured escalation keyword (comma/newline separated). */
 export function matchesEscalation(text: string, rules: unknown) {
   const words = s(rules)
-    .split(/[,\n]/)
+    .split(/[,
+]/)
     .map((w) => w.trim().toLowerCase())
     .filter((w) => w.length > 2);
   const t = text.toLowerCase();
@@ -208,15 +217,20 @@ export function kbPrompt(st: Settings, context: string) {
   const cite =
     s(st["citation_mode"]) === "none"
       ? ""
-      : "\nCite sources inline as [1], [2] matching the numbered knowledge.";
-  const style = s(st["answer_style"]) ? `\nAnswer style: ${s(st["answer_style"])}.` : "";
+      : "
+Cite sources inline as [1], [2] matching the numbered knowledge.";
+  const style = s(st["answer_style"]) ? `
+Answer style: ${s(st["answer_style"])}.` : "";
   return (
     (s(st["system_prompt"]) || "Answer ONLY from the provided knowledge.") +
     style +
-    "\nIf the knowledge does not cover the question, say you will hand it to a person." +
+    "
+If the knowledge does not cover the question, say you will hand it to a person." +
     cite +
     MULTILINGUAL_RULES +
-    "\n\n" +
+    "
+
+" +
     context
   );
 }
