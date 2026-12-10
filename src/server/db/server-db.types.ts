@@ -198,6 +198,9 @@ export type DB2Database = ServerDatabaseBase<
       provider: string;
       label: string;
       key_ciphertext: string;
+      llm_provider: string | null;
+      model: string | null;
+      priority: number;
       enabled: boolean;
       cooldown_until: string;
       uses: number;

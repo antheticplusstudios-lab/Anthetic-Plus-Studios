@@ -4,7 +4,7 @@ import { journeyStage } from "@/lib/order-journey";
 import { movePoolMember, orderKeys, poolShares, type ProviderPool } from "@/lib/provider-pool";
 import { evaluateRuntime } from "@/lib/runtime-gate";
 import { automations, ENGINE_KIND_BY_SLUG } from "@/lib/automations";
-import { AUTOMATION_SUITE, automationBySlug, readyServices } from "@/lib/automation-suite";
+import { AUTOMATION_SUITE, WEBSITE_ASSISTANT_POOLS, automationBySlug, readyServices } from "@/lib/automation-suite";
 
 const NOW = Date.parse("2026-10-07T00:00:00Z");
 
@@ -173,7 +173,13 @@ describe("automation capability catalog", () => {
     ]);
   });
 
-  it("does not advertise per-automation provider key pools", () => {
-    expect(AUTOMATION_SUITE.every((automation) => automation.pools.length === 0)).toBe(true);
+  it("advertises isolated LLM pools only for automations that call a model", () => {
+    const llmPool = [{ provider: "llm", label: "Language model API keys", maxKeys: 10 }];
+    expect(automationBySlug("ai-receptionist")?.pools).toEqual(llmPool);
+    expect(automationBySlug("workflow-automation")?.pools).toEqual(llmPool);
+    expect(automationBySlug("message-ai")?.pools).toEqual(llmPool);
+    expect(automationBySlug("ai-sales-agent")?.pools).toEqual([]);
+    expect(WEBSITE_ASSISTANT_POOLS).toContainEqual({ provider: "llm", label: "Language model API keys", maxKeys: 10 });
+    expect(WEBSITE_ASSISTANT_POOLS).toContainEqual({ provider: "inworld", label: "Inworld voice keys", maxKeys: 5 });
   });
 });

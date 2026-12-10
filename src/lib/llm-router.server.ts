@@ -1,5 +1,5 @@
-/** Canonical LLM router. Provider credentials and runtime state live in DB3 only. */
-import { db3Admin } from "@/server/db/clients.server";
+/** Canonical LLM router. Automation-scoped credentials are preferred; DB3 remains the platform fallback. */
+import { db2Admin, db3Admin } from "@/server/db/clients.server";
 import { decryptSecret } from "@/server/security/envelope.server";
 import { orderKeys, modelFor, type PoolKey, type ProviderPool } from "@/lib/provider-pool";
 
@@ -11,7 +11,9 @@ type ApiKeyRow = {
   model: string | null;
   cooldown_until: string | null;
   request_count: number;
+  error_count: number;
   priority: number;
+  source?: "db2" | "db3";
 };
 export type ChatMsg = { role: "system" | "user" | "assistant"; content: string };
 export type RouteResult = {
@@ -55,6 +57,86 @@ async function log(
   row: import("@/server/db/server-db.types").DB3Database["public"]["Tables"]["llm_requests"]["Insert"],
 ) {
   await admin.from("llm_requests").insert(row);
+}
+
+const AUTOMATION_SCOPE: Record<string, string> = {
+  ai_receptionist: "ai_receptionist",
+  kb_support: "workflow_automation",
+  lead_capture: "ai_sales_agent",
+  messaging_ai: "message_ai",
+  website_assistant: "website_assistant",
+};
+
+async function loadKeys(o: Opts, admin: Admin): Promise<ApiKeyRow[]> {
+  if (o.automationId) {
+    const { data: automation } = await db2Admin
+      .from("client_automations")
+      .select("automation_type,product_type")
+      .eq("id", o.automationId)
+      .maybeSingle();
+    const kind = String(automation?.automation_type || automation?.product_type || "");
+    const scope = AUTOMATION_SCOPE[kind];
+    if (scope) {
+      let poolQuery = db2Admin
+        .from("automation_key_pools")
+        .select("id,provider,llm_provider,label,key_ciphertext,model,priority,cooldown_until,uses,failures,enabled")
+        .eq("scope", scope)
+        .eq("provider", "llm")
+        .eq("enabled", true);
+      if (o.provider) poolQuery = poolQuery.eq("llm_provider", o.provider);
+      if (o.keyLabel) poolQuery = poolQuery.eq("label", o.keyLabel);
+      const { data: poolRows, error } = await poolQuery.order("priority", { ascending: true });
+      if (error) throw new Error(`Automation LLM pool lookup failed: ${error.message}`);
+      if (poolRows?.length) {
+        return poolRows.map((row) => ({
+          id: row.id,
+          provider_key: String(row.llm_provider ?? "openai"),
+          label: row.label,
+          key_ciphertext: row.key_ciphertext,
+          model: row.model,
+          cooldown_until: row.cooldown_until,
+          request_count: Number(row.uses ?? 0),
+          error_count: Number(row.failures ?? 0),
+          priority: Number(row.priority ?? 100),
+          source: "db2" as const,
+        }));
+      }
+    }
+  }
+  let query = admin
+    .from("llm_api_keys")
+    .select("id,provider_key,label,key_ciphertext,model,cooldown_until,request_count,error_count,priority,is_active")
+    .eq("is_active", true);
+  if (o.provider) query = query.eq("provider_key", o.provider);
+  if (o.keyLabel) query = query.eq("label", o.keyLabel);
+  const { data, error } = await query.order("priority", { ascending: true });
+  if (error) throw new Error(`Central LLM key lookup failed: ${error.message}`);
+  return (data ?? []).map((row) => ({ ...row, source: "db3" as const })) as ApiKeyRow[];
+}
+
+async function recordKeySuccess(admin: Admin, key: ApiKeyRow) {
+  if (key.source === "db2") {
+    await db2Admin.from("automation_key_pools")
+      .update({ uses: Number(key.request_count ?? 0) + 1, cooldown_until: new Date(0).toISOString() })
+      .eq("id", key.id);
+  } else {
+    await admin.from("llm_api_keys")
+      .update({ request_count: Number(key.request_count ?? 0) + 1, last_used_at: new Date().toISOString() })
+      .eq("id", key.id);
+  }
+}
+
+async function recordKeyFailure(admin: Admin, key: ApiKeyRow, detail: string, cooldownMs: number) {
+  const cooldown_until = new Date(Date.now() + cooldownMs).toISOString();
+  if (key.source === "db2") {
+    await db2Admin.from("automation_key_pools")
+      .update({ failures: Number(key.error_count ?? 0) + 1, cooldown_until })
+      .eq("id", key.id);
+  } else {
+    await admin.from("llm_api_keys")
+      .update({ error_count: Number(key.error_count ?? 0) + 1, last_error: detail.slice(0, 500), cooldown_until })
+      .eq("id", key.id);
+  }
 }
 
 function requestSignal(signal?: AbortSignal): AbortSignal {
@@ -122,22 +204,12 @@ export async function routeChat(
   o: Opts = {},
   admin: Admin = db3Admin,
 ): Promise<RouteResult | null> {
-  let query = admin
-    .from("llm_api_keys")
-    .select(
-      "id,provider_key,label,key_ciphertext,model,cooldown_until,request_count,error_count,priority,is_active",
-    )
-    .eq("is_active", true);
-  if (o.provider) query = query.eq("provider_key", o.provider);
-  if (o.keyLabel) query = query.eq("label", o.keyLabel);
-  const { data } = await query.order("priority", { ascending: true });
+  const data = await loadKeys(o, admin);
   const now = Date.now();
-  const keys = orderKeys(
-    (data ?? []).filter(
-      (k) => !k.cooldown_until || new Date(k.cooldown_until).getTime() < now,
-    ) as unknown as (PoolKey & (typeof data extends (infer R)[] | null ? R : never))[],
-    o.pool ?? null,
+  const eligible = data.filter(
+    (k) => !k.cooldown_until || new Date(k.cooldown_until).getTime() < now,
   );
+  const keys = orderKeys(eligible as unknown as PoolKey[], o.pool ?? null) as unknown as ApiKeyRow[];
 
   for (const k of keys) {
     const provider = String(k.provider_key);
@@ -154,13 +226,7 @@ export async function routeChat(
       const latency = Date.now() - t0;
       if (result.res.ok && result.reply) {
         try {
-          await admin
-            .from("llm_api_keys")
-            .update({
-              request_count: Number(k.request_count ?? 0) + 1,
-              last_used_at: new Date().toISOString(),
-            })
-            .eq("id", k.id);
+          await recordKeySuccess(admin, k);
         } catch (e) {
           console.error("llm key usage update failed", e);
         }
@@ -205,16 +271,7 @@ export async function routeChat(
         console.error("llm error log failed", e);
       }
       try {
-        await admin
-          .from("llm_api_keys")
-          .update({
-            error_count: Number(k.error_count ?? 0) + 1,
-            last_error: `${result.res.status} ${errText}`.slice(0, 500),
-            cooldown_until: new Date(
-              Date.now() + (result.res.status === 429 ? 60_000 : 300_000),
-            ).toISOString(),
-          })
-          .eq("id", k.id);
+        await recordKeyFailure(admin, k, `${result.res.status} ${errText}`, result.res.status === 429 ? 60_000 : 300_000);
       } catch (e) {
         console.error("llm key cooldown update failed", e);
       }
@@ -238,14 +295,7 @@ export async function routeChat(
         console.error("llm exception log failed", logError);
       }
       try {
-        await admin
-          .from("llm_api_keys")
-          .update({
-            error_count: Number(k.error_count ?? 0) + 1,
-            last_error: error,
-            cooldown_until: new Date(Date.now() + 300_000).toISOString(),
-          })
-          .eq("id", k.id);
+        await recordKeyFailure(admin, k, error, 300_000);
       } catch (updateError) {
         console.error("llm exception cooldown update failed", updateError);
       }
@@ -366,22 +416,12 @@ export async function routeChatStream(
   onDelta: (delta: string) => void,
   admin: Admin = db3Admin,
 ): Promise<RouteResult | null> {
-  let query = admin
-    .from("llm_api_keys")
-    .select(
-      "id,provider_key,label,key_ciphertext,model,cooldown_until,request_count,error_count,priority,is_active",
-    )
-    .eq("is_active", true);
-  if (o.provider) query = query.eq("provider_key", o.provider);
-  if (o.keyLabel) query = query.eq("label", o.keyLabel);
-  const { data } = await query.order("priority", { ascending: true });
+  const data = await loadKeys(o, admin);
   const now = Date.now();
-  const keys = orderKeys(
-    (data ?? []).filter(
-      (k) => !k.cooldown_until || new Date(k.cooldown_until).getTime() < now,
-    ) as unknown as (PoolKey & (typeof data extends (infer R)[] | null ? R : never))[],
-    o.pool ?? null,
+  const eligible = data.filter(
+    (k) => !k.cooldown_until || new Date(k.cooldown_until).getTime() < now,
   );
+  const keys = orderKeys(eligible as unknown as PoolKey[], o.pool ?? null) as unknown as ApiKeyRow[];
   let emitted = false;
 
   for (const keyRow of keys) {
@@ -452,13 +492,7 @@ export async function routeChatStream(
       );
       if (!streamed.text.trim()) throw new Error("Provider returned an empty stream.");
       try {
-        await admin
-          .from("llm_api_keys")
-          .update({
-            request_count: Number(keyRow.request_count ?? 0) + 1,
-            last_used_at: new Date().toISOString(),
-          })
-          .eq("id", keyRow.id);
+        await recordKeySuccess(admin, keyRow);
       } catch (e) {
         console.error("llm streamed key usage update failed", e);
       }
@@ -504,16 +538,7 @@ export async function routeChatStream(
         console.error("llm streamed error log failed", logError);
       }
       try {
-        await admin
-          .from("llm_api_keys")
-          .update({
-            error_count: Number(keyRow.error_count ?? 0) + 1,
-            last_error: detail,
-            cooldown_until: new Date(
-              Date.now() + (status === 429 ? 60_000 : 300_000),
-            ).toISOString(),
-          })
-          .eq("id", keyRow.id);
+        await recordKeyFailure(admin, keyRow, detail, status === 429 ? 60_000 : 300_000);
       } catch (updateError) {
         console.error("llm streamed cooldown update failed", updateError);
       }
