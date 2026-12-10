@@ -16,6 +16,7 @@ import { Route as AssistantRouteImport } from './routes/assistant'
 import { Route as AssistantDotjsRouteImport } from './routes/assistant[.]js'
 import { Route as AuthRouteImport } from './routes/auth'
 import { Route as ContactRouteImport } from './routes/contact'
+import { Route as ContributionsRouteImport } from './routes/contributions'
 import { Route as DocsRouteImport } from './routes/docs'
 import { Route as SecurityRouteImport } from './routes/security'
 import { Route as SolutionsRouteImport } from './routes/solutions'
@@ -32,6 +33,7 @@ import { Route as AuthenticatedAdminAgentPublishingRouteImport } from './routes/
 import { Route as AuthenticatedAdminAnalyticsRouteImport } from './routes/_authenticated.admin.analytics'
 import { Route as AuthenticatedAdminCapabilityRequestsRouteImport } from './routes/_authenticated.admin.capability-requests'
 import { Route as AuthenticatedAdminCatalogRouteImport } from './routes/_authenticated.admin.catalog'
+import { Route as AuthenticatedAdminContributionsRouteImport } from './routes/_authenticated.admin.contributions'
 import { Route as AuthenticatedAdminCreatorRouteImport } from './routes/_authenticated.admin.creator'
 import { Route as AuthenticatedAdminCrmRouteImport } from './routes/_authenticated.admin.crm'
 import { Route as AuthenticatedAdminDiagnosticsRouteImport } from './routes/_authenticated.admin.diagnostics'
@@ -131,6 +133,11 @@ const ContactRoute = ContactRouteImport.update({
   path: '/contact',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ContributionsRoute = ContributionsRouteImport.update({
+  id: '/contributions',
+  path: '/contributions',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const DocsRoute = DocsRouteImport.update({
   id: '/docs',
   path: '/docs',
@@ -213,6 +220,12 @@ const AuthenticatedAdminCatalogRoute =
   AuthenticatedAdminCatalogRouteImport.update({
     id: '/catalog',
     path: '/catalog',
+    getParentRoute: () => AuthenticatedAdminRoute,
+  } as any)
+const AuthenticatedAdminContributionsRoute =
+  AuthenticatedAdminContributionsRouteImport.update({
+    id: '/contributions',
+    path: '/contributions',
     getParentRoute: () => AuthenticatedAdminRoute,
   } as any)
 const AuthenticatedAdminCreatorRoute =
@@ -597,6 +610,7 @@ export interface FileRoutesByFullPath {
   '/assistant.js': typeof AssistantDotjsRoute
   '/auth': typeof AuthRouteWithChildren
   '/contact': typeof ContactRoute
+  '/contributions': typeof ContributionsRoute
   '/docs': typeof DocsRoute
   '/security': typeof SecurityRoute
   '/solutions': typeof SolutionsRoute
@@ -612,6 +626,7 @@ export interface FileRoutesByFullPath {
   '/admin/analytics': typeof AuthenticatedAdminAnalyticsRoute
   '/admin/capability-requests': typeof AuthenticatedAdminCapabilityRequestsRoute
   '/admin/catalog': typeof AuthenticatedAdminCatalogRoute
+  '/admin/contributions': typeof AuthenticatedAdminContributionsRoute
   '/admin/creator': typeof AuthenticatedAdminCreatorRoute
   '/admin/crm': typeof AuthenticatedAdminCrmRoute
   '/admin/diagnostics': typeof AuthenticatedAdminDiagnosticsRoute
@@ -685,6 +700,7 @@ export interface FileRoutesByTo {
   '/assistant.js': typeof AssistantDotjsRoute
   '/auth': typeof AuthRouteWithChildren
   '/contact': typeof ContactRoute
+  '/contributions': typeof ContributionsRoute
   '/docs': typeof DocsRoute
   '/security': typeof SecurityRoute
   '/solutions': typeof SolutionsRoute
@@ -698,6 +714,7 @@ export interface FileRoutesByTo {
   '/admin/analytics': typeof AuthenticatedAdminAnalyticsRoute
   '/admin/capability-requests': typeof AuthenticatedAdminCapabilityRequestsRoute
   '/admin/catalog': typeof AuthenticatedAdminCatalogRoute
+  '/admin/contributions': typeof AuthenticatedAdminContributionsRoute
   '/admin/creator': typeof AuthenticatedAdminCreatorRoute
   '/admin/crm': typeof AuthenticatedAdminCrmRoute
   '/admin/diagnostics': typeof AuthenticatedAdminDiagnosticsRoute
@@ -773,6 +790,7 @@ export interface FileRoutesById {
   '/assistant.js': typeof AssistantDotjsRoute
   '/auth': typeof AuthRouteWithChildren
   '/contact': typeof ContactRoute
+  '/contributions': typeof ContributionsRoute
   '/docs': typeof DocsRoute
   '/security': typeof SecurityRoute
   '/solutions': typeof SolutionsRoute
@@ -788,6 +806,7 @@ export interface FileRoutesById {
   '/_authenticated/admin/analytics': typeof AuthenticatedAdminAnalyticsRoute
   '/_authenticated/admin/capability-requests': typeof AuthenticatedAdminCapabilityRequestsRoute
   '/_authenticated/admin/catalog': typeof AuthenticatedAdminCatalogRoute
+  '/_authenticated/admin/contributions': typeof AuthenticatedAdminContributionsRoute
   '/_authenticated/admin/creator': typeof AuthenticatedAdminCreatorRoute
   '/_authenticated/admin/crm': typeof AuthenticatedAdminCrmRoute
   '/_authenticated/admin/diagnostics': typeof AuthenticatedAdminDiagnosticsRoute
@@ -863,6 +882,7 @@ export interface FileRouteTypes {
     | '/assistant.js'
     | '/auth'
     | '/contact'
+    | '/contributions'
     | '/docs'
     | '/security'
     | '/solutions'
@@ -878,6 +898,7 @@ export interface FileRouteTypes {
     | '/admin/analytics'
     | '/admin/capability-requests'
     | '/admin/catalog'
+    | '/admin/contributions'
     | '/admin/creator'
     | '/admin/crm'
     | '/admin/diagnostics'
@@ -951,6 +972,7 @@ export interface FileRouteTypes {
     | '/assistant.js'
     | '/auth'
     | '/contact'
+    | '/contributions'
     | '/docs'
     | '/security'
     | '/solutions'
@@ -964,6 +986,7 @@ export interface FileRouteTypes {
     | '/admin/analytics'
     | '/admin/capability-requests'
     | '/admin/catalog'
+    | '/admin/contributions'
     | '/admin/creator'
     | '/admin/crm'
     | '/admin/diagnostics'
@@ -1038,6 +1061,7 @@ export interface FileRouteTypes {
     | '/assistant.js'
     | '/auth'
     | '/contact'
+    | '/contributions'
     | '/docs'
     | '/security'
     | '/solutions'
@@ -1053,6 +1077,7 @@ export interface FileRouteTypes {
     | '/_authenticated/admin/analytics'
     | '/_authenticated/admin/capability-requests'
     | '/_authenticated/admin/catalog'
+    | '/_authenticated/admin/contributions'
     | '/_authenticated/admin/creator'
     | '/_authenticated/admin/crm'
     | '/_authenticated/admin/diagnostics'
@@ -1128,6 +1153,7 @@ export interface RootRouteChildren {
   AssistantDotjsRoute: typeof AssistantDotjsRoute
   AuthRoute: typeof AuthRouteWithChildren
   ContactRoute: typeof ContactRoute
+  ContributionsRoute: typeof ContributionsRoute
   DocsRoute: typeof DocsRoute
   SecurityRoute: typeof SecurityRoute
   SolutionsRoute: typeof SolutionsRoute
@@ -1203,6 +1229,13 @@ declare module '@tanstack/react-router' {
       path: '/contact'
       fullPath: '/contact'
       preLoaderRoute: typeof ContactRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/contributions': {
+      id: '/contributions'
+      path: '/contributions'
+      fullPath: '/contributions'
+      preLoaderRoute: typeof ContributionsRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/docs': {
@@ -1315,6 +1348,13 @@ declare module '@tanstack/react-router' {
       path: '/catalog'
       fullPath: '/admin/catalog'
       preLoaderRoute: typeof AuthenticatedAdminCatalogRouteImport
+      parentRoute: typeof AuthenticatedAdminRoute
+    }
+    '/_authenticated/admin/contributions': {
+      id: '/_authenticated/admin/contributions'
+      path: '/contributions'
+      fullPath: '/admin/contributions'
+      preLoaderRoute: typeof AuthenticatedAdminContributionsRouteImport
       parentRoute: typeof AuthenticatedAdminRoute
     }
     '/_authenticated/admin/creator': {
@@ -1773,6 +1813,7 @@ interface AuthenticatedAdminRouteChildren {
   AuthenticatedAdminAnalyticsRoute: typeof AuthenticatedAdminAnalyticsRoute
   AuthenticatedAdminCapabilityRequestsRoute: typeof AuthenticatedAdminCapabilityRequestsRoute
   AuthenticatedAdminCatalogRoute: typeof AuthenticatedAdminCatalogRoute
+  AuthenticatedAdminContributionsRoute: typeof AuthenticatedAdminContributionsRoute
   AuthenticatedAdminCreatorRoute: typeof AuthenticatedAdminCreatorRoute
   AuthenticatedAdminCrmRoute: typeof AuthenticatedAdminCrmRoute
   AuthenticatedAdminDiagnosticsRoute: typeof AuthenticatedAdminDiagnosticsRoute
@@ -1821,6 +1862,7 @@ const AuthenticatedAdminRouteChildren: AuthenticatedAdminRouteChildren = {
   AuthenticatedAdminCapabilityRequestsRoute:
     AuthenticatedAdminCapabilityRequestsRoute,
   AuthenticatedAdminCatalogRoute: AuthenticatedAdminCatalogRoute,
+  AuthenticatedAdminContributionsRoute: AuthenticatedAdminContributionsRoute,
   AuthenticatedAdminCreatorRoute: AuthenticatedAdminCreatorRoute,
   AuthenticatedAdminCrmRoute: AuthenticatedAdminCrmRoute,
   AuthenticatedAdminDiagnosticsRoute: AuthenticatedAdminDiagnosticsRoute,
@@ -1939,6 +1981,7 @@ const rootRouteChildren: RootRouteChildren = {
   AssistantDotjsRoute: AssistantDotjsRoute,
   AuthRoute: AuthRouteWithChildren,
   ContactRoute: ContactRoute,
+  ContributionsRoute: ContributionsRoute,
   DocsRoute: DocsRoute,
   SecurityRoute: SecurityRoute,
   SolutionsRoute: SolutionsRoute,

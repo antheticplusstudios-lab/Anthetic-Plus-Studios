@@ -32,12 +32,21 @@ export function PageHero({
   return (
     <section className={cn("hero-bg glow-blend relative overflow-hidden", className)}>
       <Hero3D />
-      <div className="container-page relative py-16 sm:py-20">
-        <Entrance className="max-w-3xl">
-          <span className="eyebrow">{eyebrow}</span>
-          <h1 className="h-display mt-5">{title}</h1>
-          <p className="lead mt-5 max-w-2xl">{lead}</p>
-          {children && <div className="mt-8 flex flex-wrap gap-3">{children}</div>}
+      <div className="container-page relative py-16 sm:py-24">
+        <Entrance
+          className={cn(
+            "grid gap-8",
+            children && "lg:grid-cols-[minmax(0,1.2fr)_minmax(16rem,.8fr)] lg:items-end",
+          )}
+        >
+          <div className="max-w-3xl">
+            <span className="eyebrow">{eyebrow}</span>
+            <h1 className="h-display mt-5">{title}</h1>
+            <p className="lead mt-5 max-w-2xl">{lead}</p>
+          </div>
+          {children && (
+            <div className="flex flex-wrap gap-3 lg:justify-end lg:pb-1">{children}</div>
+          )}
         </Entrance>
       </div>
     </section>

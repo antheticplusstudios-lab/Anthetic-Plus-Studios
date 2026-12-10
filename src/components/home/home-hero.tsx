@@ -89,6 +89,7 @@ export function HomeHero() {
   const session = useAssistantSession();
   const voice = useVoiceLoop(session.send, session.cancel);
   const [input, setInput] = useState("");
+  const [chatOpen, setChatOpen] = useState(false);
   const [success, setSuccess] = useState(false);
   const [stamps] = useState(() => new Map<string, string>());
   const scrollRef = useRef<HTMLDivElement>(null);
@@ -164,7 +165,7 @@ export function HomeHero() {
       </div>
       <div className="hero-atmosphere pointer-events-none absolute inset-0 z-0" />
       <div className="pointer-events-none absolute inset-x-0 bottom-0 z-0 h-40 bg-gradient-to-b from-transparent to-background" />
-      <div className="container-page relative z-10 grid items-center gap-10 pb-14 pt-10 lg:grid-cols-2 lg:gap-8 lg:pb-20 lg:pt-16 2xl:grid-cols-[1.05fr_1fr_0.95fr] 2xl:gap-6">
+      <div className="container-page relative z-10 grid items-center gap-10 pb-14 pt-10 lg:grid-cols-[1fr_1.05fr] lg:gap-10 lg:pb-24 lg:pt-20">
         {/* Copy */}
         <Entrance className="order-1 text-center lg:text-left">
           <span className="eyebrow">
@@ -224,7 +225,7 @@ export function HomeHero() {
               state={orbState}
               unavailable={!enabled}
               levelRef={voice.audioLevelRef}
-              className="[--orb-responsive-size:240px] sm:[--orb-responsive-size:300px] xl:[--orb-responsive-size:340px]"
+              className="[--orb-responsive-size:260px] sm:[--orb-responsive-size:340px] xl:[--orb-responsive-size:420px]"
             />
           </Button>
           <p className="mt-2 text-xs font-semibold text-muted-foreground" aria-hidden>
@@ -247,258 +248,272 @@ export function HomeHero() {
                           ? t("Type below to chat", "চ্যাট করতে নিচে লিখুন")
                           : t("Assistant unavailable", "অ্যাসিস্ট্যান্ট পাওয়া যাচ্ছে না")}
           </p>
+          {enabled && (
+            <Button
+              type="button"
+              variant="pill"
+              size="sm"
+              className="mt-4"
+              aria-expanded={chatOpen || session.entries.length > 0}
+              onClick={() => setChatOpen((v) => !v)}
+            >
+              <AudioLines className="text-primary" />
+              {chatOpen || session.entries.length > 0
+                ? t("Hide conversation", "কথোপকথন লুকান")
+                : t("Prefer typing? Open chat", "লিখতে চান? চ্যাট খুলুন")}
+            </Button>
+          )}
         </div>
 
-        {/* Chat widget */}
-        <Entrance
-          className="order-3 mx-auto w-full max-w-md lg:col-span-2 lg:max-w-2xl 2xl:col-span-1 2xl:max-w-md"
-          delay={0.12}
-        >
-          <div className="surface-card home-chat flex h-[440px] flex-col overflow-hidden shadow-elevated">
-            <header className="flex items-center gap-3 border-b border-border px-4 py-3.5">
-              <span className="grid h-9 w-9 shrink-0 place-items-center rounded-xl bg-accent text-primary">
-                <AudioLines className="h-5 w-5" />
-              </span>
-              <div className="min-w-0 flex-1">
-                <p className="truncate text-sm font-bold text-foreground">
-                  {t("Talk to Autumic", "Autumic-এর সাথে কথা বলুন")}
-                </p>
-                <p className="truncate text-xs text-muted-foreground">
-                  {enabled
-                    ? t("Multilingual voice assistant", "বহুভাষিক ভয়েস অ্যাসিস্ট্যান্ট")
-                    : t("Assistant is offline", "অ্যাসিস্ট্যান্ট এখন অফলাইন")}
-                </p>
-              </div>
-              <span
-                className={cn(
-                  "h-2 w-2 shrink-0 rounded-full",
-                  enabled ? "bg-success" : "bg-muted-foreground",
-                )}
-                aria-hidden
-              />
-            </header>
-
-            <div
-              ref={scrollRef}
-              className="min-h-0 flex-1 space-y-3 overflow-y-auto bg-surface/60 px-4 py-4 text-sm"
-              aria-live="polite"
-            >
-              {session.entries.length === 0 && (
-                <div className="msg-in space-y-3">
-                  <div className="max-w-[90%] rounded-2xl rounded-tl-sm border border-border bg-card px-3.5 py-2.5 text-body">
-                    {config?.welcomeMessage ||
-                      (enabled
-                        ? t(
-                            "Hi! Ask me about our AI Receptionist, AI Lead Capture & Qualifier, AI Customer Support Agent or Social & Messaging AI — in English or বাংলা.",
-                            "হ্যালো! AI Receptionist, AI Lead Capture & Qualifier, AI Customer Support Agent বা Social & Messaging AI সম্পর্কে জিজ্ঞাসা করুন — বাংলা বা English-এ।",
-                          )
-                        : t(
-                            "The assistant is currently unavailable. You can still explore our automation solutions or book a free consultation.",
-                            "অ্যাসিস্ট্যান্ট এখন পাওয়া যাচ্ছে না। আমাদের অটোমেশন সমাধান দেখুন বা বিনামূল্যে পরামর্শ নিন।",
-                          ))}
-                  </div>
-                  <div className="flex flex-wrap gap-1.5">
-                    {SUGGESTIONS.map(([se, sb]) => (
-                      <Button
-                        key={se}
-                        type="button"
-                        disabled={!enabled}
-                        onClick={() => void send(t(se, sb))}
-                        variant="outline"
-                        size="sm"
-                        className="h-auto whitespace-normal rounded-lg px-2.5 py-1.5 text-left text-xs"
-                      >
-                        {t(se, sb)}
-                      </Button>
-                    ))}
-                  </div>
+        {/* Chat widget: tucked behind the orb so the hero stays focused */}
+        {(chatOpen || session.entries.length > 0) && (
+          <Entrance className="order-3 mx-auto w-full max-w-xl lg:col-span-2" delay={0.05}>
+            <div className="surface-card home-chat flex h-[440px] flex-col overflow-hidden shadow-elevated">
+              <header className="flex items-center gap-3 border-b border-border px-4 py-3.5">
+                <span className="grid h-9 w-9 shrink-0 place-items-center rounded-xl bg-accent text-primary">
+                  <AudioLines className="h-5 w-5" />
+                </span>
+                <div className="min-w-0 flex-1">
+                  <p className="truncate text-sm font-bold text-foreground">
+                    {t("Talk to Autumic", "Autumic-এর সাথে কথা বলুন")}
+                  </p>
+                  <p className="truncate text-xs text-muted-foreground">
+                    {enabled
+                      ? t("Multilingual voice assistant", "বহুভাষিক ভয়েস অ্যাসিস্ট্যান্ট")
+                      : t("Assistant is offline", "অ্যাসিস্ট্যান্ট এখন অফলাইন")}
+                  </p>
                 </div>
-              )}
-
-              {session.entries.map((e) =>
-                e.role === "user" ? (
-                  <div key={e.id} className="msg-in ml-auto max-w-[85%]">
-                    <div className="rounded-2xl rounded-br-sm bg-primary px-3.5 py-2.5 text-primary-foreground">
-                      {e.content}
-                    </div>
-                    <p className="mt-1 text-right text-[10px] text-muted-foreground">
-                      {stamp(e.id)}
-                    </p>
-                  </div>
-                ) : (
-                  <div key={e.id} className="msg-in flex max-w-[92%] gap-2">
-                    <span className="mt-1 grid h-6 w-6 shrink-0 place-items-center rounded-full bg-accent text-accent-foreground">
-                      <Bot className="h-3.5 w-3.5" />
-                    </span>
-                    <div className="min-w-0">
-                      <div
-                        className={cn(
-                          "whitespace-pre-wrap break-words rounded-2xl rounded-tl-sm border px-3.5 py-2.5 leading-relaxed",
-                          e.isError
-                            ? "border-destructive/30 bg-destructive/5 text-destructive"
-                            : "border-border bg-card text-foreground",
-                        )}
-                      >
-                        {e.content}
-                        {e.actions?.map((a, i) => (
-                          <Outcome key={i} a={a} />
-                        ))}
-                      </div>
-                      {!e.isStreaming && (
-                        <p className="mt-1 text-[10px] text-muted-foreground">{stamp(e.id)}</p>
-                      )}
-                    </div>
-                  </div>
-                ),
-              )}
-
-              {voice.interim && (
-                <div className="ml-auto max-w-[85%] rounded-2xl bg-accent px-3.5 py-2 italic text-accent-foreground">
-                  {voice.interim}
-                </div>
-              )}
-
-              {session.busy && !last?.isStreaming && (
-                <div className="flex items-center gap-1.5 pl-8" aria-label="Assistant is typing">
-                  {[0, 1, 2].map((i) => (
-                    <span
-                      key={i}
-                      className="pulse-dot h-1.5 w-1.5 rounded-full bg-primary"
-                      style={{ animationDelay: `${i * 0.18}s` }}
-                    />
-                  ))}
-                </div>
-              )}
-
-              {session.pending && (
-                <div className="msg-in rounded-xl border border-primary/30 bg-accent/60 p-3">
-                  <p className="text-sm font-semibold text-foreground">{session.pending.title}</p>
-                  <dl className="mt-2 space-y-1 text-xs">
-                    {session.pending.fields.map((f) => (
-                      <div key={f.label} className="flex gap-2">
-                        <dt className="w-16 shrink-0 font-semibold text-muted-foreground">
-                          {f.label}
-                        </dt>
-                        <dd className="whitespace-pre-wrap break-words">{f.value}</dd>
-                      </div>
-                    ))}
-                  </dl>
-                  <div className="mt-3 flex gap-2">
-                    <Button
-                      size="sm"
-                      onClick={() => void session.confirm()}
-                      disabled={session.busy}
-                    >
-                      {t("Confirm", "নিশ্চিত করুন")}
-                    </Button>
-                    <Button size="sm" variant="outline" onClick={() => session.dismiss()}>
-                      {t("Cancel", "বাতিল")}
-                    </Button>
-                  </div>
-                </div>
-              )}
-            </div>
-
-            <div className="border-t border-border bg-card p-3">
-              {voice.error && (
-                <p className="mb-2 text-xs text-destructive" role="alert">
-                  {voice.error}
-                </p>
-              )}
-              <form
-                className="flex items-center gap-2 rounded-full border border-input bg-background p-1 pl-1 focus-within:border-primary/50 focus-within:ring-2 focus-within:ring-ring/30"
-                onSubmit={(ev) => {
-                  ev.preventDefault();
-                  void send(input);
-                }}
-              >
-                <Button
-                  type="button"
-                  onClick={toggleVoice}
-                  disabled={!voiceAllowed && !voiceActive}
-                  aria-label={voiceActive ? "Stop voice" : "Speak to the assistant"}
-                  aria-pressed={voiceActive}
+                <span
                   className={cn(
-                    "grid h-9 w-9 shrink-0 place-items-center rounded-full transition-colors disabled:opacity-40",
-                    voiceActive
-                      ? "bg-primary text-primary-foreground"
-                      : "bg-accent text-accent-foreground hover:bg-accent/70",
+                    "h-2 w-2 shrink-0 rounded-full",
+                    enabled ? "bg-success" : "bg-muted-foreground",
                   )}
-                >
-                  {voiceActive ? (
-                    <Square className="h-3.5 w-3.5" />
-                  ) : voiceAllowed ? (
-                    <Mic className="h-4 w-4" />
-                  ) : (
-                    <MicOff className="h-4 w-4" />
-                  )}
-                </Button>
-                <input
-                  ref={inputRef}
-                  value={input}
-                  onChange={(e) => setInput(e.target.value)}
-                  placeholder={
-                    enabled
-                      ? t("Type or speak a message…", "লিখুন বা বলুন…")
-                      : t("The assistant is offline", "অ্যাসিস্ট্যান্ট এখন অফলাইন")
-                  }
-                  disabled={!enabled}
-                  maxLength={1200}
-                  aria-label="Message the assistant"
-                  className="min-w-0 flex-1 bg-transparent text-sm text-foreground outline-none placeholder:text-muted-foreground"
+                  aria-hidden
                 />
-                {session.busy ? (
-                  <Button
-                    type="button"
-                    onClick={stopAll}
-                    aria-label="Cancel response"
-                    className="grid h-9 w-9 shrink-0 place-items-center rounded-full bg-foreground text-background"
-                  >
-                    <Square className="h-3.5 w-3.5" />
-                  </Button>
-                ) : (
-                  <Button
-                    type="submit"
-                    disabled={!enabled || !input.trim()}
-                    aria-label="Send"
-                    className="grid h-9 w-9 shrink-0 place-items-center rounded-full bg-primary text-primary-foreground transition-opacity disabled:opacity-40"
-                  >
-                    <Send className="h-4 w-4" />
-                  </Button>
+              </header>
+
+              <div
+                ref={scrollRef}
+                className="min-h-0 flex-1 space-y-3 overflow-y-auto bg-surface/60 px-4 py-4 text-sm"
+                aria-live="polite"
+              >
+                {session.entries.length === 0 && (
+                  <div className="msg-in space-y-3">
+                    <div className="max-w-[90%] rounded-2xl rounded-tl-sm border border-border bg-card px-3.5 py-2.5 text-body">
+                      {config?.welcomeMessage ||
+                        (enabled
+                          ? t(
+                              "Hi! Ask me about our AI Receptionist, AI Lead Capture & Qualifier, AI Customer Support Agent or Social & Messaging AI — in English or বাংলা.",
+                              "হ্যালো! AI Receptionist, AI Lead Capture & Qualifier, AI Customer Support Agent বা Social & Messaging AI সম্পর্কে জিজ্ঞাসা করুন — বাংলা বা English-এ।",
+                            )
+                          : t(
+                              "The assistant is currently unavailable. You can still explore our automation solutions or book a free consultation.",
+                              "অ্যাসিস্ট্যান্ট এখন পাওয়া যাচ্ছে না। আমাদের অটোমেশন সমাধান দেখুন বা বিনামূল্যে পরামর্শ নিন।",
+                            ))}
+                    </div>
+                    <div className="flex flex-wrap gap-1.5">
+                      {SUGGESTIONS.map(([se, sb]) => (
+                        <Button
+                          key={se}
+                          type="button"
+                          disabled={!enabled}
+                          onClick={() => void send(t(se, sb))}
+                          variant="outline"
+                          size="sm"
+                          className="h-auto whitespace-normal rounded-lg px-2.5 py-1.5 text-left text-xs"
+                        >
+                          {t(se, sb)}
+                        </Button>
+                      ))}
+                    </div>
+                  </div>
                 )}
-              </form>
-              <div className="mt-2 flex items-center justify-between gap-2 px-1 text-[11px] text-muted-foreground">
-                {session.signedIn ? (
-                  <span>
-                    {t(
-                      "Signed in — I can help with your account.",
-                      "সাইন ইন করা আছে — অ্যাকাউন্টে সাহায্য করতে পারি।",
-                    )}
-                  </span>
-                ) : (
-                  <span>
-                    <Link to="/auth" className="font-semibold text-primary hover:underline">
-                      {t("Sign in", "সাইন ইন")}
-                    </Link>{" "}
-                    {t("for account help.", "করুন অ্যাকাউন্ট সহায়তার জন্য।")}
-                  </span>
+
+                {session.entries.map((e) =>
+                  e.role === "user" ? (
+                    <div key={e.id} className="msg-in ml-auto max-w-[85%]">
+                      <div className="rounded-2xl rounded-br-sm bg-primary px-3.5 py-2.5 text-primary-foreground">
+                        {e.content}
+                      </div>
+                      <p className="mt-1 text-right text-[10px] text-muted-foreground">
+                        {stamp(e.id)}
+                      </p>
+                    </div>
+                  ) : (
+                    <div key={e.id} className="msg-in flex max-w-[92%] gap-2">
+                      <span className="mt-1 grid h-6 w-6 shrink-0 place-items-center rounded-full bg-accent text-accent-foreground">
+                        <Bot className="h-3.5 w-3.5" />
+                      </span>
+                      <div className="min-w-0">
+                        <div
+                          className={cn(
+                            "whitespace-pre-wrap break-words rounded-2xl rounded-tl-sm border px-3.5 py-2.5 leading-relaxed",
+                            e.isError
+                              ? "border-destructive/30 bg-destructive/5 text-destructive"
+                              : "border-border bg-card text-foreground",
+                          )}
+                        >
+                          {e.content}
+                          {e.actions?.map((a, i) => (
+                            <Outcome key={i} a={a} />
+                          ))}
+                        </div>
+                        {!e.isStreaming && (
+                          <p className="mt-1 text-[10px] text-muted-foreground">{stamp(e.id)}</p>
+                        )}
+                      </div>
+                    </div>
+                  ),
                 )}
-                {voice.supported.input && (
-                  <Button
-                    type="button"
-                    onClick={() => voice.toggleMute()}
-                    aria-pressed={voice.muted}
-                    variant="ghost"
-                    size="sm"
-                    className="h-auto p-0 text-[11px] font-semibold hover:text-foreground"
-                  >
-                    {voice.muted ? t("Unmute mic", "মাইক চালু") : t("Mute mic", "মাইক বন্ধ")}
-                  </Button>
+
+                {voice.interim && (
+                  <div className="ml-auto max-w-[85%] rounded-2xl bg-accent px-3.5 py-2 italic text-accent-foreground">
+                    {voice.interim}
+                  </div>
+                )}
+
+                {session.busy && !last?.isStreaming && (
+                  <div className="flex items-center gap-1.5 pl-8" aria-label="Assistant is typing">
+                    {[0, 1, 2].map((i) => (
+                      <span
+                        key={i}
+                        className="pulse-dot h-1.5 w-1.5 rounded-full bg-primary"
+                        style={{ animationDelay: `${i * 0.18}s` }}
+                      />
+                    ))}
+                  </div>
+                )}
+
+                {session.pending && (
+                  <div className="msg-in rounded-xl border border-primary/30 bg-accent/60 p-3">
+                    <p className="text-sm font-semibold text-foreground">{session.pending.title}</p>
+                    <dl className="mt-2 space-y-1 text-xs">
+                      {session.pending.fields.map((f) => (
+                        <div key={f.label} className="flex gap-2">
+                          <dt className="w-16 shrink-0 font-semibold text-muted-foreground">
+                            {f.label}
+                          </dt>
+                          <dd className="whitespace-pre-wrap break-words">{f.value}</dd>
+                        </div>
+                      ))}
+                    </dl>
+                    <div className="mt-3 flex gap-2">
+                      <Button
+                        size="sm"
+                        onClick={() => void session.confirm()}
+                        disabled={session.busy}
+                      >
+                        {t("Confirm", "নিশ্চিত করুন")}
+                      </Button>
+                      <Button size="sm" variant="outline" onClick={() => session.dismiss()}>
+                        {t("Cancel", "বাতিল")}
+                      </Button>
+                    </div>
+                  </div>
                 )}
               </div>
+
+              <div className="border-t border-border bg-card p-3">
+                {voice.error && (
+                  <p className="mb-2 text-xs text-destructive" role="alert">
+                    {voice.error}
+                  </p>
+                )}
+                <form
+                  className="flex items-center gap-2 rounded-full border border-input bg-background p-1 pl-1 focus-within:border-primary/50 focus-within:ring-2 focus-within:ring-ring/30"
+                  onSubmit={(ev) => {
+                    ev.preventDefault();
+                    void send(input);
+                  }}
+                >
+                  <Button
+                    type="button"
+                    onClick={toggleVoice}
+                    disabled={!voiceAllowed && !voiceActive}
+                    aria-label={voiceActive ? "Stop voice" : "Speak to the assistant"}
+                    aria-pressed={voiceActive}
+                    className={cn(
+                      "grid h-9 w-9 shrink-0 place-items-center rounded-full transition-colors disabled:opacity-40",
+                      voiceActive
+                        ? "bg-primary text-primary-foreground"
+                        : "bg-accent text-accent-foreground hover:bg-accent/70",
+                    )}
+                  >
+                    {voiceActive ? (
+                      <Square className="h-3.5 w-3.5" />
+                    ) : voiceAllowed ? (
+                      <Mic className="h-4 w-4" />
+                    ) : (
+                      <MicOff className="h-4 w-4" />
+                    )}
+                  </Button>
+                  <input
+                    ref={inputRef}
+                    value={input}
+                    onChange={(e) => setInput(e.target.value)}
+                    placeholder={
+                      enabled
+                        ? t("Type or speak a message…", "লিখুন বা বলুন…")
+                        : t("The assistant is offline", "অ্যাসিস্ট্যান্ট এখন অফলাইন")
+                    }
+                    disabled={!enabled}
+                    maxLength={1200}
+                    aria-label="Message the assistant"
+                    className="min-w-0 flex-1 bg-transparent text-sm text-foreground outline-none placeholder:text-muted-foreground"
+                  />
+                  {session.busy ? (
+                    <Button
+                      type="button"
+                      onClick={stopAll}
+                      aria-label="Cancel response"
+                      className="grid h-9 w-9 shrink-0 place-items-center rounded-full bg-foreground text-background"
+                    >
+                      <Square className="h-3.5 w-3.5" />
+                    </Button>
+                  ) : (
+                    <Button
+                      type="submit"
+                      disabled={!enabled || !input.trim()}
+                      aria-label="Send"
+                      className="grid h-9 w-9 shrink-0 place-items-center rounded-full bg-primary text-primary-foreground transition-opacity disabled:opacity-40"
+                    >
+                      <Send className="h-4 w-4" />
+                    </Button>
+                  )}
+                </form>
+                <div className="mt-2 flex items-center justify-between gap-2 px-1 text-[11px] text-muted-foreground">
+                  {session.signedIn ? (
+                    <span>
+                      {t(
+                        "Signed in — I can help with your account.",
+                        "সাইন ইন করা আছে — অ্যাকাউন্টে সাহায্য করতে পারি।",
+                      )}
+                    </span>
+                  ) : (
+                    <span>
+                      <Link to="/auth" className="font-semibold text-primary hover:underline">
+                        {t("Sign in", "সাইন ইন")}
+                      </Link>{" "}
+                      {t("for account help.", "করুন অ্যাকাউন্ট সহায়তার জন্য।")}
+                    </span>
+                  )}
+                  {voice.supported.input && (
+                    <Button
+                      type="button"
+                      onClick={() => voice.toggleMute()}
+                      aria-pressed={voice.muted}
+                      variant="ghost"
+                      size="sm"
+                      className="h-auto p-0 text-[11px] font-semibold hover:text-foreground"
+                    >
+                      {voice.muted ? t("Unmute mic", "মাইক চালু") : t("Mute mic", "মাইক বন্ধ")}
+                    </Button>
+                  )}
+                </div>
+              </div>
             </div>
-          </div>
-        </Entrance>
+          </Entrance>
+        )}
       </div>
     </section>
   );

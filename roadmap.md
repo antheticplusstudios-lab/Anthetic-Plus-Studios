@@ -1,5 +1,25 @@
 # Autumic upgrade
 
+## Nov 10, 2026 — smooth layout refinement
+
+- [x] Refine shared non-homepage background while preserving the homepage backdrop.
+- [x] Rebalance marketing hero actions, automation catalog, contact form, and proposal page placement.
+- [x] Float customer/admin navigation surfaces and improve tablet navigation visibility.
+- [x] Smooth page/card transitions and add success motion tied to the actual contact result.
+- [x] Run source checks and inspect public pages across desktop and mobile widths.
+- [x] Package a complete versioned source ZIP and verify its contents.
+
+## Nov 10, 2026 — existing-site premium redesign
+
+- [x] Keep the original Autumic project, routes, and application integrations; do not replace the platform.
+- [x] Refresh shared Material-inspired semantic surface and jade/ink dark themes.
+- [x] Add staggered entrance motion and success/error feedback that uses existing real operation states.
+- [x] Keep the lazy 3D hero, tune its color identity and particle budget, and disable rendering on small and reduced-data devices.
+- [x] Complete page-specific share metadata on routes that were missing it.
+- [x] Run project checks, desktop/mobile public-route QA, and the mobile navigation/reduced-motion checks.
+- [x] Build and inspect one complete source ZIP; exclude credentials, dependencies, and generated output.
+- [ ] Verify authenticated customer/admin data and live providers (blocked until original backend environment values are configured).
+
 ## Oct 24 request
 
 - [ ] Floating (detached, rounded) top bar instead of full-width stuck bar.
@@ -97,3 +117,13 @@
 - [x] English/Bangla language picker (header) for site chrome, homepage and new pages.
 - [x] Bangla for products, pricing, security, status, contact and sign-in pages.
 - [x] Orb: orbiting rings, tap-to-talk, hearing and talking animations tied to the real voice loop.
+
+## Dec 5, 2026 — professional interaction and theme refinement
+
+- [x] Give shared primary buttons a premium blue finish, tactile press response, and restrained icon motion.
+- [x] Make the existing light theme the first-visit default; retain saved light/dark preference.
+- [x] Align customer and admin workspaces with the shared blue-white design system.
+- [x] Add consistent page-title accents and subtle animated atmosphere to non-home pages; preserve the homepage backdrop.
+- [x] Harmonize existing 3D hero accents with Autumic blue and keep motion reduced-motion aware.
+- [x] Verify public pages at desktop/mobile sizes, run build/type/lint/tests/preflight, and package a clean updated source archive.
+- [ ] Verify signed-in customer/admin and live voice/payment flows only when the original service environment is available.

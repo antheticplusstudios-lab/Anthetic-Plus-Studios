@@ -3,10 +3,10 @@ import { Float } from "@react-three/drei";
 import { useMemo, useRef } from "react";
 import * as THREE from "three";
 
-/** Luxe Glass palette: primary violet, electric blue, restrained cyan. */
-const VIOLET = "#7357F6";
-const ELECTRIC = "#4D8DFF";
-const CYAN = "#55DDE0";
+/** Restrained royal blue, sky and ice accents echo Autumic’s shared surface tokens. */
+const ROYAL = "#4f8ef7";
+const SKY = "#75c8ff";
+const ICE = "#badcff";
 
 function GlassShapes() {
   const group = useRef<THREE.Group>(null);
@@ -21,7 +21,7 @@ function GlassShapes() {
         <mesh position={[-3.4, 0.7, -1.5]}>
           <icosahedronGeometry args={[1.15, 0]} />
           <meshPhysicalMaterial
-            color={VIOLET}
+            color={ROYAL}
             transparent
             opacity={0.32}
             roughness={0.15}
@@ -33,7 +33,7 @@ function GlassShapes() {
         <mesh position={[3.6, -0.4, -2]}>
           <torusGeometry args={[0.9, 0.32, 24, 48]} />
           <meshPhysicalMaterial
-            color={ELECTRIC}
+            color={SKY}
             transparent
             opacity={0.28}
             roughness={0.2}
@@ -45,7 +45,7 @@ function GlassShapes() {
         <mesh position={[1.4, 1.6, -3]}>
           <sphereGeometry args={[0.55, 32, 32]} />
           <meshPhysicalMaterial
-            color={CYAN}
+            color={ICE}
             transparent
             opacity={0.3}
             roughness={0.1}
@@ -60,7 +60,7 @@ function GlassShapes() {
 function Particles() {
   const points = useRef<THREE.Points>(null);
   const positions = useMemo(() => {
-    const count = 90;
+    const count = 56;
     const arr = new Float32Array(count * 3);
     let seed = 42;
     const rand = () => {
@@ -83,7 +83,7 @@ function Particles() {
       <bufferGeometry>
         <bufferAttribute attach="attributes-position" args={[positions, 3]} />
       </bufferGeometry>
-      <pointsMaterial color={ELECTRIC} size={0.045} transparent opacity={0.5} sizeAttenuation />
+      <pointsMaterial color={SKY} size={0.045} transparent opacity={0.5} sizeAttenuation />
     </points>
   );
 }
@@ -97,8 +97,8 @@ export default function Hero3DScene() {
       style={{ background: "transparent" }}
     >
       <ambientLight intensity={0.7} />
-      <directionalLight position={[6, 8, 4]} intensity={1.1} color="#cfc4ff" />
-      <pointLight position={[-5, -2, 2]} intensity={0.8} color={ELECTRIC} />
+      <directionalLight position={[6, 8, 4]} intensity={1.1} color="#c7e4ff" />
+      <pointLight position={[-5, -2, 2]} intensity={0.55} color={SKY} />
       <GlassShapes />
       <Particles />
     </Canvas>

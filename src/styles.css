@@ -76,38 +76,38 @@
 /* Luxe Glass: readable pearl surfaces with a scoped midnight counterpart. */
 :root {
   --radius: 0.75rem;
-  --scrim: oklch(0.08 0 0 / 55%);
-  --background: oklch(0.985 0 0);
-  --surface: oklch(0.955 0 0);
-  --foreground: oklch(0.16 0 0);
-  --navy: oklch(0.16 0 0);
-  --body: oklch(0.42 0 0);
-  --card: oklch(1 0 0);
+  --scrim: oklch(0.09 0.012 262 / 66%);
+  --background: oklch(0.985 0.008 255);
+  --surface: oklch(0.965 0.016 255);
+  --foreground: oklch(0.22 0.06 265);
+  --navy: oklch(0.22 0.06 265);
+  --body: oklch(0.45 0.03 260);
+  --card: oklch(0.997 0.004 262);
   --card-foreground: var(--foreground);
-  --popover: oklch(0.995 0 0);
+  --popover: oklch(0.997 0.004 262);
   --popover-foreground: var(--foreground);
-  --primary: oklch(0.18 0 0);
-  --primary-foreground: oklch(0.99 0 0);
-  --violet-soft: oklch(0.94 0 0);
-  --secondary: oklch(0.94 0 0);
-  --secondary-foreground: oklch(0.2 0 0);
-  --muted: oklch(0.95 0 0);
-  --muted-foreground: oklch(0.45 0 0);
-  --accent: oklch(0.92 0 0);
-  --accent-foreground: oklch(0.2 0 0);
-  --destructive: oklch(0.52 0.2 25);
-  --destructive-foreground: oklch(0.99 0 0);
-  --success: oklch(0.43 0.11 160);
-  --warning: oklch(0.48 0.12 65);
-  --border: oklch(0.55 0 0 / 20%);
-  --input: oklch(0.55 0 0 / 32%);
-  --ring: oklch(0.28 0 0 / 55%);
-  --chart-1: var(--primary);
-  --chart-2: oklch(0.56 0.19 260);
-  --chart-3: oklch(0.5 0.11 180);
-  --chart-4: oklch(0.62 0.14 65);
-  --chart-5: oklch(0.6 0.17 345);
-  --sidebar: oklch(0.97 0 0);
+  --primary: oklch(0.55 0.21 262);
+  --primary-foreground: oklch(0.99 0.005 255);
+  --violet-soft: oklch(0.94 0.024 262);
+  --secondary: oklch(0.955 0.022 255);
+  --secondary-foreground: oklch(0.24 0.035 262);
+  --muted: oklch(0.955 0.012 262);
+  --muted-foreground: oklch(0.48 0.024 262);
+  --accent: oklch(0.93 0.04 255);
+  --accent-foreground: oklch(0.35 0.15 262);
+  --destructive: oklch(0.54 0.2 25);
+  --destructive-foreground: oklch(0.99 0.005 262);
+  --success: oklch(0.56 0.14 155);
+  --warning: oklch(0.55 0.12 70);
+  --border: oklch(0.56 0.03 262 / 19%);
+  --input: oklch(0.56 0.03 262 / 30%);
+  --ring: oklch(0.53 0.186 262 / 62%);
+  --chart-1: oklch(0.55 0.21 262);
+  --chart-2: oklch(0.72 0.13 218);
+  --chart-3: oklch(0.4 0.14 265);
+  --chart-4: oklch(0.8 0.08 240);
+  --chart-5: oklch(0.68 0.15 285);
+  --sidebar: oklch(0.975 0.012 255);
   --sidebar-foreground: var(--foreground);
   --sidebar-primary: var(--primary);
   --sidebar-primary-foreground: var(--primary-foreground);
@@ -115,65 +115,102 @@
   --sidebar-accent-foreground: var(--accent-foreground);
   --sidebar-border: var(--border);
   --sidebar-ring: var(--ring);
-  --glass: oklch(1 0 0 / 76%);
-  --electric: oklch(0.5 0 0);
-  --cyan: oklch(0.68 0 0);
-  --drift-near: oklch(0.58 0 0);
-  --drift-edge: oklch(0.72 0 0);
-  --shadow-soft-v: 0 1px 0 oklch(1 0 0 / 80%) inset, 0 8px 24px -14px oklch(0.25 0.04 280 / 18%);
+  --glass: oklch(0.995 0.006 262 / 82%);
+  --electric: oklch(0.62 0.2 255);
+  --cyan: oklch(0.74 0.12 215);
+  --gradient-primary: linear-gradient(125deg, var(--primary), var(--electric));
+  --drift-near: oklch(0.58 0.186 262);
+  --drift-edge: oklch(0.72 0.155 262);
+  --shadow-soft-v: 0 1px 0 oklch(1 0 0 / 82%) inset, 0 10px 30px -16px oklch(0.2 0.04 262 / 16%);
   --shadow-elevated-v:
-    0 1px 0 oklch(1 0 0 / 85%) inset, 0 24px 60px -24px oklch(0.25 0.05 280 / 24%);
-  --shadow-glow-v: 0 6px 18px -8px oklch(0.2 0 0 / 18%);
+    0 1px 0 oklch(1 0 0 / 76%) inset, 0 24px 64px -28px oklch(0.2 0.05 262 / 22%);
+  --shadow-glow-v: 0 8px 22px -10px oklch(0.41 0.186 262 / 23%);
   --shadow-card: var(--shadow-soft-v);
   --gradient-sheen: linear-gradient(160deg, var(--glass), var(--card));
   --hero-glow:
     radial-gradient(
-      ellipse 65% 75% at 65% 30%,
-      color-mix(in oklab, var(--electric) 9%, transparent),
-      transparent 75%
+      ellipse 62% 72% at 72% 32%,
+      color-mix(in oklab, var(--electric) 12%, transparent),
+      transparent 76%
     ),
     linear-gradient(180deg, var(--surface), var(--background));
-  --workspace: oklch(0.965 0 0);
+  --workspace: oklch(0.97 0.014 255);
   --workspace-accent: var(--primary);
   --workspace-accent-foreground: var(--primary-foreground);
+  --page-atmosphere: linear-gradient(
+    132deg,
+    color-mix(in oklab, var(--primary) 7%, var(--background)),
+    var(--background) 44%,
+    color-mix(in oklab, var(--surface) 64%, var(--background))
+  );
   --ease-m3: cubic-bezier(0.2, 0, 0, 1);
   --ease-m3-emphasized: cubic-bezier(0.05, 0.7, 0.1, 1);
   color-scheme: light;
 }
 .dark,
 .midnight {
-  --background: oklch(0.105 0 0);
-  --surface: oklch(0.15 0 0);
-  --foreground: oklch(0.97 0 0);
-  --body: oklch(0.78 0 0);
-  --card: oklch(0.17 0 0);
+  --background: oklch(0.15 0.035 265);
+  --surface: oklch(0.18 0.04 265);
+  --foreground: oklch(0.96 0.01 255);
+  --body: oklch(0.74 0.025 262);
+  --card: oklch(0.195 0.042 265);
   --card-foreground: var(--foreground);
-  --popover: var(--card);
+  --popover: oklch(0.205 0.042 265);
   --popover-foreground: var(--foreground);
-  --primary: oklch(0.94 0 0);
-  --primary-foreground: oklch(0.12 0 0);
-  --secondary: oklch(0.22 0 0);
+  --primary: oklch(0.68 0.17 258);
+  --primary-foreground: oklch(0.15 0.04 265);
+  --secondary: oklch(0.24 0.045 265);
   --secondary-foreground: var(--foreground);
-  --muted: var(--secondary);
-  --muted-foreground: oklch(0.7 0 0);
-  --accent: oklch(0.24 0 0);
-  --accent-foreground: oklch(0.96 0 0);
+  --muted: oklch(0.23 0.04 265);
+  --muted-foreground: oklch(0.7 0.028 262);
+  --accent: oklch(0.28 0.07 262);
+  --accent-foreground: oklch(0.94 0.018 262);
   --violet-soft: var(--accent);
-  --border: oklch(0.82 0 0 / 16%);
-  --input: oklch(0.82 0 0 / 26%);
-  --ring: oklch(0.92 0 0 / 55%);
-  --success: oklch(0.77 0.12 165);
-  --destructive: oklch(0.76 0.14 25);
-  --warning: oklch(0.8 0.13 75);
-  --glass: oklch(0.15 0 0 / 82%);
-  --sidebar: var(--surface);
-  --hero-glow: radial-gradient(
-    ellipse 70% 100% at 70% 50%,
-    color-mix(in oklab, var(--electric) 12%, transparent),
-    transparent 75%
+  --border: oklch(0.82 0.025 262 / 17%);
+  --input: oklch(0.82 0.025 262 / 27%);
+  --ring: oklch(0.78 0.217 262 / 68%);
+  --success: oklch(0.76 0.14 155);
+  --destructive: oklch(0.74 0.16 25);
+  --warning: oklch(0.82 0.13 77);
+  --chart-1: oklch(0.68 0.17 258);
+  --chart-2: oklch(0.8 0.11 215);
+  --chart-3: oklch(0.55 0.15 265);
+  --chart-4: oklch(0.85 0.06 240);
+  --chart-5: oklch(0.72 0.14 290);
+  --glass: oklch(0.18 0.022 262 / 87%);
+  --electric: oklch(0.72 0.16 252);
+  --cyan: oklch(0.8 0.11 215);
+  --drift-near: oklch(0.73 0.217 262);
+  --drift-edge: oklch(0.85 0.163 262);
+  --sidebar: oklch(0.165 0.038 265);
+  --sidebar-foreground: var(--foreground);
+  --sidebar-primary: var(--primary);
+  --sidebar-primary-foreground: var(--primary-foreground);
+  --sidebar-accent: oklch(0.235 0.03 262);
+  --sidebar-accent-foreground: var(--foreground);
+  --sidebar-border: var(--border);
+  --sidebar-ring: var(--ring);
+  --hero-glow:
+    radial-gradient(
+      ellipse 66% 80% at 75% 32%,
+      color-mix(in oklab, var(--electric) 15%, transparent),
+      transparent 76%
+    ),
+    linear-gradient(180deg, var(--surface), var(--background));
+  --shadow-soft-v:
+    0 1px 0 oklch(1 0.01 262 / 5%) inset, 0 14px 34px -18px oklch(0.04 0.03 262 / 48%);
+  --shadow-elevated-v:
+    0 1px 0 oklch(1 0.01 262 / 6%) inset, 0 28px 74px -28px oklch(0.035 0.035 262 / 58%);
+  --shadow-glow-v: 0 9px 24px -12px oklch(0.76 0.217 262 / 28%);
+  --workspace: oklch(0.165 0.038 265);
+  --workspace-accent: var(--primary);
+  --workspace-accent-foreground: var(--primary-foreground);
+  --page-atmosphere: linear-gradient(
+    132deg,
+    color-mix(in oklab, var(--primary) 8%, var(--background)),
+    var(--background) 44%,
+    color-mix(in oklab, var(--surface) 64%, var(--background))
   );
-  --shadow-soft-v: 0 1px 0 oklch(1 0 0 / 6%) inset, 0 12px 28px -16px oklch(0 0 0 / 40%);
-  --shadow-elevated-v: 0 24px 60px -24px oklch(0 0 0 / 50%);
   color-scheme: dark;
 }
 
@@ -577,9 +614,9 @@
   color: var(--primary);
 }
 .admin-workspace .card-premium {
-  box-shadow: none;
   background-image: none;
-  border-radius: 8px;
+  box-shadow: var(--shadow-soft-v);
+  border-radius: 10px;
 }
 .admin-workspace h1,
 .admin-workspace h2 {
@@ -588,24 +625,19 @@
 .admin-workspace main {
   min-width: 0;
 }
-.admin-workspace button {
-  border-radius: 6px;
-}
 .admin-workspace table td {
   overflow-wrap: anywhere;
 }
 .admin-workspace .workspace-panel {
-  border: 0;
-  border-radius: 0;
-  background: transparent;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background-color: var(--card);
 }
 .admin-workspace .workspace-panel > header {
-  padding-left: 0;
-  padding-right: 0;
+  padding: 1rem 1.25rem;
 }
 .admin-workspace .workspace-panel > div {
-  padding-left: 0;
-  padding-right: 0;
+  padding: 1.25rem;
 }
 .workspace-chart {
   height: 176px;
@@ -987,49 +1019,8 @@ html {
   min-width: 0;
 }
 
-
-/*
- * Admin workspace theme isolation.
- * The authenticated shell may be mounted under a global .dark theme class.
- * Keep the control center on the site's pearl/light palette by defining every
- * semantic token locally, rather than overriding background alone.
- */
+/* Admin workspace shares the same theme tokens as customer and public screens. */
 .admin-workspace {
-  color-scheme: light;
-  --background: oklch(0.965 0 0);
-  --foreground: oklch(0.16 0 0);
-  --surface: oklch(0.955 0 0);
-  --body: oklch(0.42 0 0);
-  --card: oklch(1 0 0);
-  --card-foreground: oklch(0.16 0 0);
-  --popover: oklch(1 0 0);
-  --popover-foreground: oklch(0.16 0 0);
-  --primary: oklch(0.18 0 0);
-  --primary-foreground: oklch(0.99 0 0);
-  --secondary: oklch(0.93 0 0);
-  --secondary-foreground: oklch(0.2 0 0);
-  --muted: oklch(0.94 0 0);
-  --muted-foreground: oklch(0.43 0 0);
-  --accent: oklch(0.91 0 0);
-  --accent-foreground: oklch(0.18 0 0);
-  --destructive: oklch(0.55 0.2 25);
-  --destructive-foreground: oklch(0.99 0 0);
-  --success: oklch(0.48 0.12 160);
-  --warning: oklch(0.52 0.12 65);
-  --border: oklch(0.55 0 0 / 22%);
-  --input: oklch(0.55 0 0 / 34%);
-  --ring: oklch(0.28 0 0 / 58%);
-  --sidebar: oklch(0.985 0 0);
-  --sidebar-foreground: oklch(0.16 0 0);
-  --sidebar-primary: oklch(0.18 0 0);
-  --sidebar-primary-foreground: oklch(0.99 0 0);
-  --sidebar-accent: oklch(0.92 0 0);
-  --sidebar-accent-foreground: oklch(0.18 0 0);
-  --sidebar-border: oklch(0.55 0 0 / 18%);
-  --sidebar-ring: oklch(0.28 0 0 / 58%);
-  --workspace: oklch(0.965 0 0);
-  --workspace-accent: oklch(0.18 0 0);
-  --workspace-accent-foreground: oklch(0.99 0 0);
   background-color: var(--background);
   color: var(--foreground);
 }
@@ -1061,4 +1052,352 @@ html {
 
 .admin-workspace :where(button, a, input, textarea, select, [role="switch"]):focus-visible {
   outline-color: var(--ring);
+}
+
+/* Autumic motion and depth system: low-cost transforms, clear state feedback, and mobile-safe surfaces. */
+@keyframes heading-arrive {
+  from {
+    opacity: 0.72;
+    translate: 0 10px;
+  }
+  to {
+    opacity: 1;
+    translate: 0 0;
+  }
+}
+@keyframes supporting-copy-arrive {
+  from {
+    opacity: 0.72;
+    translate: 0 8px;
+  }
+  to {
+    opacity: 1;
+    translate: 0 0;
+  }
+}
+@keyframes workspace-chart-arrive {
+  from {
+    transform: scaleY(0.28);
+    opacity: 0.45;
+  }
+  to {
+    transform: scaleY(1);
+    opacity: 0.88;
+  }
+}
+@keyframes success-toast-arrive {
+  from {
+    opacity: 0.5;
+    transform: translateY(7px) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+.route-entrance main > :is(section, div):first-child :is(h1, .h-display),
+.route-entrance main > h1,
+.route-entrance .admin-workspace main h1,
+.route-entrance .customer-workspace main h1 {
+  animation: heading-arrive 650ms var(--ease-m3-emphasized) both;
+}
+.route-entrance main > :is(section, div):first-child :is(.lead, h1 + p),
+.route-entrance .admin-workspace main h1 + p,
+.route-entrance .customer-workspace main h1 + p {
+  animation: supporting-copy-arrive 680ms 70ms var(--ease-m3-emphasized) both;
+}
+.workspace-chart-bar {
+  transform-origin: 50% 100%;
+  animation: workspace-chart-arrive 720ms var(--ease-m3-emphasized) both;
+}
+.admin-workspace .workspace-header,
+.customer-workspace .workspace-header {
+  border-color: color-mix(in oklab, var(--border) 82%, transparent);
+  box-shadow: 0 1px 0 color-mix(in oklab, var(--foreground) 3%, transparent);
+}
+.admin-workspace aside,
+.customer-workspace aside {
+  border-color: color-mix(in oklab, var(--border) 82%, transparent);
+}
+.admin-workspace .line-nav-item[data-active="true"],
+.customer-workspace .line-nav-item[data-active="true"] {
+  box-shadow: inset 2px 0 0 var(--primary);
+}
+.admin-workspace .workspace-panel,
+.customer-workspace .workspace-panel {
+  background-color: transparent;
+}
+.admin-workspace :where(input, textarea, select),
+.customer-workspace :where(input, textarea, select) {
+  border-color: var(--input);
+  border-radius: 0.5rem;
+  transition:
+    border-color 180ms var(--ease-m3),
+    box-shadow 180ms var(--ease-m3),
+    background-color 180ms var(--ease-m3);
+}
+.admin-workspace :where(input, textarea, select):focus,
+.customer-workspace :where(input, textarea, select):focus {
+  border-color: var(--ring);
+  box-shadow: 0 0 0 3px color-mix(in oklab, var(--ring) 19%, transparent);
+}
+.admin-workspace table :where(th, td),
+.customer-workspace table :where(th, td) {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+[data-sonner-toast][data-type="success"] {
+  animation: success-toast-arrive 260ms var(--ease-m3-emphasized) both;
+}
+[data-sonner-toast][data-type="success"] [data-icon] svg {
+  animation: success-toast-arrive 320ms var(--ease-m3-emphasized) both;
+}
+[data-sonner-toast][data-type="error"] {
+  animation: success-toast-arrive 220ms var(--ease-m3-emphasized) both;
+}
+@media (max-width: 639px) {
+  .glass-navigation {
+    backdrop-filter: blur(10px) saturate(125%);
+  }
+  .workspace-header {
+    backdrop-filter: blur(8px);
+  }
+  .home-chat {
+    backdrop-filter: blur(10px);
+  }
+  .admin-workspace main,
+  .customer-workspace main {
+    padding-bottom: max(1rem, env(safe-area-inset-bottom, 0px));
+  }
+}
+
+/* Keep the homepage's established backdrop; give every other route a quiet blue atmosphere. */
+.route-entrance:not(:has(.home-hero)) > :first-child {
+  background-image:
+    radial-gradient(
+      ellipse 78% 42% at 50% 0%,
+      color-mix(in oklab, var(--primary) 12%, transparent),
+      transparent 75%
+    ),
+    var(--page-atmosphere);
+  background-position:
+    center top,
+    center top;
+  background-repeat: no-repeat;
+  background-size:
+    100% 44rem,
+    100% 44rem;
+}
+.route-entrance:not(:has(.home-hero)) {
+  min-height: 100vh;
+  background-color: var(--background);
+  background-image: var(--page-atmosphere);
+  background-position: 48% 0;
+  background-repeat: no-repeat;
+  background-size: 120% 44rem;
+  animation: page-atmosphere-drift 36s ease-in-out infinite alternate;
+}
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .surface-card {
+    transition:
+      transform 280ms var(--ease-m3-emphasized),
+      border-color 280ms var(--ease-m3),
+      box-shadow 280ms var(--ease-m3);
+  }
+  .surface-card:hover {
+    transform: translateY(-3px);
+    box-shadow: var(--shadow-elevated-v);
+  }
+}
+
+.admin-workspace,
+.customer-workspace {
+  background-image: var(--page-atmosphere);
+  background-position: top center;
+  background-repeat: no-repeat;
+  background-size: 100% 44rem;
+}
+.admin-workspace .workspace-header,
+.customer-workspace .workspace-header {
+  top: max(0.75rem, env(safe-area-inset-top, 0px));
+  margin: 0.75rem 0.75rem 0;
+  height: 3.5rem;
+  border: 1px solid var(--border);
+  border-radius: 1rem;
+  box-shadow: var(--shadow-soft-v);
+}
+@media (min-width: 640px) {
+  .admin-workspace .workspace-header,
+  .customer-workspace .workspace-header {
+    margin: 1rem 1.5rem 0;
+  }
+}
+.contact-form {
+  align-self: start;
+}
+.contact-success-check {
+  transform-origin: center;
+  animation: success-toast-arrive 360ms var(--ease-m3-emphasized) both;
+}
+@media (prefers-reduced-motion: reduce) {
+  .contact-success-check {
+    animation: none;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .route-entrance main > :is(section, div):first-child :is(h1, .h-display, .lead, h1 + p),
+  .route-entrance main > h1,
+  .route-entrance .admin-workspace main h1,
+  .route-entrance .admin-workspace main h1 + p,
+  .route-entrance .customer-workspace main h1,
+  .route-entrance .customer-workspace main h1 + p,
+  .workspace-chart-bar,
+  [data-sonner-toast][data-type="success"],
+  [data-sonner-toast][data-type="success"] [data-icon] svg,
+  [data-sonner-toast][data-type="error"] {
+    animation: none;
+  }
+}
+
+/* Phone-friendly customer workspace */
+.workspace-tabbar {
+  padding-bottom: max(0.375rem, env(safe-area-inset-bottom));
+}
+@media (max-width: 639px) {
+  .customer-workspace main h1 {
+    font-size: clamp(1.5rem, 6.5vw, 2rem);
+    line-height: 1.15;
+  }
+  .customer-workspace main [class*="text-3xl"],
+  .customer-workspace main [class*="text-4xl"] {
+    font-size: clamp(1.4rem, 7vw, 1.9rem);
+    overflow-wrap: anywhere;
+  }
+  .customer-workspace main table {
+    display: block;
+    overflow-x: auto;
+    white-space: nowrap;
+    -webkit-overflow-scrolling: touch;
+  }
+  .customer-workspace main [role="tablist"] {
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+}
+@media (pointer: coarse) {
+  .customer-workspace main button,
+  .customer-workspace main [role="switch"],
+  .customer-workspace main a[class*="btn"],
+  .customer-workspace main select,
+  .customer-workspace main input:not([type="checkbox"]):not([type="radio"]) {
+    min-height: 44px;
+  }
+  .customer-workspace main [role="switch"] {
+    min-width: 52px;
+  }
+  .customer-workspace main button:active {
+    transform: scale(0.97);
+  }
+}
+
+/* Autumic interaction finish: tactile controls, clear title hierarchy, and quiet depth. */
+@keyframes autumic-button-press {
+  0% {
+    opacity: 0.18;
+    transform: scale(0.35);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(1.3);
+  }
+}
+@keyframes autumic-title-rule {
+  from {
+    opacity: 0;
+    transform: scaleX(0.25);
+  }
+  to {
+    opacity: 1;
+    transform: scaleX(1);
+  }
+}
+@keyframes page-atmosphere-drift {
+  from {
+    background-position: 48% 0;
+  }
+  to {
+    background-position: 52% 2rem;
+  }
+}
+.autumic-button {
+  position: relative;
+  isolation: isolate;
+  transform-style: preserve-3d;
+}
+.autumic-button::after {
+  content: "";
+  position: absolute;
+  inset: -2px;
+  z-index: 0;
+  border-radius: inherit;
+  background: radial-gradient(
+    circle at center,
+    color-mix(in oklab, var(--foreground) 14%, transparent),
+    transparent 64%
+  );
+  opacity: 0;
+  pointer-events: none;
+  transform: scale(0.65);
+}
+.autumic-button:active:not(:disabled) {
+  transform: translateY(1px) scale(0.97);
+}
+.autumic-button:active:not(:disabled)::after {
+  animation: autumic-button-press 420ms var(--ease-m3-emphasized) both;
+}
+.autumic-button-primary {
+  background-image: var(--gradient-primary);
+  box-shadow: var(--shadow-glow-v);
+}
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .autumic-button-primary:hover:not(:disabled) {
+    transform: translateY(-1px);
+    box-shadow: var(--shadow-elevated-v);
+  }
+  .autumic-button:hover .lucide-arrow-right,
+  .autumic-button:hover .lucide-arrow-up-right {
+    transform: translateX(2px);
+  }
+  .surface-card:hover {
+    transform: perspective(900px) translateY(-2px) rotateX(0.35deg);
+  }
+}
+.route-entrance h1:not(.flex)::after {
+  content: "";
+  display: block;
+  width: 2.5rem;
+  height: 3px;
+  margin-top: 0.42em;
+  border-radius: 999px;
+  background: linear-gradient(90deg, var(--primary), var(--electric));
+  transform-origin: left center;
+  animation: autumic-title-rule 620ms var(--ease-m3-emphasized) both;
+}
+@media (prefers-reduced-motion: reduce) {
+  .autumic-button:active:not(:disabled),
+  .autumic-button-primary:hover:not(:disabled) {
+    transform: none;
+  }
+  .autumic-button::after {
+    display: none;
+  }
+  .route-entrance:not(:has(.home-hero)) {
+    animation: none;
+    background-position: center top;
+  }
+  .route-entrance h1:not(.flex)::after {
+    width: 2.5rem;
+    animation: none;
+  }
 }

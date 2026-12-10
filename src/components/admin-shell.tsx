@@ -396,7 +396,7 @@ export function AdminShell({ children }: { children: ReactNode }) {
   );
   return (
     <div className="admin-workspace min-h-screen bg-background">
-      <aside className="fixed inset-y-0 left-0 z-40 hidden w-64 flex-col border-r border-border bg-sidebar p-4 xl:flex">
+      <aside className="fixed inset-y-4 left-4 z-40 hidden w-64 flex-col rounded-2xl border border-border bg-sidebar p-4 shadow-soft xl:flex">
         {navigation}
       </aside>
       <Sheet open={open} onOpenChange={setOpen}>
@@ -406,8 +406,8 @@ export function AdminShell({ children }: { children: ReactNode }) {
           {navigation}
         </SheetContent>
       </Sheet>
-      <div className="min-w-0 xl:pl-64">
-        <header className="sticky top-0 z-30 flex h-16 items-center gap-3 border-b border-border workspace-header px-4 sm:px-8">
+      <div className="min-w-0 xl:pl-72">
+        <header className="workspace-header sticky z-30 flex items-center gap-3 px-3 sm:px-5">
           <Button
             variant="ghost"
             size="icon"
@@ -441,7 +441,10 @@ export function AdminShell({ children }: { children: ReactNode }) {
             <AssistantPanel />
           </div>
         </header>
-        <main id="main-content" className="mx-auto max-w-[1440px] px-4 py-7 sm:px-8 sm:py-9">
+        <main
+          id="main-content"
+          className="mx-auto max-w-[1440px] px-4 pb-8 pt-5 sm:px-8 sm:pb-10 sm:pt-7"
+        >
           {children}
         </main>
       </div>

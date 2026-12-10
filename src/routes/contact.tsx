@@ -88,7 +88,7 @@ function ContactPage() {
   return (
     <div className="min-h-screen bg-background">
       <SiteHeader />
-      <main className="mx-auto grid max-w-5xl gap-10 px-4 py-14 md:grid-cols-[1fr_1.4fr]">
+      <main className="mx-auto grid max-w-6xl gap-8 px-4 py-16 sm:px-6 sm:py-20 lg:grid-cols-[minmax(0,.9fr)_minmax(0,1.1fr)] lg:gap-12">
         <section className="relative">
           <Hero3D />
           <h1 className="relative text-4xl font-extrabold tracking-tight md:text-5xl">
@@ -155,10 +155,10 @@ function ContactPage() {
           </div>
         </section>
 
-        <section className="rounded-2xl border border-border bg-card p-6 shadow-sm">
+        <section className="contact-form surface-card p-6 sm:p-8">
           {result?.status === "sent" ? (
             <div className="flex flex-col items-center py-10 text-center">
-              <CheckCircle2 className="h-10 w-10 text-primary" />
+              <CheckCircle2 className="contact-success-check h-10 w-10 text-primary" />
               <h2 className="mt-3 text-xl font-bold">
                 {t("Message sent", "বার্তা পাঠানো হয়েছে")}
               </h2>
@@ -171,6 +171,7 @@ function ContactPage() {
             </div>
           ) : (
             <form onSubmit={onSubmit} noValidate className="space-y-4">
+              <h2 className="mb-5 text-xl font-semibold">{t("Send a message", "বার্তা পাঠান")}</h2>
               <div className="grid gap-4 sm:grid-cols-2">
                 <FieldBox id="name" label={t("Name", "নাম")} error={errors["name"]}>
                   <Input id="name" value={form.name} onChange={set("name")} autoComplete="name" />

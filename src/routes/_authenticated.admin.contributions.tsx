@@ -11,6 +11,22 @@ import { getAdminContributions, saveContributions } from "@/lib/contributions.fu
 import { contributionsSchema, type Contributor } from "@/lib/contributions";
 
 export const Route = createFileRoute("/_authenticated/admin/contributions")({
+  head: () => ({
+    meta: [
+      { title: "Contributions — Autumic Control Center" },
+      {
+        name: "description",
+        content: "Manage contributor profiles published on the Autumic website.",
+      },
+      { property: "og:title", content: "Contributions — Autumic Control Center" },
+      {
+        property: "og:description",
+        content: "Manage contributor profiles published on the Autumic website.",
+      },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
+    ],
+  }),
   component: ContributionsAdminPage,
 });
 const blank = (): Contributor => ({

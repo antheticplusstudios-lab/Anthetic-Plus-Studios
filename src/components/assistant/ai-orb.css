@@ -10,7 +10,7 @@
   --core-b: var(--primary);
   --core-c: color-mix(in oklab, var(--primary), black 72%);
   --halo: color-mix(in oklab, var(--primary), transparent 42%);
-  --eye: var(--background);
+
   position: relative;
   width: var(--size);
   height: var(--size);
@@ -19,12 +19,10 @@
   isolation: isolate;
 }
 .ai-orb[data-state="success"] {
-  --halo: oklch(0.75 0.16 165 / 55%);
-  --eye: oklch(0.9 0.14 165);
+  --halo: color-mix(in oklab, var(--success), transparent 45%);
 }
 .ai-orb[data-state="error"] {
   --halo: oklch(0.7 0.18 20 / 50%);
-  --eye: oklch(0.88 0.1 25);
 }
 
 .ai-orb__halo {
@@ -120,7 +118,7 @@
   );
 }
 .ai-orb[data-state="success"] .ai-orb__spin {
-  border-color: oklch(0.72 0.14 165 / 70%);
+  border-color: oklch(0.72 0.217 262 / 70%);
 }
 .ai-orb[data-state="error"] .ai-orb__spin {
   border-color: oklch(0.7 0.16 25 / 60%);
@@ -151,7 +149,7 @@
   animation-delay: calc(var(--k) * -0.4s);
 }
 .ai-orb[data-state="listening"] .ai-orb__bars i {
-  background: oklch(0.65 0.15 200);
+  background: oklch(0.65 0.15 218);
 }
 @keyframes ai-orb-bar {
   0%,
@@ -179,7 +177,7 @@
     inset 10px 14px 30px oklch(1 0 0 / 22%),
     0 30px 60px -20px color-mix(in oklab, var(--primary), transparent 45%),
     0 0 0 6px oklch(1 0 0 / 55%),
-    0 0 0 7px oklch(0.8 0.08 285 / 50%);
+    0 0 0 7px color-mix(in oklab, var(--cyan), transparent 55%);
   transform: scale(calc(1 + 0.05 * var(--orb-level)));
   will-change: transform;
 }
@@ -195,61 +193,39 @@
   transform: rotate(-24deg);
 }
 
-.ai-orb__face {
+.ai-orb__mark {
   position: absolute;
-  inset: 0;
-  display: grid;
-  place-items: center;
-  transition: transform 0.5s cubic-bezier(0.2, 0.8, 0.2, 1);
+  top: 22%;
+  left: 22%;
+  width: 56%;
+  height: 56%;
+  z-index: 2;
+  filter: drop-shadow(
+    0 0 calc(6px + 14px * var(--orb-level)) color-mix(in oklab, var(--cyan), white 20%)
+  );
+  opacity: calc(0.82 + 0.18 * var(--orb-level));
+  transform: scale(calc(1 + 0.04 * var(--orb-level)));
+  transition: filter 0.4s ease;
 }
-.ai-orb__eyes {
-  display: flex;
-  gap: 18%;
-  width: 100%;
-  justify-content: center;
-  transform: translateY(-6%);
-}
-.ai-orb__eye {
-  width: 9%;
-  aspect-ratio: 0.55;
-  min-width: 10px;
-  border-radius: 999px;
-  background: var(--eye);
-  box-shadow:
-    0 0 14px var(--eye),
-    0 0 2px oklch(1 0 0);
-  animation: ai-orb-blink 5.5s infinite;
-  transform-origin: center;
-  transition:
-    background 0.4s ease,
-    height 0.3s ease,
-    border-radius 0.3s ease;
-}
-.ai-orb__mouth {
+.ai-orb__canvas {
   position: absolute;
-  top: 61%;
-  left: 50%;
-  width: 16%;
-  height: calc(5% + 9% * var(--mouth, 0));
-  translate: -50% 0;
-  border: 3px solid var(--eye);
-  border-top: 0;
-  border-radius: 0 0 999px 999px;
-  filter: drop-shadow(0 0 5px var(--eye));
+  inset: -30%;
+  z-index: 1;
+  pointer-events: none;
 }
-
-/* Listening: wider eyes, face leans in, ripple ring */
-.ai-orb[data-state="listening"] .ai-orb__eye {
-  transform: scale(1.12);
-}
-.ai-orb[data-state="listening"] .ai-orb__face {
-  transform: translateY(-2%) scale(1.03);
+.ai-orb[data-glass="true"] .ai-orb__core {
+  background: radial-gradient(
+    circle at 50% 55%,
+    color-mix(in oklab, var(--primary), transparent 70%),
+    transparent 70%
+  );
+  box-shadow: none;
 }
 .ai-orb__ripple {
   position: absolute;
   inset: 20%;
   border-radius: 50%;
-  border: 2px solid color-mix(in oklab, var(--primary), transparent 50%);
+  border: 2px solid color-mix(in oklab, var(--cyan), transparent 45%);
   opacity: 0;
 }
 .ai-orb:is([data-state="listening"], [data-state="speaking"]) .ai-orb__ripple {
@@ -259,49 +235,15 @@
 .ai-orb[data-state="speaking"] .ai-orb__ripple--2 {
   animation-delay: 1s;
 }
-
-/* Processing: eyes look around, rings speed up */
-.ai-orb[data-state="processing"] .ai-orb__eyes {
-  animation: ai-orb-look 1.8s ease-in-out infinite;
+.ai-orb[data-state="processing"] .ai-orb__mark {
+  animation: ai-orb-think 1.6s ease-in-out infinite;
 }
-.ai-orb[data-state="processing"] .ai-orb__mouth {
-  width: 8%;
-  height: 3%;
-  border-radius: 999px;
-  border: 3px solid var(--eye);
+@keyframes ai-orb-think {
+  50% {
+    opacity: 0.6;
+  }
 }
-
-/* Speaking: mouth follows --mouth (set from audio level) */
-.ai-orb[data-state="speaking"] .ai-orb__mouth {
-  border-radius: 40% 40% 999px 999px / 30% 30% 999px 999px;
-  border-top: 3px solid var(--eye);
-  background: oklch(0.2 0.1 275 / 60%);
-}
-
-/* Success: happy ^ ^ eyes */
-.ai-orb[data-state="success"] .ai-orb__eye {
-  aspect-ratio: 1.6;
-  background: transparent;
-  border: 3px solid var(--eye);
-  border-bottom: 0;
-  border-radius: 999px 999px 0 0;
-  box-shadow: none;
-  filter: drop-shadow(0 0 6px var(--eye));
-  animation: none;
-}
-
-/* Error: flattened eyes, worried mouth, one small shake */
-.ai-orb[data-state="error"] .ai-orb__eye {
-  aspect-ratio: 2.4;
-  animation: none;
-}
-.ai-orb[data-state="error"] .ai-orb__mouth {
-  border: 3px solid var(--eye);
-  border-bottom: 0;
-  border-radius: 999px 999px 0 0;
-  top: 64%;
-}
-.ai-orb[data-state="error"] .ai-orb__face {
+.ai-orb[data-state="error"] .ai-orb__body {
   animation: ai-orb-shake 0.5s ease-in-out 1;
 }
 
@@ -399,9 +341,6 @@
   animation-play-state: paused;
 }
 
-.ai-orb[data-state="speaking"] .ai-orb__face {
-  animation: ai-orb-talk 0.6s ease-in-out infinite;
-}
 @keyframes ai-orb-talk {
   0%,
   100% {

@@ -16,7 +16,7 @@ export function WhatsAppFloat() {
       aria-label="Chat with Autumic on WhatsApp"
       title="Chat with Autumic"
       className={cn(
-        "fixed right-5 z-40 grid size-14 place-items-center rounded-full border border-white/20 bg-[#128c52] text-white shadow-[0_12px_35px_rgba(0,0,0,.28)] transition-transform hover:scale-105 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2",
+        "fixed right-5 z-40 grid size-14 place-items-center rounded-full border border-primary-foreground/20 bg-primary text-primary-foreground shadow-[0_12px_35px_rgba(0,0,0,.28)] transition-transform hover:scale-105 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2",
         isHome
           ? "bottom-[calc(env(safe-area-inset-bottom,0px)_+_6rem)]"
           : "bottom-[calc(env(safe-area-inset-bottom,0px)_+_1.25rem)]",

@@ -1,4 +1,6 @@
-import { useEffect, useRef, type RefObject } from "react";
+import { lazy, Suspense, useEffect, useRef, useState, type RefObject } from "react";
+
+const OrbScene = lazy(() => import("./orb-scene"));
 import { approach, stateEnergy, type OrbState } from "@/components/assistant/pulse-orb";
 import { advanceOrbit } from "./orb-motion";
 import "./ai-orb.css";
@@ -34,6 +36,21 @@ export function AiOrb({
   const el = useRef<HTMLDivElement>(null);
   const stateRef = useRef(state);
   stateRef.current = state;
+  const [glass, setGlass] = useState(false);
+  useEffect(() => {
+    // Real-time glass only where it stays smooth: no reduced motion/data, WebGL available, not a low-end phone.
+    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const saveData = (navigator as Navigator & { connection?: { saveData?: boolean } }).connection
+      ?.saveData;
+    const lowEnd = (navigator.hardwareConcurrency ?? 8) < 4;
+    let webgl = false;
+    try {
+      webgl = !!document.createElement("canvas").getContext("webgl2");
+    } catch {
+      webgl = false;
+    }
+    setGlass(!reduced && !saveData && !lowEnd && webgl);
+  }, []);
 
   useEffect(() => {
     const node = el.current;
@@ -65,10 +82,6 @@ export function AiOrb({
           node.style.setProperty("--orb-level", level.toFixed(3));
           previousLevel = level;
         }
-        node.style.setProperty(
-          "--mouth",
-          s === "speaking" ? Math.min(1, level * 1.6).toFixed(3) : "0",
-        );
         ({ angle, velocity } = advanceOrbit(angle, velocity, s, dt));
         floatTime += Math.min(dt, 0.05);
         node.style.setProperty("--orbit-angle", `${angle.toFixed(3)}deg`);
@@ -111,6 +124,7 @@ export function AiOrb({
       ref={el}
       className={`ai-orb ${className}`}
       data-state={state}
+      data-glass={glass}
       data-unavailable={unavailable}
       style={size === undefined ? undefined : ({ "--size": `${size}px` } as React.CSSProperties)}
     >
@@ -122,13 +136,24 @@ export function AiOrb({
         <Orbit layer="back" />
         <Orbit layer="back" second />
         <span className="ai-orb__core" />
-        <div className="ai-orb__face">
-          <div className="ai-orb__eyes">
-            <span className="ai-orb__eye" />
-            <span className="ai-orb__eye" />
-          </div>
-          <span className="ai-orb__mouth" />
-        </div>
+        {glass && (
+          <Suspense fallback={null}>
+            <OrbScene stateRef={stateRef} levelRef={levelRef} />
+          </Suspense>
+        )}
+        <svg className="ai-orb__mark" viewBox="0 0 100 100" aria-hidden>
+          <defs>
+            <linearGradient id="ai-orb-mark" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stopColor="white" />
+              <stop offset="1" stopColor="white" stopOpacity="0.55" />
+            </linearGradient>
+          </defs>
+          <path
+            d="M50 18 L76 80 H63 L57.5 66 H42.5 L37 80 H24 Z M46.2 56 H53.8 L50 46 Z"
+            fill="url(#ai-orb-mark)"
+            fillRule="evenodd"
+          />
+        </svg>
         <Orbit layer="front" />
         <Orbit layer="front" second />
       </div>
