@@ -54,7 +54,7 @@ const DOCS: Doc[] = [
     en: [
       "Ordering & payment",
       [
-        "Choose a product and a billing interval (monthly or yearly) on the Pricing page. Yearly plans apply the discount shown on each product.",
+        "Choose an automation from the Automations page and open its detail page to review the scope. Autumic uses custom-scoped packages rather than a public fixed-price list; request a proposal or sign in and continue to secure checkout to view the billing options available for your account.",
         "No credit card or payment gateway is required. Pay by bank transfer, crypto or mobile money, then submit the transaction reference with your order.",
         "A person verifies every payment. Once approved, your automation is activated with the exact expiry date shown on the order.",
       ],
@@ -62,7 +62,7 @@ const DOCS: Doc[] = [
     bn: [
       "অর্ডার ও পেমেন্ট",
       [
-        "মূল্য পেজে একটি প্রোডাক্ট ও বিলিং সময়কাল (মাসিক বা বার্ষিক) বেছে নিন। বার্ষিক প্ল্যানে প্রতিটি প্রোডাক্টে দেখানো ছাড় প্রযোজ্য।",
+        "Automations পেজ থেকে একটি অটোমেশন বেছে তার বিস্তারিত পেজে কাজের পরিধি দেখুন। Autumic প্রকাশ্যে নির্দিষ্ট মূল্যতালিকার বদলে কাস্টম প্যাকেজ দেয়; প্রস্তাব চাইতে পারেন, অথবা সাইন ইন করে নিরাপদ চেকআউটে গেলে আপনার অ্যাকাউন্টের জন্য উপলভ্য বিলিং অপশন দেখতে পাবেন।",
         "কোনো ক্রেডিট কার্ড বা পেমেন্ট গেটওয়ে লাগে না। ব্যাংক ট্রান্সফার, ক্রিপ্টো বা মোবাইল মানি দিয়ে পেমেন্ট করে অর্ডারের সাথে ট্রানজ্যাকশন রেফারেন্স দিন।",
         "প্রতিটি পেমেন্ট একজন মানুষ যাচাই করেন। অনুমোদনের পর অর্ডারে দেখানো নির্দিষ্ট মেয়াদসহ আপনার অটোমেশন চালু হয়।",
       ],
