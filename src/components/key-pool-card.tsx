@@ -115,8 +115,9 @@ export function PoolCard({
     <Panel
       title={pool.label}
       description={pool.hint}
+      className="min-w-0"
       actions={
-        <div className="flex items-center gap-2">
+        <div className="flex w-full flex-wrap items-center gap-2 sm:w-auto sm:justify-end">
           <Pill tone={liveCount > 0 ? "good" : "warn"} text={`${liveCount}/${pool.maxKeys} live`} />
           <Button size="sm" disabled={full} onClick={() => setOpen(true)}>
             <Plus className="mr-1 h-4 w-4" /> Add key
@@ -130,14 +131,14 @@ export function PoolCard({
           description={`Add up to ${pool.maxKeys}. When one hits its limit the next takes over automatically.`}
         />
       ) : (
-        <ul className="divide-y">
+        <ul className="divide-y divide-border">
           {keys.map((k) => {
             const cooling = new Date(k.cooldownUntil).getTime() > Date.now();
             return (
-              <li key={k.id} className="flex flex-wrap items-center gap-3 py-3">
-                <div className="min-w-40 flex-1">
-                  <div className="font-medium">{k.label}</div>
-                  <div className="text-muted-foreground text-xs">
+              <li key={k.id} className="flex min-w-0 flex-wrap items-center gap-3 py-3">
+                <div className="min-w-0 flex-1 sm:min-w-40">
+                  <div className="break-words font-medium">{k.label}</div>
+                  <div className="text-muted-foreground break-words text-xs">
                     {k.llmProvider ? `${k.llmProvider} · ` : ""}••••{k.tail} · added {shortDate(k.createdAt)}
                   </div>
                 </div>
@@ -164,7 +165,7 @@ export function PoolCard({
                   <Activity className="mr-1 h-4 w-4" />
                   {testing === k.id ? "Testing…" : "Test"}
                 </Button>
-                <Button size="sm" variant="ghost" onClick={() => remove(k)}>
+                <Button size="sm" variant="ghost" onClick={() => remove(k)} aria-label={`Delete ${k.label}`}>
                   <Trash2 className="h-4 w-4" />
                 </Button>
               </li>
