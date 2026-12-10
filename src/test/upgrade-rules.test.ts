@@ -178,21 +178,12 @@ describe("automation capability catalog", () => {
     ]);
   });
 
-  it("advertises isolated LLM pools only for automations that call a model", () => {
-    const llmPool = [{ provider: "llm", label: "Language model API keys", maxKeys: 10 }];
-    expect(automationBySlug("ai-receptionist")?.pools).toEqual(llmPool);
-    expect(automationBySlug("workflow-automation")?.pools).toEqual(llmPool);
-    expect(automationBySlug("message-ai")?.pools).toEqual(llmPool);
-    expect(automationBySlug("ai-sales-agent")?.pools).toEqual([]);
-    expect(WEBSITE_ASSISTANT_POOLS).toContainEqual({
-      provider: "llm",
-      label: "Language model API keys",
-      maxKeys: 10,
-    });
-    expect(WEBSITE_ASSISTANT_POOLS).toContainEqual({
-      provider: "inworld",
-      label: "Inworld voice keys",
-      maxKeys: 5,
-    });
+  it("provides independent ten-key LLM and Inworld pools for every conversational surface", () => {
+    const expectedPools = [
+      { provider: "llm", label: "Language model API keys", maxKeys: 10 },
+      { provider: "inworld", label: "Inworld voice API keys", maxKeys: 10 },
+    ];
+    for (const automation of AUTOMATION_SUITE) expect(automation.pools).toEqual(expectedPools);
+    expect(WEBSITE_ASSISTANT_POOLS).toEqual(expectedPools);
   });
 });
