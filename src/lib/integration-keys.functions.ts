@@ -190,7 +190,7 @@ export const adminTestIntegrationKey = createServerFn({ method: "POST" })
         const headers: Record<string, string> = llmProvider === "anthropic"
           ? { "x-api-key": secret, "anthropic-version": "2023-06-01" }
           : { Authorization: `Bearer ${secret}` };
-        const r = await fetch(urls[llmProvider] ?? urls.openai!, { headers });
+        const r = await fetch(urls[llmProvider] ?? urls["openai"]!, { headers });
         status = r.status;
       }
     } catch (e) {
