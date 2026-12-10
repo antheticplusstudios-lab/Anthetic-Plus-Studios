@@ -52,7 +52,7 @@ export const adminListIntegrationKeys = createServerFn({ method: "GET" })
       const { data, error } = await client
         .from("automation_key_pools")
         .select(
-          "id,scope,provider,label,key_ciphertext,enabled,uses,failures,cooldown_until,created_at",
+          "id,scope,provider,llm_provider,label,key_ciphertext,enabled,uses,failures,cooldown_until,created_at",
         )
         .order("created_at", { ascending: true });
       if (error) throw new Error(error.message);
@@ -76,6 +76,7 @@ export const adminAddIntegrationKey = createServerFn({ method: "POST" })
         provider: z.enum(["llm", "inworld", "resend", "twilio"]),
         label: z.string().trim().min(1).max(80),
         secret: z.string().trim().min(8).max(2000),
+        llmProvider: z.enum(["openai", "groq", "openrouter", "anthropic"]).optional(),
       })
       .parse(d),
   )
@@ -101,6 +102,7 @@ export const adminAddIntegrationKey = createServerFn({ method: "POST" })
         provider: data.provider,
         label: data.label,
         key_ciphertext: encryptSecret(data.secret),
+        llm_provider: data.provider === "llm" ? (data.llmProvider ?? "openai") : null,
       })
       .select("id")
       .single();
@@ -146,7 +148,7 @@ export const adminTestIntegrationKey = createServerFn({ method: "POST" })
     const { data: row, error } = await client
       .from("automation_key_pools")
       .select(
-        "id,provider,key_ciphertext,enabled,uses,failures,cooldown_until,created_at,label,scope",
+        "id,provider,llm_provider,key_ciphertext,enabled,uses,failures,cooldown_until,created_at,label,scope",
       )
       .eq("id", data.id)
       .single();
@@ -177,10 +179,18 @@ export const adminTestIntegrationKey = createServerFn({ method: "POST" })
           headers: { Authorization: `Basic ${btoa(`${sid}:${token}`)}` },
         });
         status = r.status;
-      } else {
-        const r = await fetch("https://api.openai.com/v1/models", {
-          headers: { Authorization: `Bearer ${secret}` },
-        });
+      } else if (provider === "llm") {
+        const llmProvider = String(row["llm_provider"] ?? "openai");
+        const urls: Record<string, string> = {
+          openai: "https://api.openai.com/v1/models",
+          groq: "https://api.groq.com/openai/v1/models",
+          openrouter: "https://openrouter.ai/api/v1/models",
+          anthropic: "https://api.anthropic.com/v1/models",
+        };
+        const headers: Record<string, string> = llmProvider === "anthropic"
+          ? { "x-api-key": secret, "anthropic-version": "2023-06-01" }
+          : { Authorization: `Bearer ${secret}` };
+        const r = await fetch(urls[llmProvider] ?? urls.openai!, { headers });
         status = r.status;
       }
     } catch (e) {
