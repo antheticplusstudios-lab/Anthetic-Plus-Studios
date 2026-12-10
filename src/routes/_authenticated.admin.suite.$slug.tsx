@@ -110,7 +110,7 @@ function SuitePage() {
           <p className="text-sm text-muted-foreground">
             {def.scope === "ai_sales_agent"
               ? "Lead scoring is rule-based and does not call an AI model. Configure optional SMS and email delivery in the client's integrations."
-              : "Language-model credentials are managed centrally in AI Infrastructure. Choose provider priority and fallback in each client's Control Room. Only dedicated voice keys are managed in this per-automation pool."}
+              : "Add multiple provider keys here. Each automation uses only its own pool, rotates keys on rate limits and fails over to its next available provider."}
           </p>
           {keys.isLoading ? (
             <Loading label="Loading keys…" />
@@ -129,7 +129,7 @@ function SuitePage() {
             <p className="rounded-xl border border-dashed border-border p-4 text-sm text-muted-foreground">
               {def.scope === "ai_sales_agent"
                 ? "No provider key pool is required for this rule-based engine."
-                : "No dedicated per-automation keys are required. Use the central AI Infrastructure and client Control Room settings."}
+                : "No credential pool is configured for this automation."}
             </p>
           )}
         </TabsContent>
