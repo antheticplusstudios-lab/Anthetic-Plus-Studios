@@ -53,6 +53,7 @@ export function PoolCard({
   const [open, setOpen] = useState(false);
   const [label, setLabel] = useState("");
   const [secret, setSecret] = useState("");
+  const [llmProvider, setLlmProvider] = useState("openai");
   const [testing, setTesting] = useState<string | null>(null);
   const queryClient = useQueryClient();
   const addFn = useServerFn(adminAddIntegrationKey);
@@ -66,7 +67,7 @@ export function PoolCard({
 
   async function submit() {
     try {
-      await addFn({ data: { scope, provider: pool.provider, label, secret } });
+      await addFn({ data: { scope, provider: pool.provider, label, secret, ...(pool.provider === "llm" ? { llmProvider } : {}) } });
       toast.success("Key added");
       setOpen(false);
       setLabel("");
@@ -137,7 +138,7 @@ export function PoolCard({
                 <div className="min-w-40 flex-1">
                   <div className="font-medium">{k.label}</div>
                   <div className="text-muted-foreground text-xs">
-                    ••••{k.tail} · added {shortDate(k.createdAt)}
+                    {k.llmProvider ? `${k.llmProvider} · ` : ""}••••{k.tail} · added {shortDate(k.createdAt)}
                   </div>
                 </div>
                 <div className="text-muted-foreground text-xs">
@@ -181,6 +182,17 @@ export function PoolCard({
             </DialogDescription>
           </DialogHeader>
           <div className="space-y-3">
+            {pool.provider === "llm" ? (
+              <div className="space-y-1">
+                <Label htmlFor="llm-provider">Model provider</Label>
+                <select id="llm-provider" value={llmProvider} onChange={(e) => setLlmProvider(e.target.value)} className="w-full rounded-md border border-input bg-background p-2 text-sm">
+                  <option value="openai">OpenAI</option>
+                  <option value="groq">Groq</option>
+                  <option value="openrouter">OpenRouter</option>
+                  <option value="anthropic">Anthropic</option>
+                </select>
+              </div>
+            ) : null}
             <div className="space-y-1">
               <Label htmlFor="key-label">Name</Label>
               <Input
