@@ -1,4 +1,4 @@
-/** Canonical LLM router. Provider credentials and runtime state live in DB3 only. */
+/** Canonical LLM router. Automation-scoped credentials are preferred; DB3 remains the platform fallback. */
 import { db2Admin, db3Admin } from "@/server/db/clients.server";
 import { decryptSecret } from "@/server/security/envelope.server";
 import { orderKeys, modelFor, type PoolKey, type ProviderPool } from "@/lib/provider-pool";
@@ -11,6 +11,7 @@ type ApiKeyRow = {
   model: string | null;
   cooldown_until: string | null;
   request_count: number;
+  error_count: number;
   priority: number;
   source?: "db2" | "db3";
 };
@@ -207,7 +208,7 @@ export async function routeChat(
     data.filter(
       (k) => !k.cooldown_until || new Date(k.cooldown_until).getTime() < now,
     ) as unknown as PoolKey[],
-    o.pool ?? null,
+    data.some((k) => k.source === "db2") ? null : o.pool ?? null,
   );
 
   for (const k of keys) {
@@ -217,7 +218,7 @@ export async function routeChat(
     const secret = await decryptKey(k);
     if (!secret) continue;
     const model = String(
-      o.model?.trim() || modelFor(o.pool ?? null, provider) || k.model || ep.model,
+      o.model?.trim() || (k.source === "db2" ? k.model : modelFor(o.pool ?? null, provider)) || k.model || ep.model,
     );
     const t0 = Date.now();
     try {
@@ -440,7 +441,7 @@ export async function routeChatStream(
     const secret = await decryptKey(keyRow);
     if (!secret) continue;
     const model = String(
-      o.model?.trim() || modelFor(o.pool ?? null, provider) || keyRow.model || endpoint.model,
+      o.model?.trim() || (keyRow.source === "db2" ? keyRow.model : modelFor(o.pool ?? null, provider)) || keyRow.model || endpoint.model,
     );
     const started = Date.now();
     let status = 0;
