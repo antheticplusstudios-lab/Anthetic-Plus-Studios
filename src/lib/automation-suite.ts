@@ -99,7 +99,7 @@ export const AUTOMATION_SUITE: AutomationDef[] = [
         summary: "Keep support conversation and message history for follow-up.",
       },
     ],
-    pools: [],
+    pools: [{ provider: "llm", label: "Language model API keys", maxKeys: 10 }],
   },
   {
     // The database scope is retained for backwards compatibility; this is the lead_capture engine.
