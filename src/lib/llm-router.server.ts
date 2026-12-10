@@ -209,9 +209,7 @@ export async function routeChat(
   const eligible = data.filter(
     (k) => !k.cooldown_until || new Date(k.cooldown_until).getTime() < now,
   );
-  const keys: ApiKeyRow[] = data.some((k) => k.source === "db2")
-    ? [...eligible].sort((a, b) => a.request_count - b.request_count || a.priority - b.priority)
-    : (orderKeys(eligible as unknown as PoolKey[], o.pool ?? null) as unknown as ApiKeyRow[]);
+  const keys = orderKeys(eligible as unknown as PoolKey[], o.pool ?? null) as unknown as ApiKeyRow[];
 
   for (const k of keys) {
     const provider = String(k.provider_key);
@@ -220,7 +218,7 @@ export async function routeChat(
     const secret = await decryptKey(k);
     if (!secret) continue;
     const model = String(
-      o.model?.trim() || (k.source === "db2" ? k.model : modelFor(o.pool ?? null, provider)) || k.model || ep.model,
+      o.model?.trim() || modelFor(o.pool ?? null, provider) || k.model || ep.model,
     );
     const t0 = Date.now();
     try {
@@ -423,9 +421,7 @@ export async function routeChatStream(
   const eligible = data.filter(
     (k) => !k.cooldown_until || new Date(k.cooldown_until).getTime() < now,
   );
-  const keys = data.some((k) => k.source === "db2")
-    ? [...eligible].sort((a, b) => a.request_count - b.request_count || a.priority - b.priority)
-    : orderKeys(eligible as unknown as PoolKey[], o.pool ?? null);
+  const keys = orderKeys(eligible as unknown as PoolKey[], o.pool ?? null) as unknown as ApiKeyRow[];
   let emitted = false;
 
   for (const keyRow of keys) {
@@ -435,7 +431,7 @@ export async function routeChatStream(
     const secret = await decryptKey(keyRow);
     if (!secret) continue;
     const model = String(
-      o.model?.trim() || (keyRow.source === "db2" ? keyRow.model : modelFor(o.pool ?? null, provider)) || keyRow.model || endpoint.model,
+      o.model?.trim() || modelFor(o.pool ?? null, provider) || keyRow.model || endpoint.model,
     );
     const started = Date.now();
     let status = 0;
