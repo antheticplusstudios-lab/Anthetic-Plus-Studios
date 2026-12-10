@@ -209,9 +209,9 @@ export async function routeChat(
   const eligible = data.filter(
     (k) => !k.cooldown_until || new Date(k.cooldown_until).getTime() < now,
   );
-  const keys = data.some((k) => k.source === "db2")
+  const keys: ApiKeyRow[] = data.some((k) => k.source === "db2")
     ? [...eligible].sort((a, b) => a.request_count - b.request_count || a.priority - b.priority)
-    : orderKeys(eligible as unknown as PoolKey[], o.pool ?? null);
+    : (orderKeys(eligible as unknown as PoolKey[], o.pool ?? null) as unknown as ApiKeyRow[]);
 
   for (const k of keys) {
     const provider = String(k.provider_key);
