@@ -1,7 +1,13 @@
 /** Canonical LLM router. Automation-scoped credentials are preferred; DB3 remains the platform fallback. */
 import { db2Admin, db3Admin } from "@/server/db/clients.server";
 import { decryptSecret } from "@/server/security/envelope.server";
-import { keySourceForRequest, orderKeys, modelFor, type PoolKey, type ProviderPool } from "@/lib/provider-pool";
+import {
+  keySourceForRequest,
+  orderKeys,
+  modelFor,
+  type PoolKey,
+  type ProviderPool,
+} from "@/lib/provider-pool";
 
 type Admin = typeof db3Admin;
 type ApiKeyRow = {
@@ -93,9 +99,7 @@ async function loadKeys(o: Opts, admin: Admin): Promise<ApiKeyRow[]> {
     const { data: poolRows, error } = await poolQuery.order("priority", { ascending: true });
     if (error) throw new Error(`Automation LLM pool lookup failed: ${error.message}`);
 
-    if (
-      keySourceForRequest(o.automationId, true, Boolean(poolRows?.length)) !== "automation"
-    ) {
+    if (keySourceForRequest(o.automationId, true, Boolean(poolRows?.length)) !== "automation") {
       return [];
     }
     return (poolRows ?? []).map((row) => ({
