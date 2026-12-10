@@ -87,9 +87,7 @@ describe("automation suite", () => {
       "ai_sales_agent",
       "message_ai",
     ]);
-    const llmPool = [
-      { provider: "llm", label: "Language model API keys", maxKeys: 10 },
-    ];
+    const llmPool = [{ provider: "llm", label: "Language model API keys", maxKeys: 10 }];
     expect(AUTOMATION_SUITE.find((a) => a.scope === "message_ai")!.pools).toEqual(llmPool);
     expect(AUTOMATION_SUITE.find((a) => a.scope === "ai_sales_agent")!.pools).toEqual([]);
     expect(AUTOMATION_SUITE.find((a) => a.scope === "workflow_automation")!.pools).toEqual(llmPool);
