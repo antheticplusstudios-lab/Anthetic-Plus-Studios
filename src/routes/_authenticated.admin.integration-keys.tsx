@@ -14,9 +14,15 @@ export const Route = createFileRoute("/_authenticated/admin/integration-keys")({
     meta: [
       { name: "twitter:card", content: "summary" },
       { title: "Integration Keys — Autumic Control Center" },
-      { name: "description", content: "Add and rotate Inworld, Twilio, Resend and AI keys for every automation." },
+      {
+        name: "description",
+        content: "Add and rotate Inworld, Twilio, Resend and AI keys for every automation.",
+      },
       { property: "og:title", content: "Integration Keys" },
-      { property: "og:description", content: "Per-automation key pools with automatic limit switching." },
+      {
+        property: "og:description",
+        content: "Per-automation key pools with automatic limit switching.",
+      },
       { property: "og:type", content: "website" },
     ],
   }),
@@ -39,14 +45,20 @@ function IntegrationKeysPage() {
   if (error || !data)
     return (
       <AdminPage title="Integration Keys" subtitle="Per-automation key pools">
-        <Panel title="Could not load keys" description={(error as Error)?.message ?? "Unknown error"}>
+        <Panel
+          title="Could not load keys"
+          description={(error as Error)?.message ?? "Unknown error"}
+        >
           <EmptyState title="Something went wrong" description="Try refreshing the page." />
         </Panel>
       </AdminPage>
     );
   if (data.notConfigured) {
     return (
-      <AdminPage title="Integration Keys" subtitle="Per-automation key pools with automatic limit switching.">
+      <AdminPage
+        title="Integration Keys"
+        subtitle="Per-automation key pools with automatic limit switching."
+      >
         <Panel title="Connect your databases first" description={data.message}>
           <EmptyState
             title="Databases not connected yet"
@@ -69,12 +81,16 @@ function IntegrationKeysPage() {
       title="Integration Keys"
       subtitle="Every automation has its own key pools. Keys rotate automatically when one hits its limit — conversations never drop."
     >
-      <Panel title="How rotation works" description="Keys are tried in order, least-used first." className="min-w-0">
+      <Panel
+        title="How rotation works"
+        description="Keys are tried in order, least-used first."
+        className="min-w-0"
+      >
         <div className="flex items-start gap-3 text-sm leading-relaxed text-muted-foreground">
           <ShieldCheck className="mt-0.5 h-4 w-4 shrink-0 text-primary" />
           <p>
-            Keys are stored encrypted and are never displayed again after saving. A key that hits
-            a limit rests while the next key takes over instantly; resting keys rejoin automatically.
+            Keys are stored encrypted and are never displayed again after saving. A key that hits a
+            limit rests while the next key takes over instantly; resting keys rejoin automatically.
           </p>
         </div>
       </Panel>
@@ -97,7 +113,11 @@ function IntegrationKeysPage() {
           </TabsList>
         </div>
         {SCOPE_GROUPS.map((g) => (
-          <TabsContent key={g.scope} value={g.scope} className="mt-0 min-w-0 space-y-4 focus-visible:outline-none">
+          <TabsContent
+            key={g.scope}
+            value={g.scope}
+            className="mt-0 min-w-0 space-y-4 focus-visible:outline-none"
+          >
             <div className="min-w-0 rounded-xl border border-border/70 bg-muted/35 px-4 py-3 sm:px-5">
               <p className="text-sm leading-relaxed text-muted-foreground">{g.tagline}</p>
             </div>
