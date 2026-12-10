@@ -149,6 +149,9 @@ describe("config fingerprint", () => {
     expect(cfg.receptionistPrompt({ greeting: "Hi from Acme" })).toContain("Hi from Acme");
     expect(cfg.dmPrompt({ brand_tone: "playful" })).toContain("playful");
     expect(cfg.kbPrompt({ answer_style: "step-by-step" }, "")).toContain("step-by-step");
+    expect(cfg.receptionistPrompt({}).toLowerCase()).toContain("banglish");
+    expect(cfg.dmPrompt({}).toLowerCase()).toContain("same language");
+    expect(cfg.kbPrompt({}, "").toLowerCase()).toContain("same language");
   });
 });
 
