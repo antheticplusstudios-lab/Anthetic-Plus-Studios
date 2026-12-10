@@ -70,10 +70,11 @@ async function loadKeys(o: Opts, admin: Admin): Promise<ApiKeyRow[]> {
   if (o.automationId) {
     const { data: automation } = await db2Admin
       .from("client_automations")
-      .select("automation_type")
+      .select("automation_type,product_type")
       .eq("id", o.automationId)
       .maybeSingle();
-    const scope = AUTOMATION_SCOPE[String(automation?.automation_type ?? "")];
+    const kind = String(automation?.automation_type || automation?.product_type || "");
+    const scope = AUTOMATION_SCOPE[kind];
     if (scope) {
       let poolQuery = db2Admin
         .from("automation_key_pools")
