@@ -1,6 +1,5 @@
 // Admin catalog for the four executable customer automation engines.
-// LLM credentials are managed centrally in AI Infrastructure (DB3); only Inworld TTS
-// credentials belong in the per-automation voice key pool.
+// Each LLM-powered automation owns an independent encrypted DB2 key pool. Voice credentials remain separate.
 import type { PoolProvider, PoolScope } from "./key-pool";
 
 export type ServiceDef = {
@@ -64,7 +63,7 @@ export const AUTOMATION_SUITE: AutomationDef[] = [
     tagline:
       "Handles inbound phone conversations, configured FAQs, appointment checks and staff escalation.",
     services: RECEPTIONIST_SERVICES,
-    pools: [],
+    pools: [{ provider: "llm", label: "Language model API keys", maxKeys: 10 }],
   },
   {
     // The database scope is retained for backwards compatibility; this is the kb_support engine.
@@ -183,8 +182,8 @@ export const AUTOMATION_SUITE: AutomationDef[] = [
           "Escalate configured messages and assign the conversation to the client's Round Robin team.",
       },
     ],
-    // Messaging uses Meta's Graph API directly; Twilio is not its channel adapter.
-    pools: [],
+    // Messaging uses Meta's Graph API directly; its LLM credentials are isolated per automation.
+    pools: [{ provider: "llm", label: "Language model API keys", maxKeys: 10 }],
   },
 ];
 
