@@ -62,8 +62,7 @@ const TITLES: Record<PoolScope, { title: string; tagline: string }> = {
   },
   ai_sales_agent: {
     title: "AI Lead Capture & Qualifier",
-    tagline:
-      "Uses deterministic lead scoring and client-connected delivery integrations; no separate AI key pool is used.",
+    tagline: "Uses deterministic lead scoring and client-connected delivery integrations; no separate AI key pool is used.",
   },
   message_ai: {
     title: "Social & Messaging AI",
