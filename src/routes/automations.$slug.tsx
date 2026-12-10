@@ -77,7 +77,7 @@ function AutomationDetail() {
                   {item.shortName}{" "}
                   {t(
                     "can be configured around your team’s process, approved business information and customer hand-off requirements.",
-                    "প্রথম দিন থেকেই কনফিগার, পরীক্ষিত ও পর্যবেক্ষিত অবস্থায় চালু হয়—আপনাকে মডেল, প্রম্পট বা সার্ভার নিয়ে কাজ করতে হবে না।",
+                    "আপনার দলের কাজের ধারা, অনুমোদিত ব্যবসায়িক তথ্য এবং গ্রাহককে মানুষের কাছে হস্তান্তরের প্রয়োজন অনুযায়ী এটি কনফিগার করা যায়।",
                   )}
                 </p>
                 <div className="mt-6 grid gap-3 sm:grid-cols-2">
