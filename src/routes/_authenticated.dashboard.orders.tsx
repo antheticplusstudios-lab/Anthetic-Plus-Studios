@@ -63,7 +63,7 @@ function OrdersPage() {
               params={{ slug: "social-dm-assistant" }}
               search={{ plan: "monthly" }}
             >
-              Order AI Chatbot
+              Order Social & Messaging AI
             </Link>
           </Button>
           <Button asChild size="sm" variant="outline">
