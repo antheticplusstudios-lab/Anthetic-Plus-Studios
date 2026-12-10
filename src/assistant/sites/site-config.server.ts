@@ -142,7 +142,7 @@ export function normalizeConfig(id: SiteId, raw: unknown): SiteConfig {
       .replace(/AI Voice & SMS Receptionist/gi, "AI Receptionist")
       .replace(/AI Lead Capture & Smart Qualifier/gi, "AI Lead Capture & Qualifier")
       .replace(/AI Knowledge Base Support Agent/gi, "AI Customer Support Agent")
-      .replace(/AI Social DM & Messaging Assistant/gi, "AI Chatbot")
+      .replace(/AI Social DM & Messaging Assistant/gi, "Social & Messaging AI")
       .replace(
         /Autumic Studios builds focused AI workforce systems for growing businesses\./gi,
         "Autumic is an AI automation company serving Bangladesh and international markets.",
