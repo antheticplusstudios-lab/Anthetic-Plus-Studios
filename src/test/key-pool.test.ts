@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { classifyStatus, orderPool, runWithPool, type PoolKeyState } from "@/lib/key-pool";
-import { AUTOMATION_SUITE, RECEPTIONIST_SERVICES, readyServices } from "@/lib/automation-suite";
+import { AUTOMATION_SUITE, RECEPTIONIST_SERVICES, WEBSITE_ASSISTANT_POOLS, readyServices } from "@/lib/automation-suite";
 import { markdownToEmailHtml } from "@/lib/markdown-email";
 
 const key = (id: string, extra: Partial<PoolKeyState> = {}): PoolKeyState => ({
@@ -71,17 +71,21 @@ describe("automation suite", () => {
     expect(AUTOMATION_SUITE).toHaveLength(4);
     expect(RECEPTIONIST_SERVICES).toHaveLength(6);
     const rec = AUTOMATION_SUITE[0]!;
-    expect(rec.pools).toEqual([]);
+    expect(rec.pools).toEqual([{ provider: "llm", label: "Language model API keys", maxKeys: 10 }]);
   });
-  it("maps the admin suite to executable products and only shows real voice pools", () => {
+  it("maps the admin suite to executable products with independent LLM pools", () => {
     expect(AUTOMATION_SUITE.map((a) => a.scope)).toEqual([
       "ai_receptionist",
       "workflow_automation",
       "ai_sales_agent",
       "message_ai",
     ]);
-    expect(AUTOMATION_SUITE.find((a) => a.scope === "message_ai")!.pools).toEqual([]);
+    const llmPool = [{ provider: "llm", label: "Language model API keys", maxKeys: 10 }];
+    expect(AUTOMATION_SUITE.find((a) => a.scope === "message_ai")!.pools).toEqual(llmPool);
     expect(AUTOMATION_SUITE.find((a) => a.scope === "ai_sales_agent")!.pools).toEqual([]);
+    expect(AUTOMATION_SUITE.find((a) => a.scope === "workflow_automation")!.pools).toEqual(llmPool);
+    expect(WEBSITE_ASSISTANT_POOLS).toContainEqual({ provider: "llm", label: "Language model API keys", maxKeys: 10 });
+    expect(WEBSITE_ASSISTANT_POOLS).toContainEqual({ provider: "inworld", label: "Inworld voice keys", maxKeys: 5 });
     expect(AUTOMATION_SUITE.find((a) => a.scope === "workflow_automation")!.title).toBe(
       "AI Customer Support Agent",
     );
