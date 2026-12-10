@@ -59,6 +59,7 @@ export async function inworldSpeak(args: {
   text: string;
   voiceId: string;
   model: string;
+  language?: string;
   signal?: AbortSignal;
 }): Promise<Uint8Array<ArrayBuffer>> {
   const db = getDb("db2");
@@ -115,7 +116,7 @@ export async function inworldSpeak(args: {
   try {
     for (const chunk of chunks) {
       const out = await runWithPool(states, { ...args, text: chunk }, async (keyId, p) => {
-        const req = inworldRequest(p.text, p.voiceId, p.model, secrets.get(keyId)!);
+        const req = inworldRequest(p.text, p.voiceId, p.model, secrets.get(keyId)!, p.language);
         let res: Response;
         try {
           res = await fetch(req.url, {
