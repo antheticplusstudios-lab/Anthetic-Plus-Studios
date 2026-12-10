@@ -52,11 +52,13 @@ function poolsFor(scope: PoolScope) {
 const TITLES: Record<PoolScope, { title: string; tagline: string }> = {
   ai_receptionist: {
     title: "AI Receptionist",
-    tagline: "Phone speech uses the connected Twilio line. Language-model keys are managed in this automation's isolated pool.",
+    tagline:
+      "Phone speech uses the connected Twilio line. Language-model keys are managed in this automation's isolated pool.",
   },
   workflow_automation: {
     title: "AI Customer Support Agent",
-    tagline: "Uses its own isolated language-model key pool and the client's connected services.",
+    tagline:
+      "Uses its own isolated language-model key pool and the client's connected services.",
   },
   ai_sales_agent: {
     title: "AI Lead Capture & Qualifier",
@@ -65,7 +67,8 @@ const TITLES: Record<PoolScope, { title: string; tagline: string }> = {
   },
   message_ai: {
     title: "Social & Messaging AI",
-    tagline: "Uses its own isolated language-model key pool and the client's Meta channel connection.",
+    tagline:
+      "Uses its own isolated language-model key pool and the client's Meta channel connection.",
   },
   website_assistant: {
     title: "Website Assistant",
