@@ -57,7 +57,7 @@ const TITLES: Record<PoolScope, { title: string; tagline: string }> = {
   },
   workflow_automation: {
     title: "AI Customer Support Agent",
-    tagline: "Uses isolated language-model and Inworld voice pools for multilingual text and spoken support.",
+    tagline:\n      "Uses isolated language-model and Inworld voice pools for multilingual text and spoken support.",
   },
   ai_sales_agent: {
     title: "AI Lead Capture & Qualifier",
