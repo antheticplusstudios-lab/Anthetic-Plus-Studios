@@ -20,6 +20,7 @@ export type TTSProviderRequest = {
   voiceId: string;
   model: string;
   apiKey: string;
+  language?: string;
   signal?: AbortSignal;
 };
 export type TTSProvider = {
@@ -45,6 +46,7 @@ const inworldProvider: TTSProvider = {
       text: input.text,
       voiceId: input.voiceId,
       model: input.model,
+      language: input.language,
       ...(input.signal ? { signal: input.signal } : {}),
     });
     return new Response(audio, { headers: { "content-type": "audio/mpeg" } });
@@ -264,6 +266,7 @@ export async function streamWebsiteSpeech(args: {
     voiceId: config.voiceId,
     model: config.model,
     apiKey: config.key,
+    language: language.locale,
     ...(args.signal ? { signal: args.signal } : {}),
   });
   if (!response.ok || !response.body) {
