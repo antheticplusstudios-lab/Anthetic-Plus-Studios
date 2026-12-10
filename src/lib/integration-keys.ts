@@ -57,8 +57,7 @@ const TITLES: Record<PoolScope, { title: string; tagline: string }> = {
   },
   workflow_automation: {
     title: "AI Customer Support Agent",
-    tagline:
-      "Uses its own isolated language-model key pool and the client's connected services.",
+    tagline: "Uses its own isolated language-model key pool and the client's connected services.",
   },
   ai_sales_agent: {
     title: "AI Lead Capture & Qualifier",

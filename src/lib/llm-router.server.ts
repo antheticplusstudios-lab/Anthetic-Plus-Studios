@@ -292,7 +292,12 @@ export async function routeChat(
         console.error("llm error log failed", e);
       }
       try {
-        await recordKeyFailure(admin, k, `${result.res.status} ${errText}`, result.res.status === 429 ? 60_000 : 300_000);
+        await recordKeyFailure(
+          admin,
+          k,
+          `${result.res.status} ${errText}`,
+          result.res.status === 429 ? 60_000 : 300_000,
+        );
       } catch (e) {
         console.error("llm key cooldown update failed", e);
       }
@@ -442,7 +447,10 @@ export async function routeChatStream(
   const eligible = data.filter(
     (k) => !k.cooldown_until || new Date(k.cooldown_until).getTime() < now,
   );
-  const keys = orderKeys(eligible as unknown as PoolKey[], o.pool ?? null) as unknown as ApiKeyRow[];
+  const keys = orderKeys(
+    eligible as unknown as PoolKey[],
+    o.pool ?? null,
+  ) as unknown as ApiKeyRow[];
   let emitted = false;
 
   for (const keyRow of keys) {
@@ -559,12 +567,7 @@ export async function routeChatStream(
         console.error("llm streamed error log failed", logError);
       }
       try {
-        await recordKeyFailure(
-          admin,
-          keyRow,
-          detail,
-          status === 429 ? 60_000 : 300_000,
-        );
+        await recordKeyFailure(admin, keyRow, detail, status === 429 ? 60_000 : 300_000);
       } catch (updateError) {
         console.error("llm streamed cooldown update failed", updateError);
       }
