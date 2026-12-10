@@ -14,6 +14,18 @@ export type ProviderPool = { strategy: PoolStrategy; members: PoolMember[] };
 
 export type PoolKey = { id: string; provider_key: string; priority: number; request_count: number };
 
+export type KeySourceDecision = "automation" | "central" | "none";
+
+/** Automation requests must never fall through to the shared platform key pool. */
+export function keySourceForRequest(
+  automationId: string | null | undefined,
+  hasAutomationScope: boolean,
+  hasAutomationKeys: boolean,
+): KeySourceDecision {
+  if (!automationId) return "central";
+  return hasAutomationScope && hasAutomationKeys ? "automation" : "none";
+}
+
 export const STRATEGY_COPY: Record<PoolStrategy, { title: string; body: string }> = {
   balanced: {
     title: "Balanced rotation",
