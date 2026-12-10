@@ -187,9 +187,10 @@ export const adminTestIntegrationKey = createServerFn({ method: "POST" })
           openrouter: "https://openrouter.ai/api/v1/models",
           anthropic: "https://api.anthropic.com/v1/models",
         };
-        const headers: Record<string, string> = llmProvider === "anthropic"
-          ? { "x-api-key": secret, "anthropic-version": "2023-06-01" }
-          : { Authorization: `Bearer ${secret}` };
+        const headers: Record<string, string> =
+          llmProvider === "anthropic"
+            ? { "x-api-key": secret, "anthropic-version": "2023-06-01" }
+            : { Authorization: `Bearer ${secret}` };
         const r = await fetch(urls[llmProvider] ?? urls["openai"]!, { headers });
         status = r.status;
       }
