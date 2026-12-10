@@ -76,7 +76,10 @@ describe("automation suite", () => {
     expect(AUTOMATION_SUITE).toHaveLength(4);
     expect(RECEPTIONIST_SERVICES).toHaveLength(6);
     const rec = AUTOMATION_SUITE[0]!;
-    expect(rec.pools).toEqual([{ provider: "llm", label: "Language model API keys", maxKeys: 10 }]);
+    expect(rec.pools).toEqual([
+      { provider: "llm", label: "Language model API keys", maxKeys: 10 },
+      { provider: "inworld", label: "Inworld voice API keys", maxKeys: 10 },
+    ]);
   });
   it("maps the admin suite to executable products with independent LLM pools", () => {
     expect(AUTOMATION_SUITE.map((a) => a.scope)).toEqual([
@@ -85,10 +88,13 @@ describe("automation suite", () => {
       "ai_sales_agent",
       "message_ai",
     ]);
-    const llmPool = [{ provider: "llm", label: "Language model API keys", maxKeys: 10 }];
-    expect(AUTOMATION_SUITE.find((a) => a.scope === "message_ai")!.pools).toEqual(llmPool);
-    expect(AUTOMATION_SUITE.find((a) => a.scope === "ai_sales_agent")!.pools).toEqual([]);
-    expect(AUTOMATION_SUITE.find((a) => a.scope === "workflow_automation")!.pools).toEqual(llmPool);
+    const expectedPools = [
+      { provider: "llm", label: "Language model API keys", maxKeys: 10 },
+      { provider: "inworld", label: "Inworld voice API keys", maxKeys: 10 },
+    ];
+    expect(AUTOMATION_SUITE.find((a) => a.scope === "message_ai")!.pools).toEqual(expectedPools);
+    expect(AUTOMATION_SUITE.find((a) => a.scope === "ai_sales_agent")!.pools).toEqual(expectedPools);
+    expect(AUTOMATION_SUITE.find((a) => a.scope === "workflow_automation")!.pools).toEqual(expectedPools);
     expect(WEBSITE_ASSISTANT_POOLS).toContainEqual({
       provider: "llm",
       label: "Language model API keys",
