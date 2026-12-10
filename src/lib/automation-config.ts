@@ -170,8 +170,7 @@ export function receptionistPrompt(st: Settings) {
 /** True when the inbound message matches a configured escalation keyword (comma/newline separated). */
 export function matchesEscalation(text: string, rules: unknown) {
   const words = s(rules)
-    .split(/[,
-]/)
+    .split(/[,\n]/)
     .map((w) => w.trim().toLowerCase())
     .filter((w) => w.length > 2);
   const t = text.toLowerCase();
@@ -215,20 +214,16 @@ export function kbPrompt(st: Settings, context: string) {
   const cite =
     s(st["citation_mode"]) === "none"
       ? ""
-      : "
-Cite sources inline as [1], [2] matching the numbered knowledge.";
+      : "\nCite sources inline as [1], [2] matching the numbered knowledge.";
   const style = s(st["answer_style"]) ? `
 Answer style: ${s(st["answer_style"])}.` : "";
   return (
     (s(st["system_prompt"]) || "Answer ONLY from the provided knowledge.") +
     style +
-    "
-If the knowledge does not cover the question, say you will hand it to a person." +
+    "\nIf the knowledge does not cover the question, say you will hand it to a person." +
     cite +
     MULTILINGUAL_RULES +
-    "
-
-" +
+    "\n\n" +
     context
   );
 }
