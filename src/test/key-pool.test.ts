@@ -102,8 +102,8 @@ describe("automation suite", () => {
     });
     expect(WEBSITE_ASSISTANT_POOLS).toContainEqual({
       provider: "inworld",
-      label: "Inworld voice keys",
-      maxKeys: 5,
+      label: "Inworld voice API keys",
+      maxKeys: 10,
     });
     expect(AUTOMATION_SUITE.find((a) => a.scope === "workflow_automation")!.title).toBe(
       "AI Customer Support Agent",
