@@ -416,21 +416,13 @@ export async function routeChatStream(
   onDelta: (delta: string) => void,
   admin: Admin = db3Admin,
 ): Promise<RouteResult | null> {
-  let query = admin
-    .from("llm_api_keys")
-    .select(
-      "id,provider_key,label,key_ciphertext,model,cooldown_until,request_count,error_count,priority,is_active",
-    )
-    .eq("is_active", true);
-  if (o.provider) query = query.eq("provider_key", o.provider);
-  if (o.keyLabel) query = query.eq("label", o.keyLabel);
-  const { data } = await query.order("priority", { ascending: true });
+  const data = await loadKeys(o, admin);
   const now = Date.now();
   const keys = orderKeys(
-    (data ?? []).filter(
+    data.filter(
       (k) => !k.cooldown_until || new Date(k.cooldown_until).getTime() < now,
-    ) as unknown as (PoolKey & (typeof data extends (infer R)[] | null ? R : never))[],
-    o.pool ?? null,
+    ) as unknown as PoolKey[],
+    data.some((k) => k.source === "db2") ? null : o.pool ?? null,
   );
   let emitted = false;
 
