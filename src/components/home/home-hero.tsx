@@ -1,5 +1,4 @@
-import BlockDrift from "@/components/originkit/ui/block-drift";
-import { useEffect, useRef, useState } from "react";
+import { lazy, Suspense, useEffect, useRef, useState } from "react";
 import { Link } from "@tanstack/react-router";
 import { useQuery } from "@tanstack/react-query";
 import { useServerFn } from "@tanstack/react-start";
@@ -26,6 +25,8 @@ import { useVoiceLoop } from "@/voice/use-voice-loop";
 import { cn } from "@/lib/utils";
 import { useT } from "@/lib/i18n";
 import { Entrance } from "@/components/motion";
+
+const Hyperspeed = lazy(() => import("./Hyperspeed"));
 
 const HIGHLIGHTS = [
   {
@@ -152,16 +153,58 @@ export function HomeHero() {
 
   return (
     <section className="home-hero relative isolate overflow-hidden hero-bg">
-      <div aria-hidden className="block-drift pointer-events-none absolute inset-0 z-0">
-        <BlockDrift
-          speed={4}
-          density={7}
-          fade={6}
-          shade={14}
-          clearCentre={4}
-          edgeWidth={1}
-          style={{ position: "absolute", inset: 0 }}
-        />
+      <div aria-hidden className="absolute inset-0 z-0">
+        <Suspense fallback={null}>
+          <Hyperspeed
+            curve="winding"
+            curvature={1}
+            speed={1}
+            boost={3}
+            fov={90}
+            boostFov={130}
+            lanes={3}
+            roadWidth={10}
+            medianWidth={2}
+            density={40}
+            trailLength={1}
+            lightSize={1}
+            poles={20}
+            dust={100}
+            glow={0.6}
+            reflections={0.5}
+            roadOpacity={0.1}
+            steer={0.35}
+            tailColors={[
+              "#d856bf",
+              "#6750a2",
+              "#c247ac",
+              "#40ffaa",
+              "#4079ff",
+              "#ffd93d",
+              "#ff6b6b",
+              "#06b6d4",
+            ]}
+            headColors={["#03b3c3", "#0e5ea5", "#324555", "#40ffaa", "#4079ff", "#ffd93d"]}
+            poleColors={[
+              "#03b3c3",
+              "#40ffaa",
+              "#4079ff",
+              "#ffd93d",
+              "#ff6b6b",
+              "#06b6d4",
+              "#f97316",
+              "#ec4899",
+            ]}
+            roadColor="#08080a"
+            lineColor="#25252d"
+            background="transparent"
+            onBoostStart={() => {}}
+            onBoostEnd={() => {}}
+            className=""
+            style={{ position: "absolute", inset: 0 }}
+            interactive
+          />
+        </Suspense>
       </div>
       <div className="hero-atmosphere pointer-events-none absolute inset-0 z-0" />
       <div className="pointer-events-none absolute inset-x-0 bottom-0 z-0 h-40 bg-gradient-to-b from-transparent to-background" />

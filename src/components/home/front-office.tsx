@@ -15,6 +15,7 @@ import {
 import { getSystemStatus } from "@/lib/status.functions";
 import { isListedProduct } from "@/lib/storefront";
 import { useT } from "@/lib/i18n";
+import MagicBento from "@/components/MagicBento";
 
 const SYSTEMS = [
   {
@@ -226,14 +227,27 @@ export function WhyAnthetic() {
         <h2 className="h-section mt-4 max-w-3xl">
           {t("Built like infrastructure, not a widget.", "উইজেট নয়, অবকাঠামোর মতো তৈরি।")}
         </h2>
-        <div className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-          {WHY.map((w) => (
-            <div key={w.t[0]} className="surface-card lift p-6">
-              <w.icon className="h-5 w-5 text-primary" />
-              <h3 className="mt-4 font-extrabold">{t(w.t[0], w.t[1])}</h3>
-              <p className="mt-2 text-sm leading-6 text-body">{t(w.b[0], w.b[1])}</p>
-            </div>
-          ))}
+        <div className="mt-10">
+          <MagicBento
+            columns={3}
+            rowHeight={190}
+            gap={16}
+            radius={22}
+            theme="light"
+            glowColor="#8b5cf6"
+            enableBorderGlow
+            enableSpotlight
+            spotlightRadius={280}
+            enableTilt
+            clickEffect
+            items={WHY.map((w) => ({
+              id: w.t[0],
+              label: t("Platform advantage", "প্ল্যাটফর্মের সুবিধা"),
+              title: t(w.t[0], w.t[1]),
+              description: t(w.b[0], w.b[1]),
+              icon: <w.icon aria-hidden="true" />,
+            }))}
+          />
         </div>
       </div>
     </section>
