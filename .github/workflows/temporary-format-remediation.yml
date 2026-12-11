@@ -1,0 +1,39 @@
+name: Temporary format remediation
+
+on:
+  pull_request:
+    branches: [main]
+    types: [synchronize]
+
+permissions:
+  contents: write
+
+concurrency:
+  group: temporary-format-remediation
+  cancel-in-progress: true
+
+jobs:
+  format:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: fix/reliability-security-hardening
+          persist-credentials: true
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22.13.0
+          cache: npm
+      - run: npm ci --ignore-scripts --no-fund
+      - name: Format changed TypeScript files
+        run: npx prettier --write src/lib/llm-router.server.ts src/server/db/server-db.types.ts src/lib/health.server.ts src/test/llm-router-stream.test.ts
+      - name: Commit formatting
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add src/lib/llm-router.server.ts src/server/db/server-db.types.ts src/lib/health.server.ts src/test/llm-router-stream.test.ts
+          if ! git diff --cached --quiet; then
+            git commit -m "style: format reliability hardening changes"
+            git push origin HEAD:fix/reliability-security-hardening
+          fi
