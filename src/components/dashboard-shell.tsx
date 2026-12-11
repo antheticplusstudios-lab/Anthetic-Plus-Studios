@@ -1,4 +1,4 @@
-import { Link, useRouterState } from "@tanstack/react-router";
+import { Link, useNavigate, useRouterState } from "@tanstack/react-router";
 import {
   Bot,
   ChevronLeft,
@@ -34,6 +34,7 @@ const clientNav = [
 
 export function DashboardShell({ children }: { children: ReactNode }) {
   const [open, setOpen] = useState(false);
+  const navigate = useNavigate();
   const path = useRouterState({ select: (state) => state.location.pathname });
   const { data: role } = useRole();
   const { data: user } = useCurrentUser();
@@ -79,7 +80,7 @@ export function DashboardShell({ children }: { children: ReactNode }) {
           const item = clientNav[index];
           if (!item) return;
           setOpen(false);
-          void (window.location.href = item.to);
+          void navigate({ to: item.to });
         }}
         className="w-full"
       />
