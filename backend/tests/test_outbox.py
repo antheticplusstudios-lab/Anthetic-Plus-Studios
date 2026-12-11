@@ -46,6 +46,19 @@ class FakeDB:
 
     async def rpc(self, name, payload):
         self.rpcs.append((name, payload))
+        if name == 'create_free_trial_subscription':
+            client_id = payload['p_client_id']
+            if any(r.get('client_id') == client_id and r.get('plan_code') == 'free-trial'
+                   for r in self.rows('subscriptions')):
+                return False
+            self.rows('subscriptions').append({
+                'client_id': client_id,
+                'plan_code': 'free-trial',
+                'status': 'trialing',
+                'source_event_id': payload['p_source_event_id'],
+                'current_period_end': payload['p_period_end'],
+            })
+            return True
         for r in self.rows('outbox_events'):
             if r['id'] != payload.get('p_event_id'):
                 continue
@@ -146,6 +159,16 @@ def test_trial_not_recreated_after_status_change(dbs):
     db1.rows('processed_events').clear()
     run(ow._process_event('db1', db1, claim(db1, 'u1', 'user.created', {'client_id': 'c9'}, locked_at='T3')))
     assert len(db2.rows('subscriptions')) == 1
+
+def test_concurrent_trial_creation_is_idempotent(dbs):
+    db1, db2 = dbs['db1'], dbs['db2']
+    ev = claim(db1, 'u-concurrent', 'user.created', {'client_id': 'c-concurrent'})
+
+    async def both():
+        await asyncio.gather(ow.handle_event('db1', dict(ev)), ow.handle_event('db1', dict(ev)))
+
+    run(both())
+    assert len([r for r in db2.rows('subscriptions') if r.get('client_id') == 'c-concurrent']) == 1
 
 
 def test_failure_schedules_backoff_and_dead_letters(dbs):
