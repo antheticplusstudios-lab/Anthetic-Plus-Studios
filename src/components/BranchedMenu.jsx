@@ -59,6 +59,7 @@ export default function BranchedMenu({
       }
     };
     place(true);
+    if (typeof ResizeObserver === "undefined") return;
     let first = true;
     const observer = new ResizeObserver(() => {
       if (first) {
