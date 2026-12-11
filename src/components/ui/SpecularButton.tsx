@@ -1,6 +1,6 @@
 "use client";
 
-import { useRef } from "react";
+import { useRef, type CSSProperties } from "react";
 import "./SpecularButton.css";
 
 export default function SpecularButton({
