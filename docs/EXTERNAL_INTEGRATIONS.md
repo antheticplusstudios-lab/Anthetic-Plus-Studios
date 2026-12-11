@@ -1,6 +1,6 @@
 # External automation integrations
 
-The platform has four executable customer automation engines. Their language-model credentials are managed centrally in AI Infrastructure (DB3 `llm_api_keys`); each client automation selects from enabled providers through its own `config.provider_pool`. Do not add duplicate LLM credentials to the per-automation integration-key pool.
+The platform has four executable customer automation engines. Each automation uses its own encrypted language-model key pool in DB2 (`automation_key_pools`), scoped by automation type. The automation's `config.provider_pool` controls provider selection and rotation within that scope. Automation requests never fall through to the shared DB3 pool when their own scope has no enabled key. DB3 `llm_api_keys` is reserved for platform/admin inference requests that do not carry an automation ID.
 
 ## 1. AI Receptionist (`ai_receptionist`)
 
@@ -85,4 +85,4 @@ Round Robin is a shared staff-assignment service, not an AI-provider rotation fe
 
 ## Security
 
-Client integration credentials are encrypted before storage and are not returned by portal status queries. Provider connection saves perform a live credential verification before marking the connection as connected. LLM provider keys are stored centrally in DB3. Inworld TTS keys are stored in DB2 under the `website_assistant` scope and power the website assistant voice only.
+Client integration credentials are encrypted before storage and are not returned by portal status queries. Provider connection saves perform a live credential verification before marking the connection as connected. LLM keys for customer automations are encrypted in DB2 `automation_key_pools`, with a separate scope for AI Receptionist, Customer Support, Lead Capture, Social & Messaging AI, and Website Assistant. Automation-scoped requests only use enabled keys from their own scope; they do not fall back to DB3. DB3 `llm_api_keys` is the separate platform/admin pool for requests without an automation ID. Inworld TTS keys are stored in DB2 under the `website_assistant` scope and power the website assistant voice only.
