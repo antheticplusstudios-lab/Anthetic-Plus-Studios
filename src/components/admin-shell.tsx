@@ -359,6 +359,7 @@ export function AdminShell({ children }: { children: ReactNode }) {
       {nav.length ? (
         <div className="min-h-0 flex-1 overflow-y-auto py-1" aria-label="Admin navigation">
           <BranchedMenu
+            key={path}
             items={menuItems}
             defaultOpen={activeMenuGroup}
             defaultActive={active?.to ?? ""}
