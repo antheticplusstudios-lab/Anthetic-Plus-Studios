@@ -1,8 +1,9 @@
-import { Link } from "@tanstack/react-router";
+import { Link, useNavigate, useRouterState } from "@tanstack/react-router";
 import { ArrowRight, Check, ChevronDown, Globe, LayoutDashboard, Menu, X } from "lucide-react";
 import { useEffect, useState } from "react";
 import { AuthDialog } from "@/components/auth-dialog";
 import { HomeBrand } from "@/components/home-brand";
+import BranchedMenu from "@/components/BranchedMenu";
 import { AnimatePresence, motion, useReducedMotion, glide } from "@/components/motion";
 import { Button } from "@/components/ui/button";
 import { ThemeToggle } from "@/components/theme-toggle";
@@ -17,15 +18,6 @@ import {
 } from "@/components/ui/dropdown-menu";
 
 /** Real routes only. "Products" = automations catalog, "Pricing" = checkout plans. */
-const NAV = [
-  { to: "/", en: "Home", bn: "হোম", exact: true },
-  { to: "/automations", en: "Products", bn: "প্রোডাক্ট", exact: false },
-  { to: "/checkout", en: "Pricing", bn: "মূল্য", exact: false },
-  { to: "/docs", en: "Docs", bn: "ডকস", exact: false },
-  { to: "/about", en: "About", bn: "আমাদের কথা", exact: false },
-  { to: "/contact", en: "Contact", bn: "যোগাযোগ", exact: false },
-] as const;
-
 const LANGS: { code: Lang; short: string; label: string }[] = [
   { code: "en", short: "EN", label: "English" },
   { code: "bn", short: "বাং", label: "বাংলা" },
@@ -68,12 +60,11 @@ export function LanguagePicker({ className }: { className?: string }) {
   );
 }
 
-const linkCls =
-  "relative rounded-lg px-2 py-2 text-sm font-semibold text-body transition-colors hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring data-[status=active]:text-primary";
-
 export function SiteHeader() {
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
+  const navigate = useNavigate();
+  const path = useRouterState({ select: (state) => state.location.pathname });
   const { data: user, isLoading } = useCurrentUser();
   const t = useT();
   const signedIn = !!user;
@@ -112,25 +103,19 @@ export function SiteHeader() {
             onNavigate={() => setOpen(false)}
           />
 
-          <nav
-            aria-label="Main"
-            className="mx-0 hidden min-w-0 flex-1 items-center justify-center gap-0 min-[1280px]:flex"
-          >
-            {NAV.map((item) => (
-              <Link
-                key={item.to}
-                to={item.to}
-                activeOptions={{ exact: item.exact }}
-                className={cn(linkCls, "group")}
-              >
-                {t(item.en, item.bn)}
-                <span
-                  aria-hidden
-                  className="absolute inset-x-4 -bottom-0.5 mx-auto h-0.5 w-0 rounded-full bg-primary transition-all duration-300 group-data-[status=active]:w-5"
-                />
-              </Link>
-            ))}
-          </nav>
+          <div className="hidden min-w-0 flex-1 justify-center min-[1280px]:flex">
+            <Button
+              type="button"
+              variant="ghost"
+              className="h-10 gap-2 rounded-xl px-4 text-sm font-semibold text-body"
+              aria-expanded={open}
+              aria-controls="mobile-nav"
+              onClick={() => setOpen((value) => !value)}
+            >
+              {t("Explore", "এক্সপ্লোর")}
+              <ChevronDown className={cn("h-4 w-4 transition-transform", open && "rotate-180")} />
+            </Button>
+          </div>
 
           <div className="flex shrink-0 items-center gap-1.5 sm:gap-2">
             <LanguagePicker className="max-[380px]:px-1" />
@@ -184,19 +169,46 @@ export function SiteHeader() {
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, y: reduced ? 0 : -8 }}
               transition={{ duration: reduced ? 0 : 0.25, ease: glide }}
-              className="mx-3 mb-3 grid max-h-[calc(100dvh-7rem)] gap-1 overflow-y-auto rounded-xl border border-border bg-card p-3 shadow-elevated min-[1280px]:hidden"
+              className="mx-3 mb-3 grid max-h-[calc(100dvh-7rem)] gap-1 overflow-y-auto rounded-xl border border-border bg-card p-3 shadow-elevated"
             >
-              {NAV.map((item) => (
-                <Link
-                  key={item.to}
-                  to={item.to}
-                  activeOptions={{ exact: item.exact }}
-                  onClick={() => setOpen(false)}
-                  className="rounded-xl px-4 py-3 text-base font-semibold text-foreground transition-colors hover:bg-accent data-[status=active]:bg-accent data-[status=active]:text-accent-foreground"
-                >
-                  {t(item.en, item.bn)}
-                </Link>
-              ))}
+              <div className="px-2 py-2">
+                <BranchedMenu
+                  items={[
+                    {
+                      label: t("Explore", "এক্সপ্লোর"),
+                      children: [
+                        { value: "/", label: t("Home", "হোম") },
+                        { value: "/automations", label: t("Products", "প্রোডাক্ট") },
+                        { value: "/checkout", label: t("Pricing", "মূল্য") },
+                      ],
+                    },
+                    {
+                      label: t("Resources", "রিসোর্স"),
+                      children: [{ value: "/docs", label: t("Documentation", "ডকস") }],
+                    },
+                    {
+                      label: t("Company", "কোম্পানি"),
+                      children: [
+                        { value: "/about", label: t("About us", "আমাদের কথা") },
+                        { value: "/contact", label: t("Contact", "যোগাযোগ") },
+                      ],
+                    },
+                  ]}
+                  defaultOpen={0}
+                  defaultActive={path.startsWith("/automations") ? "/automations" : path.startsWith("/checkout") ? "/checkout" : path}
+                  color="var(--foreground)"
+                  accentColor="var(--primary)"
+                  lineColor="var(--border)"
+                  width={260}
+                  rowHeight={38}
+                  indent={40}
+                  onSelect={(value) => {
+                    setOpen(false);
+                    void navigate({ to: value as never });
+                  }}
+                  className="w-full"
+                />
+              </div>
               <div className="mt-2 grid gap-2 border-t border-border pt-3">
                 {signedIn ? (
                   <Button asChild variant="hero" className="h-11 w-full">

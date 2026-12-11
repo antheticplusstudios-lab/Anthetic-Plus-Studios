@@ -27,6 +27,7 @@ import {
 } from "lucide-react";
 import { useState, type ReactNode } from "react";
 import { HomeBrand } from "@/components/home-brand";
+import BranchedMenu from "@/components/BranchedMenu";
 import { AssistantPanel } from "@/components/assistant-panel";
 import { Button } from "@/components/ui/button";
 import { useCurrentUser, useRole } from "@/hooks/use-portal";
@@ -296,6 +297,9 @@ export function AdminShell({ children }: { children: ReactNode }) {
     .filter((item) => path === item.to || (item.to !== "/admin" && path.startsWith(`${item.to}/`)))
     .sort((a, b) => b.to.length - a.to.length)[0];
   const initials = (user?.email ?? "A").slice(0, 2).toUpperCase();
+  const activeGroupIndex = groupOrder
+    .filter((group) => nav.some((item) => item.group === group))
+    .findIndex((group) => group === active?.group);
   async function signOut() {
     setSigningOut(true);
     try {
@@ -336,36 +340,46 @@ export function AdminShell({ children }: { children: ReactNode }) {
           className="min-w-0 flex-1 bg-transparent text-xs outline-none"
         />
       </label>
-      <nav aria-label="Admin" className="grid min-h-0 flex-1 content-start gap-0.5 overflow-y-auto">
-        {nav.map((item, index) => (
-          <div key={item.to}>
-            {item.group !== nav[index - 1]?.group && (
-              <p className="px-3 pb-2 pt-5 text-[10px] font-medium uppercase text-muted-foreground">
-                {item.group === "AI & Website Agent"
-                  ? "Assistants"
-                  : item.group === "Automations & Workflows"
-                    ? "Automations"
-                    : item.group === "Finance & Subscriptions"
-                      ? "Billing"
-                      : item.group}
-              </p>
-            )}
-            <Link
-              to={item.to}
-              onClick={() => setOpen(false)}
-              className="line-nav-item flex items-center gap-3 text-muted-foreground transition-colors hover:bg-accent hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
-              data-active={active?.to === item.to}
-              aria-current={active?.to === item.to ? "page" : undefined}
-            >
-              <item.icon className="size-4 shrink-0" />
-              <span>{item.label}</span>
-            </Link>
-          </div>
-        ))}
-        {!nav.length && (
+      <div className="min-h-0 flex-1 overflow-y-auto rounded-xl border border-sidebar-border/70 bg-sidebar/40 px-3 py-3">
+        {nav.length ? (
+          <BranchedMenu
+            items={groupOrder
+              .map((group) => ({
+                label:
+                  group === "AI & Website Agent"
+                    ? "Assistants"
+                    : group === "Automations & Workflows"
+                      ? "Automations"
+                      : group === "Finance & Subscriptions"
+                        ? "Billing"
+                        : group,
+                children: nav
+                  .filter((item) => item.group === group)
+                  .map((item) => ({
+                    value: item.to,
+                    label: item.label,
+                    icon: <item.icon className="size-4" />,
+                  })),
+              }))
+              .filter((group) => group.children.length > 0)}
+            defaultOpen={Math.max(0, activeGroupIndex)}
+            defaultActive={active?.to ?? "/admin"}
+            color="var(--sidebar-foreground)"
+            accentColor="var(--primary)"
+            lineColor="var(--sidebar-border)"
+            width={224}
+            rowHeight={36}
+            indent={36}
+            onSelect={(value) => {
+              setOpen(false);
+              void navigate({ to: value as never });
+            }}
+            className="w-full"
+          />
+        ) : (
           <p className="px-3 py-6 text-xs text-muted-foreground">No matching pages.</p>
         )}
-      </nav>
+      </div>
       <div className="mt-4 border-t border-border pt-4">
         <Button asChild variant="ghost" className="w-full justify-start text-muted-foreground">
           <Link to="/dashboard">
