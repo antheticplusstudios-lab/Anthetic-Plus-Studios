@@ -1,6 +1,6 @@
 "use client";
 
-import { useRef, type CSSProperties } from "react";
+import { useRef, type CSSProperties, type PointerEvent } from "react";
 import "./SpecularButton.css";
 
 export default function SpecularButton({
@@ -30,9 +30,9 @@ export default function SpecularButton({
   style,
   ...rest
 }) {
-  const buttonRef = useRef(null);
+  const buttonRef = useRef<HTMLButtonElement>(null);
 
-  const updateLight = (event) => {
+  const updateLight = (event: PointerEvent<HTMLButtonElement>) => {
     const button = buttonRef.current;
     if (!button || disabled || !followMouse) return;
     const rect = button.getBoundingClientRect();
