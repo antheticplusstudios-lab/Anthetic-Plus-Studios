@@ -19,6 +19,7 @@ import {
   Zap,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import SpecularButton from "@/components/ui/SpecularButton";
 import { AiOrb, type AiOrbState } from "@/components/assistant/ai-orb";
 import { getAssistantConfig } from "@/lib/assistant-agent.functions";
 import { useAssistantSession, type ChatEntry } from "@/assistant/use-assistant-session";
