@@ -52,6 +52,7 @@ export default function SpecularButton({
     const button = buttonRef.current;
     if (!button) return;
     button.style.setProperty("--sb-strength", String(idleIntensity));
+    button.style.setProperty("--sb-angle", "0deg");
   };
 
   return (
@@ -80,7 +81,7 @@ export default function SpecularButton({
         "--sb-speed": speed + "s",
         "--sb-auto": autoAnimate ? "running" : "paused",
         ...style
-      }}
+      } as CSSProperties}
       {...rest}
     >
       <span className="specular-button__rim" aria-hidden="true" />
