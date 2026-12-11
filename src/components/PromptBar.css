@@ -1,0 +1,16 @@
+.prompt-bar{max-width:100%;color:var(--pb-ink);font:inherit}
+.prompt-bar__surface{position:relative;display:flex;flex-direction:column;gap:12px;padding:15px 15px 11px;border:1px solid color-mix(in srgb,var(--pb-ink) 13%,transparent);border-radius:var(--pb-radius);background:var(--pb-bg);box-shadow:0 12px 34px color-mix(in srgb,#000 12%,transparent),inset 0 1px 0 color-mix(in srgb,var(--pb-ink) 7%,transparent);transition:border-color var(--pb-morph) ease,box-shadow var(--pb-morph) ease,transform var(--pb-morph) cubic-bezier(.2,.8,.2,1)}
+.prompt-bar__surface:focus-within{border-color:color-mix(in srgb,var(--pb-spark) 55%,transparent);box-shadow:0 12px 38px color-mix(in srgb,#000 16%,transparent),0 0 0 3px color-mix(in srgb,var(--pb-spark) 12%,transparent)}
+.prompt-bar textarea{display:block;width:100%;min-height:28px;max-height:160px;resize:none;overflow-y:hidden;border:0;outline:0;padding:0 2px;background:transparent;color:var(--pb-ink);font:inherit;font-size:14px;line-height:24px}
+.prompt-bar textarea::placeholder{color:color-mix(in srgb,var(--pb-ink) 48%,transparent)}
+.prompt-bar textarea:disabled{opacity:.65}
+.prompt-bar__footer{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.prompt-bar__hint{color:color-mix(in srgb,var(--pb-ink) 46%,transparent);font-size:11px}
+.prompt-bar__send{display:grid;width:34px;height:34px;flex:0 0 auto;place-items:center;border:0;border-radius:11px;background:var(--pb-spark);color:#17151f;cursor:pointer;transform:perspective(90px) rotateX(0) scale(1);transition:transform var(--pb-morph) cubic-bezier(.2,.8,.2,1),opacity 160ms ease,filter 160ms ease}
+.prompt-bar__send:hover:not(:disabled){filter:brightness(1.08)}
+.prompt-bar__send:active:not(:disabled),.prompt-bar__send.is-pressed{transform:perspective(90px) rotateX(var(--pb-tilt)) scale(var(--pb-press))}
+.prompt-bar__send:disabled{opacity:.38;cursor:not-allowed}
+.prompt-bar__send:focus-visible{outline:2px solid var(--pb-ink);outline-offset:3px}
+.prompt-bar__spinner{animation:prompt-bar-spin 850ms linear infinite}
+@keyframes prompt-bar-spin{to{transform:rotate(360deg)}}
+@media(prefers-reduced-motion:reduce){.prompt-bar__surface,.prompt-bar__send{transition:none}.prompt-bar__spinner{animation-duration:2s}}
