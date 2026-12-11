@@ -1,4 +1,4 @@
-import { Link, useRouterState } from "@tanstack/react-router";
+import { Link, useNavigate, useRouterState } from "@tanstack/react-router";
 import {
   Bot,
   ChevronLeft,
@@ -14,6 +14,7 @@ import { useState, type ReactNode } from "react";
 import { Sheet, SheetContent, SheetTitle, SheetDescription } from "@/components/ui/sheet";
 import { LanguagePicker } from "@/components/site-header";
 import { HomeBrand } from "@/components/home-brand";
+import LineSidebar from "@/components/LineSidebar";
 import { Button } from "@/components/ui/button";
 import { useCurrentUser, useRole } from "@/hooks/use-portal";
 import { supabase } from "@/integrations/supabase/client";
@@ -33,6 +34,7 @@ const clientNav = [
 
 export function DashboardShell({ children }: { children: ReactNode }) {
   const [open, setOpen] = useState(false);
+  const navigate = useNavigate();
   const path = useRouterState({ select: (state) => state.location.pathname });
   const { data: role } = useRole();
   const { data: user } = useCurrentUser();
@@ -56,34 +58,46 @@ export function DashboardShell({ children }: { children: ReactNode }) {
           <ChevronLeft />
         </Button>
       </div>
-      <nav aria-label="Dashboard" className="line-nav grid gap-1.5">
-        {clientNav.map((item) => {
-          const active = path === item.to || (item.to !== "/dashboard" && path.startsWith(item.to));
-          return (
-            <Link
-              key={item.to}
-              to={item.to}
-              onClick={() => setOpen(false)}
-              data-active={active}
-              aria-current={active ? "page" : undefined}
-              className={`line-nav-item flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-semibold outline-none transition-colors focus-visible:ring-2 focus-visible:ring-ring ${active ? "bg-secondary text-foreground" : "text-muted-foreground hover:bg-accent hover:text-accent-foreground"}`}
-            >
-              <item.icon className="h-4 w-4" />
-              {item.label}
-            </Link>
-          );
-        })}
-        {staff && (
-          <Link
-            to={role === "verifier" ? "/admin/verification" : "/admin"}
-            onClick={() => setOpen(false)}
-            className="mt-4 flex items-center gap-3 rounded-xl border border-primary/25 bg-secondary px-3 py-2.5 text-sm font-extrabold text-primary"
-          >
-            <ShieldCheck className="h-4 w-4" />
-            Admin Control Center
-          </Link>
+      <LineSidebar
+        items={clientNav.map((item) => item.label)}
+        accentColor="#A855F7"
+        textColor="var(--muted-foreground)"
+        markerColor="color-mix(in srgb, var(--foreground) 30%, transparent)"
+        showIndex
+        showMarker
+        proximityRadius={100}
+        maxShift={18}
+        falloff="smooth"
+        markerLength={28}
+        markerGap={10}
+        tickScale={0.5}
+        scaleTick
+        itemGap={12}
+        fontSize={0.78}
+        smoothing={100}
+        key={Math.max(0, clientNav.findIndex((item) => isActive(item.to)))}
+        defaultActive={Math.max(
+          0,
+          clientNav.findIndex((item) => isActive(item.to)),
         )}
-      </nav>
+        onItemClick={(index) => {
+          const item = clientNav[index];
+          if (!item) return;
+          setOpen(false);
+          void navigate({ to: item.to });
+        }}
+        className="w-full"
+      />
+      {staff && (
+        <Link
+          to={role === "verifier" ? "/admin/verification" : "/admin"}
+          onClick={() => setOpen(false)}
+          className="mt-4 flex items-center gap-3 rounded-xl border border-primary/25 bg-secondary px-3 py-2.5 text-sm font-extrabold text-primary"
+        >
+          <ShieldCheck className="h-4 w-4" />
+          Admin Control Center
+        </Link>
+      )}
       <div className="absolute inset-x-4 bottom-4 rounded-xl border border-border bg-muted/40 p-3 text-xs text-muted-foreground">
         <strong className="block text-foreground">Need help?</strong>info@autumic.com
       </div>
