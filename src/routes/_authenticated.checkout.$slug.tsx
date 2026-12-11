@@ -85,7 +85,7 @@ function Checkout() {
     "Payment",
   ];
   const last = steps.length;
-  const [config, setConfig] = useState<Record<string, string>>(() => {
+  const [config, setConfig] = useState<Record<string, string>>((): Record<string, string> => {
     if (kind === "lead_capture")
       return { required_fields: "email|phone", hot_threshold: "60", warm_threshold: "35" };
     if (kind === "kb_support") return { citation_mode: "inline" };
