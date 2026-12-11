@@ -111,29 +111,15 @@ async def handle_event(name: str, event: dict):
         client_id = str(payload.get('client_id') or payload.get('organization_id') or '')
         if client_id:
             await db4.table('crm_clients', insert={'id': client_id, 'company_name': str(payload.get('company_name') or ''), 'primary_email': str(payload.get('email') or '')}, on_conflict='id', ignore_duplicates=True)
-            # Check by plan, not status: an expired/converted trial must not be recreated on redelivery.
-            trial = await db2.table('subscriptions', select='id', filters=[('client_id', f'eq.{client_id}'), ('plan_code', 'eq.free-trial')], limit=1)
-            if not trial:
-                now = datetime.now(timezone.utc)
-                period_end = now.replace(hour=23, minute=59, second=59, microsecond=0)
-                await db2.table('subscriptions', insert={
-                    'client_id': client_id,
-                    'product_type': 'platform',
-                    'product_name': 'Free Trial',
-                    'plan_code': 'free-trial',
-                    'status': 'trialing',
-                    'amount': 0,
-                    'currency': 'USD',
-                    'billing_interval': 'monthly',
-                    'started_at': now.isoformat(),
-                    'current_period_start': now.isoformat(),
-                    'current_period_end': period_end.isoformat(),
-                    'renewal_at': None,
-                    'grace_period_start': None,
-                    'grace_period_end': period_end.isoformat(),
-                    'auto_renew': False,
-                    'metadata': {'source': 'user.created', 'source_event_id': str(event['id'])},
-                })
+            # The partial unique index + RPC make this atomic across concurrent workers.
+            now = datetime.now(timezone.utc)
+            period_end = now.replace(hour=23, minute=59, second=59, microsecond=0)
+            await db2.rpc('create_free_trial_subscription', {
+                'p_client_id': client_id,
+                'p_source_event_id': str(event['id']),
+                'p_started_at': now.isoformat(),
+                'p_period_end': period_end.isoformat(),
+            })
     elif et == 'automation.created' and name == 'db2':
         aid = str(payload.get('automation_id') or event['aggregate_id']); cid = str(payload.get('client_id') or '')
         if aid and cid:
