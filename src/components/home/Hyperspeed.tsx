@@ -1,3 +1,4 @@
+/* eslint-disable prettier/prettier */
 // @ts-nocheck
 // Official React Bits Hyperspeed source (JS-CSS variant).
 'use client';
