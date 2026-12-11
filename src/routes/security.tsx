@@ -22,13 +22,13 @@ export const Route = createFileRoute("/security")({
       {
         name: "description",
         content:
-          "How Autumic protects your data: tenant isolation at the database row level, encrypted secrets, zero-retention AI processing and an immutable audit trail.",
+          "How Autumic protects customer data with database row-level security, encrypted provider credentials, signed webhooks and staff-scoped audit records.",
       },
       { property: "og:title", content: "Security & Trust — Autumic" },
       {
         property: "og:description",
         content:
-          "Tenant isolation, encrypted credentials, zero-retention AI processing and an immutable audit trail on every automation.",
+          "Database row-level security, encrypted provider credentials, signed webhooks and staff-scoped audit records.",
       },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
@@ -45,24 +45,24 @@ const pillars = [
       "ডেটাবেসের সারি পর্যায়ে ক্লায়েন্টের ডেটা পৃথকীকরণ",
     ] as const,
     body: [
-      "Every record carries its owner. Access rules are enforced inside the database itself, so one client can never read another client's conversations, leads or billing.",
-      "প্রতিটি রেকর্ডের মালিক নির্ধারিত থাকে। ডেটাবেসের ভেতরেই প্রবেশাধিকার নিয়ন্ত্রিত হয়, তাই কোনো ক্লায়েন্ট অন্য ক্লায়েন্টের কথোপকথন, সম্ভাব্য গ্রাহক বা বিলিং তথ্য দেখতে পারেন না।",
+      "Row-level security is enabled on all 111 public tables across our four production databases. Tables without user-facing policies are restricted to service-role access; tenant-facing access is evaluated at the database layer.",
+      "আমাদের চারটি প্রোডাকশন ডেটাবেসের ১১১টি পাবলিক টেবিলেই Row-Level Security চালু আছে। ব্যবহারকারী-উন্মুক্ত নীতি নেই এমন টেবিল শুধু সার্ভিস-রোলের জন্য সীমিত; টেন্যান্ট-সংশ্লিষ্ট প্রবেশাধিকার ডেটাবেস স্তরেই যাচাই হয়।",
     ] as const,
   },
   {
     icon: Lock,
-    title: ["Encryption in transit and at rest", "আদান-প্রদান ও সংরক্ষণে এনক্রিপশন"] as const,
+    title: ["Encrypted provider credentials", "প্রদানকারীর গোপন তথ্য এনক্রিপশন"] as const,
     body: [
-      "TLS 1.3 on every connection, AES-256 encryption at rest, and credentials stored in a restricted vault that only administrators can write to and nobody can read back.",
-      "প্রতিটি সংযোগে TLS 1.3 এবং সংরক্ষিত ডেটায় AES-256 এনক্রিপশন ব্যবহৃত হয়। গোপন তথ্য সীমিত প্রবেশাধিকারের ভল্টে রাখা হয়, যেখানে শুধু প্রশাসকেরা লিখতে পারেন, কিন্তু কেউ পড়ে নিতে পারেন না।",
+      "Provider API credentials are encrypted server-side with AES-256-GCM before storage. The 32-byte encryption key is held in a server-only environment variable. Transport and managed database encryption are provided by our hosting and database vendors; we do not claim a specific TLS version or universal at-rest cipher without vendor-level verification.",
+      "প্রদানকারীর API credential সংরক্ষণের আগে সার্ভার-সাইডে AES-256-GCM দিয়ে এনক্রিপ্ট করা হয়। ৩২-বাইট এনক্রিপশন কী শুধু সার্ভার-সাইড পরিবেশ ভেরিয়েবলে রাখা হয়। সংযোগ ও পরিচালিত ডেটাবেসের এনক্রিপশন হোস্টিং ও ডেটাবেস প্রদানকারীর নিয়ন্ত্রণে; যাচাই ছাড়া আমরা নির্দিষ্ট TLS সংস্করণ বা সব ডেটার এনক্রিপশন অ্যালগরিদম দাবি করি না।",
     ] as const,
   },
   {
     icon: ServerCog,
-    title: ["Zero-retention AI processing", "ডেটা সংরক্ষণ ছাড়া AI প্রক্রিয়াকরণ"] as const,
+    title: ["AI provider data handling", "AI প্রদানকারীর কাছে ডেটা ব্যবস্থাপনা"] as const,
     body: [
-      "Conversations are sent to inference providers configured for zero data retention. Nothing your visitors type is used to train a model.",
-      "কথোপকথন এমন ইনফারেন্স প্রদানকারীদের কাছে পাঠানো হয় যাদের ডেটা সংরক্ষণ বন্ধ রাখা হয়েছে। আপনার দর্শকদের লেখা কোনো তথ্য মডেল প্রশিক্ষণে ব্যবহৃত হয় না।",
+      "Only the conversation content and approved business context needed for a response are sent to the configured inference provider. Retention and model-training terms vary by provider, model and account settings; review the provider terms for the model configured in your workspace.",
+      "উত্তর তৈরির জন্য প্রয়োজনীয় কথোপকথন ও অনুমোদিত ব্যবসায়িক প্রেক্ষাপটই কনফিগার করা AI প্রদানকারীর কাছে পাঠানো হয়। ডেটা সংরক্ষণ ও মডেল প্রশিক্ষণের শর্ত প্রদানকারী, মডেল ও অ্যাকাউন্ট সেটিংস অনুযায়ী ভিন্ন হয়; আপনার ওয়ার্কস্পেসে ব্যবহৃত মডেলের প্রদানকারীর শর্তাবলি দেখুন।",
     ] as const,
   },
   {
@@ -75,18 +75,18 @@ const pillars = [
   },
   {
     icon: ScrollText,
-    title: ["Immutable audit trail", "অপরিবর্তনীয় অডিট রেকর্ড"] as const,
+    title: ["Administrative audit history", "অ্যাডমিন অডিট ইতিহাস"] as const,
     body: [
-      "Approvals, rejections, provisioning, pricing edits and staff changes are written to an append-only log that cannot be edited or deleted, even by the owner.",
-      "অনুমোদন, প্রত্যাখ্যান, সেবা চালু, মূল্য সম্পাদনা ও কর্মী পরিবর্তন শুধু নতুন তথ্য যোগ করা যায় এমন লগে লেখা হয়। এমনকি মালিকও তা সম্পাদনা বা মুছতে পারেন না।",
+      "Payment decisions, provisioning, pricing changes and staff changes are recorded with actor, target and timestamp in a staff-restricted audit log. The application writes new audit entries; this log is not represented as tamper-proof storage.",
+      "পেমেন্টের সিদ্ধান্ত, সেবা চালু, মূল্য পরিবর্তন ও কর্মী পরিবর্তন—কারা করেছেন, কোন বিষয়ে করেছেন এবং কখন করেছেন—এসব তথ্য কর্মী-সীমাবদ্ধ অডিট লগে রাখা হয়। অ্যাপ্লিকেশন নতুন অডিট এন্ট্রি যোগ করে; এই লগকে ট্যাম্পার-প্রুফ স্টোরেজ হিসেবে দাবি করা হয় না।",
     ] as const,
   },
   {
     icon: Users,
     title: ["Strict role separation", "দায়িত্বের কঠোর পৃথকীকরণ"] as const,
     body: [
-      "Three tiers: Owner, Partner and Payment Verifier. Verifiers are sandboxed to the verification queue and never see infrastructure, pricing or client records.",
-      "তিনটি স্তর: মালিক, অংশীদার ও পেমেন্ট যাচাইকারী। যাচাইকারীদের প্রবেশাধিকার শুধু যাচাইয়ের সারিতে সীমিত; অবকাঠামো, মূল্য বা ক্লায়েন্টের রেকর্ড তাঁরা দেখতে পান না।",
+      "Administrative actions are checked server-side against the caller’s assigned role and permissions. Sensitive operations are limited to authorized staff roles.",
+      "প্রশাসনিক কাজের আগে সার্ভার-সাইডে ব্যবহারকারীর নির্ধারিত ভূমিকা ও অনুমতি যাচাই করা হয়। সংবেদনশীল কাজ শুধু অনুমোদিত কর্মী-ভূমিকার জন্য সীমিত।",
     ] as const,
   },
 ];
@@ -165,15 +165,15 @@ export default function SecurityPage() {
                 [
                   t("Retention", "সংরক্ষণের মেয়াদ"),
                   t(
-                    "Transcripts and usage logs are retained while the subscription is active and removed on request.",
-                    "সাবস্ক্রিপশন সক্রিয় থাকা পর্যন্ত প্রতিলিপি ও ব্যবহারের লগ রাখা হয় এবং অনুরোধে মুছে দেওয়া হয়।",
+                    "Retention depends on the data type, service configuration and applicable requirements. Contact us to request an export or deletion; we will confirm the scope and timing before processing.",
+                    "ডেটার ধরন, সেবার কনফিগারেশন ও প্রযোজ্য নিয়ম অনুযায়ী সংরক্ষণের মেয়াদ নির্ধারিত হয়। ডেটা রপ্তানি বা মুছে ফেলার অনুরোধ জানাতে যোগাযোগ করুন; প্রক্রিয়ার আগে পরিধি ও সময়সীমা নিশ্চিত করা হবে।",
                   ),
                 ],
                 [
                   t("Your rights", "আপনার অধিকার"),
                   t(
-                    "Export or deletion of all tenant data on request, fulfilled within 30 days.",
-                    "অনুরোধের ৩০ দিনের মধ্যে ক্লায়েন্টের সব ডেটা রপ্তানি বা মুছে দেওয়া হয়।",
+                    "You may request an export or deletion of tenant data. Some billing, security or audit records may need to be retained where required for legal, fraud-prevention or operational reasons.",
+                    "ক্লায়েন্ট ডেটা রপ্তানি বা মুছে ফেলার অনুরোধ করতে পারেন। আইনগত, জালিয়াতি প্রতিরোধ বা পরিচালনাগত কারণে কিছু বিলিং, নিরাপত্তা বা অডিট রেকর্ড সংরক্ষণ করতে হতে পারে।",
                   ),
                 ],
                 [
@@ -201,8 +201,8 @@ export default function SecurityPage() {
             </h2>
             <p className="mt-3 text-sm text-muted-foreground">
               {t(
-                "Each entry records who acted, what they acted on, the exact time, and the details of the change. Updates and deletions are blocked at the database level, so the history is permanent.",
-                "প্রতিটি এন্ট্রিতে কে কাজ করেছেন, কী নিয়ে কাজ করেছেন, সঠিক সময় ও পরিবর্তনের বিবরণ থাকে। ডেটাবেস পর্যায়ে সম্পাদনা ও মুছে ফেলা বন্ধ থাকায় ইতিহাস স্থায়ী থাকে।",
+                "Audit entries record who acted, which resource was affected, when it happened and relevant change metadata. Access is limited to platform staff. These records support operational accountability; independently verified tamper-proof storage is not currently claimed.",
+                "অডিট এন্ট্রিতে কে কাজ করেছেন, কোন রিসোর্সে প্রভাব পড়েছে, কখন ঘটেছে এবং পরিবর্তনের প্রাসঙ্গিক তথ্য থাকে। প্রবেশাধিকার প্ল্যাটফর্ম কর্মীদের মধ্যে সীমিত। এসব রেকর্ড পরিচালনাগত জবাবদিহি নিশ্চিত করতে সহায়তা করে; স্বাধীনভাবে যাচাইকৃত ট্যাম্পার-প্রুফ স্টোরেজের দাবি বর্তমানে করা হয় না।",
               )}
             </p>
             <ul className="mt-5 grid gap-2 text-sm text-muted-foreground sm:grid-cols-2">
@@ -230,7 +230,7 @@ export default function SecurityPage() {
               >
                 {t("Report it privately", "গোপনে জানান")}
               </a>{" "}
-              and we will respond within one business day.
+              and we review reports promptly.
             </p>
           </Reveal>
         </section>

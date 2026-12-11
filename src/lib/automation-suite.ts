@@ -143,8 +143,8 @@ export const AUTOMATION_SUITE: AutomationDef[] = [
         summary: "POST lead.created events to the client's configured webhook URL.",
       },
     ],
-    // Lead scoring currently uses deterministic rules, not an LLM call or a per-scope API key.
-    pools: [],
+    // Conversational lead qualification has isolated LLM and optional spoken-response credentials.
+    pools: [{ provider: "llm", label: "Language model API keys", maxKeys: 10 }],
   },
   {
     // The database scope is retained for backwards compatibility; this is the messaging_ai engine.
@@ -182,14 +182,14 @@ export const AUTOMATION_SUITE: AutomationDef[] = [
           "Escalate configured messages and assign the conversation to the client's Round Robin team.",
       },
     ],
-    // Messaging uses Meta's Graph API directly; its LLM credentials are isolated per automation.
+    // Messaging uses Meta's Graph API directly and has isolated text + optional voice pools.
     pools: [{ provider: "llm", label: "Language model API keys", maxKeys: 10 }],
   },
 ];
 
 export const WEBSITE_ASSISTANT_POOLS = [
   { provider: "llm" as const, label: "Language model API keys", maxKeys: 10 },
-  { provider: "inworld" as const, label: "Inworld voice keys", maxKeys: 5 },
+  { provider: "inworld" as const, label: "Inworld voice API keys", maxKeys: 10 },
 ];
 
 export function automationBySlug(slug: string) {

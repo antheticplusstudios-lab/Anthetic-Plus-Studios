@@ -1,7 +1,13 @@
 /** Canonical LLM router. Automation-scoped credentials are preferred; DB3 remains the platform fallback. */
 import { db2Admin, db3Admin } from "@/server/db/clients.server";
 import { decryptSecret } from "@/server/security/envelope.server";
-import { orderKeys, modelFor, type PoolKey, type ProviderPool } from "@/lib/provider-pool";
+import {
+  keySourceForRequest,
+  orderKeys,
+  modelFor,
+  type PoolKey,
+  type ProviderPool,
+} from "@/lib/provider-pool";
 
 type Admin = typeof db3Admin;
 type ApiKeyRow = {
@@ -69,42 +75,48 @@ const AUTOMATION_SCOPE: Record<string, string> = {
 
 async function loadKeys(o: Opts, admin: Admin): Promise<ApiKeyRow[]> {
   if (o.automationId) {
-    const { data: automation } = await db2Admin
+    const { data: automation, error: automationError } = await db2Admin
       .from("client_automations")
       .select("automation_type,product_type")
       .eq("id", o.automationId)
       .maybeSingle();
+    if (automationError)
+      throw new Error(`Automation key scope lookup failed: ${automationError.message}`);
     const kind = String(automation?.automation_type || automation?.product_type || "");
     const scope = AUTOMATION_SCOPE[kind];
-    if (scope) {
-      let poolQuery = db2Admin
-        .from("automation_key_pools")
-        .select(
-          "id,provider,llm_provider,label,key_ciphertext,model,priority,cooldown_until,uses,failures,enabled",
-        )
-        .eq("scope", scope)
-        .eq("provider", "llm")
-        .eq("enabled", true);
-      if (o.provider) poolQuery = poolQuery.eq("llm_provider", o.provider);
-      if (o.keyLabel) poolQuery = poolQuery.eq("label", o.keyLabel);
-      const { data: poolRows, error } = await poolQuery.order("priority", { ascending: true });
-      if (error) throw new Error(`Automation LLM pool lookup failed: ${error.message}`);
-      if (poolRows?.length) {
-        return poolRows.map((row) => ({
-          id: row.id,
-          provider_key: String(row.llm_provider ?? "openai"),
-          label: row.label,
-          key_ciphertext: row.key_ciphertext,
-          model: row.model,
-          cooldown_until: row.cooldown_until,
-          request_count: Number(row.uses ?? 0),
-          error_count: Number(row.failures ?? 0),
-          priority: Number(row.priority ?? 100),
-          source: "db2" as const,
-        }));
-      }
+    if (!scope) return [];
+
+    let poolQuery = db2Admin
+      .from("automation_key_pools")
+      .select(
+        "id,provider,llm_provider,label,key_ciphertext,model,priority,cooldown_until,uses,failures,enabled",
+      )
+      .eq("scope", scope)
+      .eq("provider", "llm")
+      .eq("enabled", true);
+    if (o.provider) poolQuery = poolQuery.eq("llm_provider", o.provider);
+    if (o.keyLabel) poolQuery = poolQuery.eq("label", o.keyLabel);
+    const { data: poolRows, error } = await poolQuery.order("priority", { ascending: true });
+    if (error) throw new Error(`Automation LLM pool lookup failed: ${error.message}`);
+
+    if (keySourceForRequest(o.automationId, true, Boolean(poolRows?.length)) !== "automation") {
+      return [];
     }
+    return (poolRows ?? []).map((row) => ({
+      id: row.id,
+      provider_key: String(row.llm_provider ?? "openai"),
+      label: row.label,
+      key_ciphertext: row.key_ciphertext,
+      model: row.model,
+      cooldown_until: row.cooldown_until,
+      request_count: Number(row.uses ?? 0),
+      error_count: Number(row.failures ?? 0),
+      priority: Number(row.priority ?? 100),
+      source: "db2" as const,
+    }));
   }
+
+  // Platform/admin requests without an automation ID may use the central DB3 pool.
   let query = admin
     .from("llm_api_keys")
     .select(
@@ -117,7 +129,6 @@ async function loadKeys(o: Opts, admin: Admin): Promise<ApiKeyRow[]> {
   if (error) throw new Error(`Central LLM key lookup failed: ${error.message}`);
   return (data ?? []).map((row) => ({ ...row, source: "db3" as const })) as ApiKeyRow[];
 }
-
 async function recordKeySuccess(admin: Admin, key: ApiKeyRow) {
   if (key.source === "db2") {
     await db2Admin

@@ -53,7 +53,7 @@ export async function loadAssistantSettings(): Promise<AssistantSettings> {
         .replace(/AI Voice & SMS Receptionist/gi, "AI Receptionist")
         .replace(/AI Lead Capture & Smart Qualifier/gi, "AI Lead Capture & Qualifier")
         .replace(/AI Knowledge Base Support Agent/gi, "AI Customer Support Agent")
-        .replace(/AI Social DM & Messaging Assistant/gi, "AI Chatbot")
+        .replace(/AI Social DM & Messaging Assistant/gi, "Social & Messaging AI")
         .slice(0, 600) || DEFAULT_WELCOME,
     persona: String(v["systemPrompt"] ?? "")
       .replace(/AntheticPlus/gi, "Autumic")

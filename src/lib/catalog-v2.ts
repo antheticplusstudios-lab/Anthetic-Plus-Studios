@@ -73,7 +73,7 @@ export const PRODUCTS: Record<ProductSlug, { name: string; tagline: string }> = 
     tagline: "Accurate support grounded in approved business knowledge",
   },
   messaging_ai: {
-    name: "AI Social DM & Messaging Assistant",
+    name: "Social & Messaging AI",
     tagline: "AI conversations across connected social messaging channels",
   },
 };
@@ -82,7 +82,7 @@ export const AUTOMATION_LABEL: Record<string, string> = {
   ai_receptionist: "AI Voice & SMS Receptionist",
   lead_capture: "AI Lead Capture & Qualifier",
   kb_support: "AI Knowledge Base Support Agent",
-  messaging_ai: "AI Social DM & Messaging Assistant",
+  messaging_ai: "Social & Messaging AI",
 };
 
 export const FIELD_LABEL: Record<string, string> = {

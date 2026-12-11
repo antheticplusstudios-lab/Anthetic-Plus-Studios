@@ -18,6 +18,7 @@ import { Route as AuthRouteImport } from './routes/auth'
 import { Route as ContactRouteImport } from './routes/contact'
 import { Route as ContributionsRouteImport } from './routes/contributions'
 import { Route as DocsRouteImport } from './routes/docs'
+import { Route as PricingRouteImport } from './routes/pricing'
 import { Route as SecurityRouteImport } from './routes/security'
 import { Route as SolutionsRouteImport } from './routes/solutions'
 import { Route as StatusRouteImport } from './routes/status'
@@ -141,6 +142,11 @@ const ContributionsRoute = ContributionsRouteImport.update({
 const DocsRoute = DocsRouteImport.update({
   id: '/docs',
   path: '/docs',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PricingRoute = PricingRouteImport.update({
+  id: '/pricing',
+  path: '/pricing',
   getParentRoute: () => rootRouteImport,
 } as any)
 const SecurityRoute = SecurityRouteImport.update({
@@ -612,6 +618,7 @@ export interface FileRoutesByFullPath {
   '/contact': typeof ContactRoute
   '/contributions': typeof ContributionsRoute
   '/docs': typeof DocsRoute
+  '/pricing': typeof PricingRoute
   '/security': typeof SecurityRoute
   '/solutions': typeof SolutionsRoute
   '/status': typeof StatusRoute
@@ -702,6 +709,7 @@ export interface FileRoutesByTo {
   '/contact': typeof ContactRoute
   '/contributions': typeof ContributionsRoute
   '/docs': typeof DocsRoute
+  '/pricing': typeof PricingRoute
   '/security': typeof SecurityRoute
   '/solutions': typeof SolutionsRoute
   '/status': typeof StatusRoute
@@ -792,6 +800,7 @@ export interface FileRoutesById {
   '/contact': typeof ContactRoute
   '/contributions': typeof ContributionsRoute
   '/docs': typeof DocsRoute
+  '/pricing': typeof PricingRoute
   '/security': typeof SecurityRoute
   '/solutions': typeof SolutionsRoute
   '/status': typeof StatusRoute
@@ -884,6 +893,7 @@ export interface FileRouteTypes {
     | '/contact'
     | '/contributions'
     | '/docs'
+    | '/pricing'
     | '/security'
     | '/solutions'
     | '/status'
@@ -974,6 +984,7 @@ export interface FileRouteTypes {
     | '/contact'
     | '/contributions'
     | '/docs'
+    | '/pricing'
     | '/security'
     | '/solutions'
     | '/status'
@@ -1063,6 +1074,7 @@ export interface FileRouteTypes {
     | '/contact'
     | '/contributions'
     | '/docs'
+    | '/pricing'
     | '/security'
     | '/solutions'
     | '/status'
@@ -1155,6 +1167,7 @@ export interface RootRouteChildren {
   ContactRoute: typeof ContactRoute
   ContributionsRoute: typeof ContributionsRoute
   DocsRoute: typeof DocsRoute
+  PricingRoute: typeof PricingRoute
   SecurityRoute: typeof SecurityRoute
   SolutionsRoute: typeof SolutionsRoute
   StatusRoute: typeof StatusRoute
@@ -1243,6 +1256,13 @@ declare module '@tanstack/react-router' {
       path: '/docs'
       fullPath: '/docs'
       preLoaderRoute: typeof DocsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/pricing': {
+      id: '/pricing'
+      path: '/pricing'
+      fullPath: '/pricing'
+      preLoaderRoute: typeof PricingRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/security': {
@@ -1983,6 +2003,7 @@ const rootRouteChildren: RootRouteChildren = {
   ContactRoute: ContactRoute,
   ContributionsRoute: ContributionsRoute,
   DocsRoute: DocsRoute,
+  PricingRoute: PricingRoute,
   SecurityRoute: SecurityRoute,
   SolutionsRoute: SolutionsRoute,
   StatusRoute: StatusRoute,

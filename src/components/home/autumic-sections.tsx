@@ -39,7 +39,7 @@ const services = [
   },
   {
     icon: MessageSquareText,
-    title: ["AI Chatbot", "AI চ্যাটবট"],
+    title: ["Social & Messaging AI", "সোশ্যাল ও মেসেজিং AI"],
     description: [
       "Give customers helpful answers through configured website and messaging experiences.",
       "ওয়েবসাইট ও মেসেজিং চ্যানেলে গ্রাহকদের সহায়ক উত্তর দিন।",

@@ -7,6 +7,7 @@ import {
   readyServices,
 } from "@/lib/automation-suite";
 import { markdownToEmailHtml } from "@/lib/markdown-email";
+import { keySourceForRequest } from "@/lib/provider-pool";
 
 const key = (id: string, extra: Partial<PoolKeyState> = {}): PoolKeyState => ({
   id,
@@ -19,6 +20,13 @@ const key = (id: string, extra: Partial<PoolKeyState> = {}): PoolKeyState => ({
 });
 
 describe("key pool", () => {
+  it("keeps automation requests isolated from the central key pool", () => {
+    expect(keySourceForRequest(undefined, false, false)).toBe("central");
+    expect(keySourceForRequest("automation-1", true, true)).toBe("automation");
+    expect(keySourceForRequest("automation-1", true, false)).toBe("none");
+    expect(keySourceForRequest("automation-1", false, true)).toBe("none");
+  });
+
   it("classifies limits and auth errors", () => {
     expect(classifyStatus(429)).toBe("limit");
     expect(classifyStatus(401)).toBe("auth");
@@ -85,10 +93,14 @@ describe("automation suite", () => {
       "ai_sales_agent",
       "message_ai",
     ]);
-    const llmPool = [{ provider: "llm", label: "Language model API keys", maxKeys: 10 }];
-    expect(AUTOMATION_SUITE.find((a) => a.scope === "message_ai")!.pools).toEqual(llmPool);
-    expect(AUTOMATION_SUITE.find((a) => a.scope === "ai_sales_agent")!.pools).toEqual([]);
-    expect(AUTOMATION_SUITE.find((a) => a.scope === "workflow_automation")!.pools).toEqual(llmPool);
+    const expectedPools = [{ provider: "llm", label: "Language model API keys", maxKeys: 10 }];
+    expect(AUTOMATION_SUITE.find((a) => a.scope === "message_ai")!.pools).toEqual(expectedPools);
+    expect(AUTOMATION_SUITE.find((a) => a.scope === "ai_sales_agent")!.pools).toEqual(
+      expectedPools,
+    );
+    expect(AUTOMATION_SUITE.find((a) => a.scope === "workflow_automation")!.pools).toEqual(
+      expectedPools,
+    );
     expect(WEBSITE_ASSISTANT_POOLS).toContainEqual({
       provider: "llm",
       label: "Language model API keys",
@@ -96,8 +108,8 @@ describe("automation suite", () => {
     });
     expect(WEBSITE_ASSISTANT_POOLS).toContainEqual({
       provider: "inworld",
-      label: "Inworld voice keys",
-      maxKeys: 5,
+      label: "Inworld voice API keys",
+      maxKeys: 10,
     });
     expect(AUTOMATION_SUITE.find((a) => a.scope === "workflow_automation")!.title).toBe(
       "AI Customer Support Agent",

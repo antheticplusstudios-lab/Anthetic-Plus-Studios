@@ -66,8 +66,8 @@ export const automations = [
   },
   {
     slug: "social-dm-assistant",
-    name: "AI Chatbot",
-    shortName: "Messaging Chatbot",
+    name: "Social & Messaging AI",
+    shortName: "Social Messaging",
     price: 299,
     icon: MessageCircleMore,
     badge: "Messaging automation",

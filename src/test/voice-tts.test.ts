@@ -128,10 +128,10 @@ describe("provider, model and voice selection", () => {
       voiceId: "Dennis",
     });
     expect(tts.ttsSelectionFromSettings({ ttsModel: "", ttsVoiceId: "" })).toEqual({
-      model: "inworld-tts-1",
+      model: "inworld-tts-2",
       voiceId: "Ashley",
     });
-    expect(tts.ttsSelectionFromSettings({})).toEqual({ model: "inworld-tts-1", voiceId: "Ashley" });
+    expect(tts.ttsSelectionFromSettings({})).toEqual({ model: "inworld-tts-2", voiceId: "Ashley" });
   });
 
   it("is not configured (and calls nothing) when there are no Inworld keys", async () => {
@@ -207,7 +207,7 @@ describe("response reporting", () => {
     const result = await tts.streamWebsiteSpeech({ text: "Hello" });
     const headers = tts.ttsResponseHeaders(result, "https://client.example");
     expect(headers["X-AP-TTS-Provider"]).toBe("inworld");
-    expect(headers["X-AP-TTS-Model"]).toBe("inworld-tts-1");
+    expect(headers["X-AP-TTS-Model"]).toBe("inworld-tts-2");
     expect(headers["Content-Type"]).toBe("audio/mpeg");
     expect(headers["Cache-Control"]).toBe("no-store");
     expect(headers["Access-Control-Allow-Origin"]).toBe("https://client.example");

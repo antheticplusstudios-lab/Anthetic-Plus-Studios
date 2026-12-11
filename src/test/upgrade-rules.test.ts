@@ -149,6 +149,9 @@ describe("config fingerprint", () => {
     expect(cfg.receptionistPrompt({ greeting: "Hi from Acme" })).toContain("Hi from Acme");
     expect(cfg.dmPrompt({ brand_tone: "playful" })).toContain("playful");
     expect(cfg.kbPrompt({ answer_style: "step-by-step" }, "")).toContain("step-by-step");
+    expect(cfg.receptionistPrompt({}).toLowerCase()).toContain("banglish");
+    expect(cfg.dmPrompt({}).toLowerCase()).toContain("same language");
+    expect(cfg.kbPrompt({}, "").toLowerCase()).toContain("same language");
   });
 });
 
@@ -178,12 +181,9 @@ describe("automation capability catalog", () => {
     ]);
   });
 
-  it("advertises isolated LLM pools only for automations that call a model", () => {
+  it("provides isolated LLM pools for all four automations and a separate Website Assistant voice pool", () => {
     const llmPool = [{ provider: "llm", label: "Language model API keys", maxKeys: 10 }];
-    expect(automationBySlug("ai-receptionist")?.pools).toEqual(llmPool);
-    expect(automationBySlug("workflow-automation")?.pools).toEqual(llmPool);
-    expect(automationBySlug("message-ai")?.pools).toEqual(llmPool);
-    expect(automationBySlug("ai-sales-agent")?.pools).toEqual([]);
+    for (const automation of AUTOMATION_SUITE) expect(automation.pools).toEqual(llmPool);
     expect(WEBSITE_ASSISTANT_POOLS).toContainEqual({
       provider: "llm",
       label: "Language model API keys",
@@ -191,8 +191,8 @@ describe("automation capability catalog", () => {
     });
     expect(WEBSITE_ASSISTANT_POOLS).toContainEqual({
       provider: "inworld",
-      label: "Inworld voice keys",
-      maxKeys: 5,
+      label: "Inworld voice API keys",
+      maxKeys: 10,
     });
   });
 });
