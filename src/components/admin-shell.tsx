@@ -35,6 +35,7 @@ import { cn } from "@/lib/utils";
 import { useQueryClient } from "@tanstack/react-query";
 import { toast } from "sonner";
 import { Sheet, SheetContent, SheetTitle, SheetDescription } from "@/components/ui/sheet";
+import BranchedMenu from "@/components/BranchedMenu";
 
 export const adminNav = [
   {
@@ -295,6 +296,25 @@ export function AdminShell({ children }: { children: ReactNode }) {
   const active = permitted
     .filter((item) => path === item.to || (item.to !== "/admin" && path.startsWith(`${item.to}/`)))
     .sort((a, b) => b.to.length - a.to.length)[0];
+  const menuItems = groupOrder
+    .map((group) => ({
+      label:
+        group === "AI & Website Agent"
+          ? "Assistants"
+          : group === "Automations & Workflows"
+            ? "Automations"
+            : group === "Finance & Subscriptions"
+              ? "Billing"
+              : group,
+      children: nav
+        .filter((item) => item.group === group)
+        .map((item) => ({ value: item.to, label: item.label })),
+    }))
+    .filter((group) => group.children.length > 0);
+  const activeMenuGroup = Math.max(
+    0,
+    menuItems.findIndex((group) => group.children.some((item) => item.value === active?.to)),
+  );
   const initials = (user?.email ?? "A").slice(0, 2).toUpperCase();
   async function signOut() {
     setSigningOut(true);
@@ -336,36 +356,34 @@ export function AdminShell({ children }: { children: ReactNode }) {
           className="min-w-0 flex-1 bg-transparent text-xs outline-none"
         />
       </label>
-      <nav aria-label="Admin" className="grid min-h-0 flex-1 content-start gap-0.5 overflow-y-auto">
-        {nav.map((item, index) => (
-          <div key={item.to}>
-            {item.group !== nav[index - 1]?.group && (
-              <p className="px-3 pb-2 pt-5 text-[10px] font-medium uppercase text-muted-foreground">
-                {item.group === "AI & Website Agent"
-                  ? "Assistants"
-                  : item.group === "Automations & Workflows"
-                    ? "Automations"
-                    : item.group === "Finance & Subscriptions"
-                      ? "Billing"
-                      : item.group}
-              </p>
-            )}
-            <Link
-              to={item.to}
-              onClick={() => setOpen(false)}
-              className="line-nav-item flex items-center gap-3 text-muted-foreground transition-colors hover:bg-accent hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
-              data-active={active?.to === item.to}
-              aria-current={active?.to === item.to ? "page" : undefined}
-            >
-              <item.icon className="size-4 shrink-0" />
-              <span>{item.label}</span>
-            </Link>
-          </div>
-        ))}
-        {!nav.length && (
-          <p className="px-3 py-6 text-xs text-muted-foreground">No matching pages.</p>
-        )}
-      </nav>
+      {nav.length ? (
+        <div className="min-h-0 flex-1 overflow-y-auto py-1" aria-label="Admin navigation">
+          <BranchedMenu
+            items={menuItems}
+            defaultOpen={activeMenuGroup}
+            defaultActive={active?.to ?? ""}
+            onSelect={(value) => {
+              setOpen(false);
+              void navigate({ to: value as never });
+            }}
+            color="var(--foreground)"
+            accentColor="var(--primary)"
+            lineColor="color-mix(in srgb, var(--foreground) 18%, transparent)"
+            width={232}
+            rowHeight={36}
+            indent={42}
+            trunk={14}
+            radius={10}
+            lineWidth={1.5}
+            fontSize={12}
+            drawDuration={400}
+            foldDuration={300}
+            className="w-full"
+          />
+        </div>
+      ) : (
+        <p className="px-3 py-6 text-xs text-muted-foreground">No matching pages.</p>
+      )}
       <div className="mt-4 border-t border-border pt-4">
         <Button asChild variant="ghost" className="w-full justify-start text-muted-foreground">
           <Link to="/dashboard">
