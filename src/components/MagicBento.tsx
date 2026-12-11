@@ -178,7 +178,10 @@ export default function MagicBento({
           onPointerMove: handlePointerMove,
           onPointerLeave: resetPointer,
           "data-clickable": clickable ? "" : undefined,
+          "data-border-glow": enableBorderGlow ? "" : undefined,
+          "data-click-effect": clickEffect ? "" : undefined,
           "aria-label": clickable ? item.title : undefined,
+          onClick: clickable ? () => activate(item, index) : undefined,
         };
 
         return (
@@ -195,7 +198,7 @@ export default function MagicBento({
                 {content}
               </a>
             ) : clickable ? (
-              <button {...shared} type="button" onClick={() => activate(item, index)}>
+              <button {...shared} type="button">
                 {content}
               </button>
             ) : (
