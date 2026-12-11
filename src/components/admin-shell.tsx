@@ -35,7 +35,7 @@ import { cn } from "@/lib/utils";
 import { useQueryClient } from "@tanstack/react-query";
 import { toast } from "sonner";
 import { Sheet, SheetContent, SheetTitle, SheetDescription } from "@/components/ui/sheet";
-import BranchedMenu from "@/components/BranchedMenu";
+import LineSidebar from "@/components/LineSidebar";
 
 export const adminNav = [
   {
@@ -296,25 +296,6 @@ export function AdminShell({ children }: { children: ReactNode }) {
   const active = permitted
     .filter((item) => path === item.to || (item.to !== "/admin" && path.startsWith(`${item.to}/`)))
     .sort((a, b) => b.to.length - a.to.length)[0];
-  const menuItems = groupOrder
-    .map((group) => ({
-      label:
-        group === "AI & Website Agent"
-          ? "Assistants"
-          : group === "Automations & Workflows"
-            ? "Automations"
-            : group === "Finance & Subscriptions"
-              ? "Billing"
-              : group,
-      children: nav
-        .filter((item) => item.group === group)
-        .map((item) => ({ value: item.to, label: item.label })),
-    }))
-    .filter((group) => group.children.length > 0);
-  const activeMenuGroup = Math.max(
-    0,
-    menuItems.findIndex((group) => group.children.some((item) => item.value === active?.to)),
-  );
   const initials = (user?.email ?? "A").slice(0, 2).toUpperCase();
   async function signOut() {
     setSigningOut(true);
@@ -358,27 +339,31 @@ export function AdminShell({ children }: { children: ReactNode }) {
       </label>
       {nav.length ? (
         <div className="min-h-0 flex-1 overflow-y-auto py-1" aria-label="Admin navigation">
-          <BranchedMenu
+          <LineSidebar
             key={path}
-            items={menuItems}
-            defaultOpen={activeMenuGroup}
-            defaultActive={active?.to ?? ""}
-            onSelect={(value) => {
+            items={nav.map((item) => item.label)}
+            accentColor="#A855F7"
+            textColor="var(--muted-foreground)"
+            markerColor="color-mix(in srgb, var(--foreground) 30%, transparent)"
+            showIndex
+            showMarker
+            proximityRadius={100}
+            maxShift={18}
+            falloff="smooth"
+            markerLength={28}
+            markerGap={10}
+            tickScale={0.5}
+            scaleTick
+            itemGap={12}
+            fontSize={0.78}
+            smoothing={100}
+            defaultActive={Math.max(0, nav.findIndex((item) => item.to === active?.to))}
+            onItemClick={(index) => {
+              const item = nav[index];
+              if (!item) return;
               setOpen(false);
-              void navigate({ to: value as never });
+              void navigate({ to: item.to as never });
             }}
-            color="var(--foreground)"
-            accentColor="var(--primary)"
-            lineColor="color-mix(in srgb, var(--foreground) 18%, transparent)"
-            width={232}
-            rowHeight={36}
-            indent={42}
-            trunk={14}
-            radius={10}
-            lineWidth={1.5}
-            fontSize={12}
-            drawDuration={400}
-            foldDuration={300}
             className="w-full"
           />
         </div>
