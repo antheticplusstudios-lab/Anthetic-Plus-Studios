@@ -130,10 +130,7 @@ async function loadKeys(o: Opts, admin: Admin): Promise<ApiKeyRow[]> {
   return (data ?? []).map((row) => ({ ...row, source: "db3" as const })) as ApiKeyRow[];
 }
 type CounterRpcClient = {
-  rpc(
-    name: string,
-    args: Record<string, unknown>,
-  ): Promise<{ error: { message: string } | null }>;
+  rpc(name: string, args: Record<string, unknown>): Promise<{ error: { message: string } | null }>;
 };
 
 async function runCounterRpc(client: unknown, name: string, args: Record<string, unknown>) {
