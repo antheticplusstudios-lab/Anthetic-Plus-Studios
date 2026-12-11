@@ -10,7 +10,7 @@ import {
   DialogTitle,
   DialogTrigger,
 } from "@/components/ui/dialog";
-import { Textarea } from "@/components/ui/textarea";
+import PromptBar from "@/components/PromptBar";
 import { motion } from "@/components/motion";
 import { useAskAssistant, useAssistantStatus } from "@/hooks/use-assistant";
 
@@ -33,8 +33,10 @@ export function AssistantPanel() {
     const trimmed = value.trim();
     if (trimmed.length < 3) return;
     setAnswer(null);
-    ask.mutate(trimmed, {
-      onSuccess: (result) => setAnswer({ text: result.answer, model: result.model }),
+    void ask.mutateAsync(trimmed).then(
+      (result) => setAnswer({ text: result.answer, model: result.model }),
+    ).catch(() => {
+      // The mutation exposes its error in the panel below.
     });
   };
 
@@ -70,19 +72,6 @@ export function AssistantPanel() {
           </div>
         ) : (
           <div className="space-y-3">
-            <Textarea
-              value={question}
-              onChange={(event) => setQuestion(event.target.value)}
-              onKeyDown={(event) => {
-                if (event.key === "Enter" && !event.shiftKey) {
-                  event.preventDefault();
-                  askNow(question);
-                }
-              }}
-              placeholder="e.g. Who hasn't paid this week and what should I chase first?"
-              rows={3}
-              className="resize-none rounded-2xl"
-            />
             <div className="flex flex-wrap gap-2">
               {suggestions.map((item) => (
                 <button
@@ -98,14 +87,22 @@ export function AssistantPanel() {
                 </button>
               ))}
             </div>
-            <Button
-              onClick={() => askNow(question)}
-              disabled={ask.isPending || question.trim().length < 3}
-              className="w-full"
-            >
-              {ask.isPending ? <Loader2 className="animate-spin" /> : <Send />}
-              {ask.isPending ? "Reading your records" : "Ask"}
-            </Button>
+            <PromptBar
+              placeholder="Ask about orders, revenue, subscriptions or automations…"
+              busy={ask.isPending}
+              onSend={async (text) => {
+                setQuestion(text);
+                const result = await ask.mutateAsync(text);
+                setAnswer({ text: result.answer, model: result.model });
+              }}
+              background="var(--card)"
+              color="var(--foreground)"
+              menuBackground="var(--popover)"
+              sparkColor="var(--primary)"
+              width={640}
+              radius={18}
+              maxRows={5}
+            />
 
             {ask.error && (
               <p className="rounded-xl bg-destructive/10 p-3 text-sm text-destructive">
