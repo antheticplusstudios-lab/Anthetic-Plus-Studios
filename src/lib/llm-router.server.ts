@@ -137,8 +137,13 @@ type CounterRpcClient = {
 };
 
 async function runCounterRpc(client: unknown, name: string, args: Record<string, unknown>) {
-  const { error } = await (client as CounterRpcClient).rpc(name, args);
-  if (error) throw new Error(`API-key counter update failed: ${error.message}`);
+  try {
+    const { error } = await (client as CounterRpcClient).rpc(name, args);
+    if (error) console.error(`API-key counter update failed: ${error.message}`);
+  } catch (error) {
+    // Counter telemetry must never interrupt a successful provider response or block failover.
+    console.error("API-key counter update failed", error);
+  }
 }
 
 async function recordKeySuccess(admin: Admin, key: ApiKeyRow) {
