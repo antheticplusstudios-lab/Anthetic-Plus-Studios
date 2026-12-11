@@ -297,6 +297,9 @@ export function AdminShell({ children }: { children: ReactNode }) {
     .filter((item) => path === item.to || (item.to !== "/admin" && path.startsWith(`${item.to}/`)))
     .sort((a, b) => b.to.length - a.to.length)[0];
   const initials = (user?.email ?? "A").slice(0, 2).toUpperCase();
+  const activeGroupIndex = groupOrder
+    .filter((group) => nav.some((item) => item.group === group))
+    .findIndex((group) => group === active?.group);
   async function signOut() {
     setSigningOut(true);
     try {
@@ -359,7 +362,7 @@ export function AdminShell({ children }: { children: ReactNode }) {
                   })),
               }))
               .filter((group) => group.children.length > 0)}
-            defaultOpen={0}
+            defaultOpen={Math.max(0, activeGroupIndex)}
             defaultActive={active?.to ?? "/admin"}
             color="var(--sidebar-foreground)"
             accentColor="var(--primary)"
