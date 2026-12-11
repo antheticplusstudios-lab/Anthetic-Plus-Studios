@@ -129,42 +129,47 @@ async function loadKeys(o: Opts, admin: Admin): Promise<ApiKeyRow[]> {
   if (error) throw new Error(`Central LLM key lookup failed: ${error.message}`);
   return (data ?? []).map((row) => ({ ...row, source: "db3" as const })) as ApiKeyRow[];
 }
+type CounterRpcClient = {
+  rpc(
+    name: string,
+    args: Record<string, unknown>,
+  ): Promise<{ error: { message: string } | null }>;
+};
+
+async function runCounterRpc(client: unknown, name: string, args: Record<string, unknown>) {
+  const { error } = await (client as CounterRpcClient).rpc(name, args);
+  if (error) throw new Error(`API-key counter update failed: ${error.message}`);
+}
+
 async function recordKeySuccess(admin: Admin, key: ApiKeyRow) {
   if (key.source === "db2") {
-    await db2Admin
-      .from("automation_key_pools")
-      .update({
-        uses: Number(key.request_count ?? 0) + 1,
-        cooldown_until: new Date(0).toISOString(),
-      })
-      .eq("id", key.id);
+    await runCounterRpc(db2Admin, "record_automation_key_pool_attempt", {
+      p_key_id: key.id,
+      p_success: true,
+    });
   } else {
-    await admin
-      .from("llm_api_keys")
-      .update({
-        request_count: Number(key.request_count ?? 0) + 1,
-        last_used_at: new Date().toISOString(),
-      })
-      .eq("id", key.id);
+    await runCounterRpc(admin, "record_llm_api_key_attempt", {
+      p_key_id: key.id,
+      p_success: true,
+    });
   }
 }
 
 async function recordKeyFailure(admin: Admin, key: ApiKeyRow, detail: string, cooldownMs: number) {
   const cooldown_until = new Date(Date.now() + cooldownMs).toISOString();
   if (key.source === "db2") {
-    await db2Admin
-      .from("automation_key_pools")
-      .update({ failures: Number(key.error_count ?? 0) + 1, cooldown_until })
-      .eq("id", key.id);
+    await runCounterRpc(db2Admin, "record_automation_key_pool_attempt", {
+      p_key_id: key.id,
+      p_success: false,
+      p_cooldown_until: cooldown_until,
+    });
   } else {
-    await admin
-      .from("llm_api_keys")
-      .update({
-        error_count: Number(key.error_count ?? 0) + 1,
-        last_error: detail.slice(0, 500),
-        cooldown_until,
-      })
-      .eq("id", key.id);
+    await runCounterRpc(admin, "record_llm_api_key_attempt", {
+      p_key_id: key.id,
+      p_success: false,
+      p_cooldown_until: cooldown_until,
+      p_error: detail.slice(0, 500),
+    });
   }
 }
 
