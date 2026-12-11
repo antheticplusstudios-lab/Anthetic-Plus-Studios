@@ -75,7 +75,11 @@ export function DashboardShell({ children }: { children: ReactNode }) {
         itemGap={12}
         fontSize={0.78}
         smoothing={100}
-        defaultActive={Math.max(0, clientNav.findIndex((item) => isActive(item.to)))}
+        key={Math.max(0, clientNav.findIndex((item) => isActive(item.to)))}
+        defaultActive={Math.max(
+          0,
+          clientNav.findIndex((item) => isActive(item.to)),
+        )}
         onItemClick={(index) => {
           const item = clientNav[index];
           if (!item) return;
