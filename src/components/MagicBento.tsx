@@ -150,7 +150,8 @@ export default function MagicBento({
             {item.image ? <span className="magic-bento__scrim" aria-hidden="true" /> : null}
             {enableSpotlight ? <span className="magic-bento__spotlight" aria-hidden="true" /> : null}
             {enableStars ? <span className="magic-bento__stars" aria-hidden="true" /> : null}
-            {item.content ?? (
+            <div className="magic-bento__content">
+              {item.content ?? (
               <>
                 {(item.icon || item.label) && (
                   <div className="magic-bento__header">
@@ -168,7 +169,8 @@ export default function MagicBento({
                   </div>
                 )}
               </>
-            )}
+              )}
+            </div>
             <span className="magic-bento__rim" aria-hidden="true" />
           </>
         );
