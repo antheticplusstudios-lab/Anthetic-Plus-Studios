@@ -47,14 +47,14 @@ Important: lead scoring is currently deterministic/rule-based. This engine does 
 
 What it currently does:
 - Retrieves relevant approved knowledge from DB3.
-- Answers from retrieved content using the central AI model router.
+- Answers from retrieved content using the canonical AI model router.
 - Can include numbered source citations.
 - Creates a support escalation when configured escalation rules match or no suitable knowledge is found.
 - Assigns escalations to the client's Round Robin team and stores the conversation/ticket in DB4.
 
 Integrations:
 - No Twilio connection is required.
-- No separate per-automation LLM key is required; AI providers are managed centrally.
+- AI responses require an enabled LLM key in this automation's isolated DB2 `workflow_automation` pool. The router does not fall back to the shared DB3 platform pool when this scope is empty.
 - Knowledge content and retrieval are managed by the platform's training/knowledge pipeline.
 
 ## 4. Social & Messaging AI (`messaging_ai`)
