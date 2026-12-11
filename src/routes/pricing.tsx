@@ -21,6 +21,6 @@ export const Route = createFileRoute("/pricing")({
     ],
   }),
   beforeLoad: () => {
-    throw redirect({ to: "/checkout/", statusCode: 301 });
+    throw redirect({ to: "/checkout", statusCode: 301 });
   },
 });
