@@ -1,4 +1,4 @@
-import { Link, useRouterState } from "@tanstack/react-router";
+import { Link, useNavigate, useRouterState } from "@tanstack/react-router";
 import {
   Bot,
   ChevronLeft,
@@ -14,6 +14,7 @@ import { useState, type ReactNode } from "react";
 import { Sheet, SheetContent, SheetTitle, SheetDescription } from "@/components/ui/sheet";
 import { LanguagePicker } from "@/components/site-header";
 import { HomeBrand } from "@/components/home-brand";
+import BranchedMenu from "@/components/BranchedMenu";
 import { Button } from "@/components/ui/button";
 import { useCurrentUser, useRole } from "@/hooks/use-portal";
 import { supabase } from "@/integrations/supabase/client";
@@ -34,6 +35,7 @@ const clientNav = [
 export function DashboardShell({ children }: { children: ReactNode }) {
   const [open, setOpen] = useState(false);
   const path = useRouterState({ select: (state) => state.location.pathname });
+  const navigate = useNavigate();
   const { data: role } = useRole();
   const { data: user } = useCurrentUser();
   const staff = !!role && role !== "client";
@@ -56,34 +58,52 @@ export function DashboardShell({ children }: { children: ReactNode }) {
           <ChevronLeft />
         </Button>
       </div>
-      <nav aria-label="Dashboard" className="line-nav grid gap-1.5">
-        {clientNav.map((item) => {
-          const active = path === item.to || (item.to !== "/dashboard" && path.startsWith(item.to));
-          return (
-            <Link
-              key={item.to}
-              to={item.to}
-              onClick={() => setOpen(false)}
-              data-active={active}
-              aria-current={active ? "page" : undefined}
-              className={`line-nav-item flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-semibold outline-none transition-colors focus-visible:ring-2 focus-visible:ring-ring ${active ? "bg-secondary text-foreground" : "text-muted-foreground hover:bg-accent hover:text-accent-foreground"}`}
-            >
-              <item.icon className="h-4 w-4" />
-              {item.label}
-            </Link>
-          );
-        })}
-        {staff && (
-          <Link
-            to={role === "verifier" ? "/admin/verification" : "/admin"}
-            onClick={() => setOpen(false)}
-            className="mt-4 flex items-center gap-3 rounded-xl border border-primary/25 bg-secondary px-3 py-2.5 text-sm font-extrabold text-primary"
-          >
-            <ShieldCheck className="h-4 w-4" />
-            Admin Control Center
-          </Link>
-        )}
-      </nav>
+      <div className="rounded-xl border border-sidebar-border/70 bg-sidebar/40 px-3 py-3">
+        <BranchedMenu
+          items={[
+            {
+              label: "Workspace",
+              children: clientNav.slice(0, 3).map((item) => ({
+                value: item.to,
+                label: item.label,
+                icon: <item.icon className="h-4 w-4" />,
+              })),
+            },
+            {
+              label: "Account & access",
+              children: [
+                ...clientNav.slice(3).map((item) => ({
+                  value: item.to,
+                  label: item.label,
+                  icon: <item.icon className="h-4 w-4" />,
+                })),
+                ...(staff
+                  ? [
+                      {
+                        value: role === "verifier" ? "/admin/verification" : "/admin",
+                        label: "Admin Control Center",
+                        icon: <ShieldCheck className="h-4 w-4" />,
+                      },
+                    ]
+                  : []),
+              ],
+            },
+          ]}
+          defaultOpen={[0, 1]}
+          defaultActive={clientNav.find((item) => path === item.to || (item.to !== "/dashboard" && path.startsWith(item.to)))?.to ?? "/dashboard"}
+          color="var(--sidebar-foreground)"
+          accentColor="var(--primary)"
+          lineColor="var(--sidebar-border)"
+          width={248}
+          rowHeight={38}
+          indent={38}
+          onSelect={(value) => {
+            setOpen(false);
+            void navigate({ to: value as never });
+          }}
+          className="w-full"
+        />
+      </div>
       <div className="absolute inset-x-4 bottom-4 rounded-xl border border-border bg-muted/40 p-3 text-xs text-muted-foreground">
         <strong className="block text-foreground">Need help?</strong>info@autumic.com
       </div>
