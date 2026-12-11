@@ -16,6 +16,7 @@ const state = {
   keys: [] as KeyRow[],
   logs: [] as Array<Record<string, unknown>>,
   updates: [] as Array<Record<string, unknown>>,
+  rpcCalls: [] as Array<{ name: string; args: Record<string, unknown> }>,
 };
 
 function fakeFrom(table: string) {
@@ -58,7 +59,21 @@ function fakeFrom(table: string) {
   return q;
 }
 
-vi.mock("@/server/db/clients.server", () => ({ db3Admin: { from: fakeFrom } }));
+vi.mock("@/server/db/clients.server", () => ({
+  db2Admin: {
+    rpc: async (name: string, args: Record<string, unknown>) => {
+      state.rpcCalls.push({ name, args });
+      return { error: null };
+    },
+  },
+  db3Admin: {
+    from: fakeFrom,
+    rpc: async (name: string, args: Record<string, unknown>) => {
+      state.rpcCalls.push({ name, args });
+      return { error: null };
+    },
+  },
+}));
 vi.mock("@/server/security/envelope.server", () => ({
   decryptSecret: () => "test-provider-secret",
 }));
@@ -101,6 +116,7 @@ beforeEach(() => {
   state.keys = [];
   state.logs = [];
   state.updates = [];
+  state.rpcCalls = [];
 });
 afterEach(() => vi.unstubAllGlobals());
 
@@ -130,6 +146,10 @@ describe("LLM provider streaming", () => {
     expect(init).toBeDefined();
     expect(JSON.parse(String(init?.body)).stream).toBe(true);
     expect(state.logs.at(-1)).toMatchObject({ provider_key: "groq", status: "success" });
+    expect(state.rpcCalls).toContainEqual({
+      name: "record_llm_api_key_attempt",
+      args: { p_key_id: "key-1", p_success: true },
+    });
   });
 
   it("parses Anthropic text_delta events", async () => {

@@ -89,6 +89,44 @@ export async function probeAutomation(runtime: RuntimeAdmin, id: string, appOrig
     });
   }
 
+  const poolScope: Record<string, string> = {
+    ai_receptionist: "ai_receptionist",
+    kb_support: "workflow_automation",
+    lead_capture: "ai_sales_agent",
+    messaging_ai: "message_ai",
+    website_assistant: "website_assistant",
+  };
+  const scope = poolScope[String(a.automation_type)];
+  if (scope) {
+    const { data: poolRows, error: poolError } = await runtime.db2
+      .from("automation_key_pools")
+      .select("id,cooldown_until")
+      .eq("scope", scope)
+      .eq("provider", "llm")
+      .eq("enabled", true);
+    const usable = (poolRows ?? []).filter(
+      (key) => !key.cooldown_until || new Date(key.cooldown_until).getTime() <= Date.now(),
+    );
+    results.push({
+      check_type: "provider_pool",
+      status: poolError ? "fail" : usable.length ? "ok" : poolRows?.length ? "warn" : "fail",
+      error: poolError
+        ? `Provider pool lookup failed: ${poolError.message}`
+        : usable.length
+          ? undefined
+          : poolRows?.length
+            ? "All automation LLM keys are cooling down"
+            : "No enabled automation-scoped LLM keys configured",
+      metadata: { scope, enabled_keys: poolRows?.length ?? 0, usable_keys: usable.length },
+    });
+  } else {
+    results.push({
+      check_type: "provider_pool",
+      status: "skip",
+      error: "No automation-specific LLM pool is required for this product",
+    });
+  }
+
   const { data: installation } = await runtime.db2
     .from("automation_installations")
     .select("installed_at,last_seen_at,installation_status")
