@@ -174,9 +174,27 @@ export function HomeHero() {
             reflections={0.5}
             roadOpacity={0.1}
             steer={0.35}
-            tailColors={["#d856bf", "#6750a2", "#c247ac", "#40ffaa", "#4079ff", "#ffd93d", "#ff6b6b", "#06b6d4"]}
+            tailColors={[
+              "#d856bf",
+              "#6750a2",
+              "#c247ac",
+              "#40ffaa",
+              "#4079ff",
+              "#ffd93d",
+              "#ff6b6b",
+              "#06b6d4",
+            ]}
             headColors={["#03b3c3", "#0e5ea5", "#324555", "#40ffaa", "#4079ff", "#ffd93d"]}
-            poleColors={["#03b3c3", "#40ffaa", "#4079ff", "#ffd93d", "#ff6b6b", "#06b6d4", "#f97316", "#ec4899"]}
+            poleColors={[
+              "#03b3c3",
+              "#40ffaa",
+              "#4079ff",
+              "#ffd93d",
+              "#ff6b6b",
+              "#06b6d4",
+              "#f97316",
+              "#ec4899",
+            ]}
             roadColor="#08080a"
             lineColor="#25252d"
             background="transparent"
