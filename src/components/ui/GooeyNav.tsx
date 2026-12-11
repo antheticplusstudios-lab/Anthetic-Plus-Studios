@@ -54,10 +54,6 @@ export default function GooeyNav({
   const particlePalette = colors.length ? colors : [pillColor];
 
   useEffect(() => () => { if (timer.current) clearTimeout(timer.current); }, []);
-  useEffect(() => {
-    setParticles([]);
-  }, [current]);
-
   const select = (index: number) => {
     if (index === current) return;
     if (activeIndex === undefined) setInnerIndex(index);
@@ -89,7 +85,7 @@ export default function GooeyNav({
   return (
     <nav
       aria-label="Main navigation"
-      className={`gooey-nav gooey-nav--${size} ${frame ? "gooey-nav--framed" : ""} ${theme === "light" ? "gooey-nav--light" : "gooey-nav--dark"} ${className}`.trim()}
+      className={`gooey-nav gooey-nav--${size} ${frame ? "gooey-nav--framed" : ""} ${theme === "light" ? "gooey-nav--light" : "gooey-nav--dark"} ${hoverEffect ? "gooey-nav--hover" : ""} ${className}`.trim()}
       style={{ ...vars, ...style }}
     >
       <ul className="gooey-nav__list">
