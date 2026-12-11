@@ -1,5 +1,5 @@
 import { useCallback } from "react";
-import type { CSSProperties, ReactNode, PointerEvent } from "react";
+import type { CSSProperties, PointerEvent, ReactNode } from "react";
 import "./MagicBento.css";
 
 export type MagicBentoItem = {
@@ -9,7 +9,14 @@ export type MagicBentoItem = {
   description?: string;
   icon?: ReactNode;
   image?: string;
-  visual?: ReactNode | "analytics" | "dashboard" | "collaboration" | "automation" | "integration" | "security";
+  visual?:
+    | ReactNode
+    | "analytics"
+    | "dashboard"
+    | "collaboration"
+    | "automation"
+    | "integration"
+    | "security";
   content?: ReactNode;
   href?: string;
   target?: string;
@@ -146,29 +153,37 @@ export default function MagicBento({
         const cardClass = "magic-bento__card";
         const content = (
           <>
-            {item.image ? <img className="magic-bento__image" src={item.image} alt="" loading="lazy" /> : null}
+            {item.image ? (
+              <img className="magic-bento__image" src={item.image} alt="" loading="lazy" />
+            ) : null}
             {item.image ? <span className="magic-bento__scrim" aria-hidden="true" /> : null}
-            {enableSpotlight ? <span className="magic-bento__spotlight" aria-hidden="true" /> : null}
+            {enableSpotlight ? (
+              <span className="magic-bento__spotlight" aria-hidden="true" />
+            ) : null}
             {enableStars ? <span className="magic-bento__stars" aria-hidden="true" /> : null}
             <div className="magic-bento__content">
               {item.content ?? (
-              <>
-                {(item.icon || item.label) && (
-                  <div className="magic-bento__header">
-                    {item.icon ? <span className="magic-bento__icon">{item.icon}</span> : null}
-                    {item.label ? <span className="magic-bento__label">{item.label}</span> : null}
-                  </div>
-                )}
-                {item.visual && typeof item.visual !== "string" ? (
-                  <div className="magic-bento__visual" aria-hidden="true">{item.visual}</div>
-                ) : null}
-                {(item.title || item.description) && (
-                  <div className="magic-bento__text">
-                    {item.title ? <h3 className="magic-bento__title">{item.title}</h3> : null}
-                    {item.description ? <p className="magic-bento__description">{item.description}</p> : null}
-                  </div>
-                )}
-              </>
+                <>
+                  {(item.icon || item.label) && (
+                    <div className="magic-bento__header">
+                      {item.icon ? <span className="magic-bento__icon">{item.icon}</span> : null}
+                      {item.label ? <span className="magic-bento__label">{item.label}</span> : null}
+                    </div>
+                  )}
+                  {item.visual && typeof item.visual !== "string" ? (
+                    <div className="magic-bento__visual" aria-hidden="true">
+                      {item.visual}
+                    </div>
+                  ) : null}
+                  {(item.title || item.description) && (
+                    <div className="magic-bento__text">
+                      {item.title ? <h3 className="magic-bento__title">{item.title}</h3> : null}
+                      {item.description ? (
+                        <p className="magic-bento__description">{item.description}</p>
+                      ) : null}
+                    </div>
+                  )}
+                </>
               )}
             </div>
             <span className="magic-bento__rim" aria-hidden="true" />
