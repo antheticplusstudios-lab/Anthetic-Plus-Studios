@@ -1,5 +1,5 @@
-/* eslint-disable prettier/prettier */
-// @ts-nocheck
+/* eslint-disable prettier/prettier, @typescript-eslint/ban-ts-comment */
+// @ts-nocheck -- upstream React Bits JS source uses dynamic Three.js shader structures.
 // Official React Bits Hyperspeed source (JS-CSS variant).
 'use client';
 
