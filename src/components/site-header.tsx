@@ -69,9 +69,6 @@ export function LanguagePicker({ className }: { className?: string }) {
   );
 }
 
-const linkCls =
-  "relative rounded-lg px-2 py-2 text-sm font-semibold text-body transition-colors hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring data-[status=active]:text-primary";
-
 export function SiteHeader() {
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
