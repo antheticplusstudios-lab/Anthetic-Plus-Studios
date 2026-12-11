@@ -1,4 +1,4 @@
-import { Link, useNavigate } from "@tanstack/react-router";
+import { Link, useNavigate, useRouterState } from "@tanstack/react-router";
 import { ArrowRight, Check, ChevronDown, Globe, LayoutDashboard, Menu, X } from "lucide-react";
 import { useEffect, useState } from "react";
 import { AuthDialog } from "@/components/auth-dialog";
@@ -18,15 +18,6 @@ import {
 } from "@/components/ui/dropdown-menu";
 
 /** Real routes only. "Products" = automations catalog, "Pricing" = checkout plans. */
-const NAV = [
-  { to: "/", en: "Home", bn: "হোম", exact: true },
-  { to: "/automations", en: "Products", bn: "প্রোডাক্ট", exact: false },
-  { to: "/checkout", en: "Pricing", bn: "মূল্য", exact: false },
-  { to: "/docs", en: "Docs", bn: "ডকস", exact: false },
-  { to: "/about", en: "About", bn: "আমাদের কথা", exact: false },
-  { to: "/contact", en: "Contact", bn: "যোগাযোগ", exact: false },
-] as const;
-
 const LANGS: { code: Lang; short: string; label: string }[] = [
   { code: "en", short: "EN", label: "English" },
   { code: "bn", short: "বাং", label: "বাংলা" },
@@ -69,13 +60,11 @@ export function LanguagePicker({ className }: { className?: string }) {
   );
 }
 
-const linkCls =
-  "relative rounded-lg px-2 py-2 text-sm font-semibold text-body transition-colors hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring data-[status=active]:text-primary";
-
 export function SiteHeader() {
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const navigate = useNavigate();
+  const path = useRouterState({ select: (state) => state.location.pathname });
   const { data: user, isLoading } = useCurrentUser();
   const t = useT();
   const signedIn = !!user;
@@ -206,7 +195,7 @@ export function SiteHeader() {
                     },
                   ]}
                   defaultOpen={0}
-                  defaultActive={typeof window === "undefined" ? "" : window.location.pathname}
+                  defaultActive={path.startsWith("/automations") ? "/automations" : path.startsWith("/checkout") ? "/checkout" : path}
                   color="var(--foreground)"
                   accentColor="var(--primary)"
                   lineColor="var(--border)"
