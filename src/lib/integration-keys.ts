@@ -101,8 +101,6 @@ export type KeyPoolView = {
   provider: string;
   llmProvider: string | null;
   label: string;
-  /** last 4 characters only — the secret itself never leaves the server */
-  tail: string;
   enabled: boolean;
   uses: number;
   failures: number;
@@ -122,17 +120,11 @@ export function toKeyPoolView(row: {
   cooldown_until: string;
   created_at: string;
 }): KeyPoolView {
-  const cipher = row.key_ciphertext || "";
-  let tail = "••••";
-  const sep = cipher.lastIndexOf(":");
-  const encoded = sep >= 0 ? cipher.slice(sep + 1) : cipher;
-  if (encoded.length >= 8) tail = encoded.slice(-4);
   return {
     id: row.id,
     provider: row.provider ?? "",
     llmProvider: row.llm_provider ?? null,
     label: row.label,
-    tail,
     enabled: row.enabled,
     uses: row.uses,
     failures: row.failures,
