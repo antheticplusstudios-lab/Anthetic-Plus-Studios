@@ -94,6 +94,7 @@ export async function probeAutomation(runtime: RuntimeAdmin, id: string, appOrig
     kb_support: "workflow_automation",
     lead_capture: "ai_sales_agent",
     messaging_ai: "message_ai",
+    website_assistant: "website_assistant",
   };
   const scope = poolScope[String(a.automation_type)];
   if (scope) {
