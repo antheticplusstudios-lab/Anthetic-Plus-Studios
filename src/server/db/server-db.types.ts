@@ -523,14 +523,6 @@ export type DB2Database = ServerDatabaseBase<
       },
       string
     >;
-    record_automation_key_pool_attempt: ServerFunction<
-      { p_key_id: string; p_success: boolean; p_cooldown_until?: string | null },
-      boolean
-    >;
-    create_free_trial_subscription: ServerFunction<
-      { p_client_id: string; p_source_event_id: string; p_started_at: string; p_period_end: string },
-      boolean
-    >;
   }
 >;
 
@@ -779,11 +771,6 @@ export type DB3Database = ServerDatabaseBase<{
     status: string;
     created_at: string;
   }>;
-}, {
-  record_llm_api_key_attempt: ServerFunction<
-    { p_key_id: string; p_success: boolean; p_cooldown_until?: string | null; p_error?: string | null },
-    boolean
-  >;
 }>;
 
 export type DB4Database = ServerDatabaseBase<
