@@ -111,7 +111,6 @@
 }
 .magic-bento__content, .magic-bento__header, .magic-bento__visual, .magic-bento__text { position: relative; z-index: 2; }
 .magic-bento__content { display: flex; min-height: 0; flex: 1; flex-direction: column; gap: 12px; }
-.magic-bento__content { display: flex; min-height: 0; flex: 1; flex-direction: column; gap: 12px; }
 .magic-bento__header { display: flex; align-items: center; gap: 9px; color: var(--mb-muted); font-size: 12px; font-weight: 600; }
 .magic-bento__icon { display: grid; width: 34px; height: 34px; flex: none; place-items: center; border: 1px solid var(--mb-edge); border-radius: 11px; background: rgb(255 255 255 / 5%); color: var(--mb-glow); }
 .magic-bento__icon svg { width: 18px; height: 18px; }
