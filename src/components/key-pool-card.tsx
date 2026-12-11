@@ -148,7 +148,7 @@ export function PoolCard({
                   <div className="break-words font-medium">{k.label}</div>
                   <div className="text-muted-foreground break-words text-xs">
                     {k.llmProvider ? `${k.llmProvider} · ` : ""}
-                    ••••{k.tail} · added {shortDate(k.createdAt)}
+                    Stored encrypted · added {shortDate(k.createdAt)}
                   </div>
                 </div>
                 <div className="text-muted-foreground text-xs">
