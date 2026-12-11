@@ -451,7 +451,7 @@ async function consumeProviderStream(
 }
 
 /**
- * Streams a plain-text final response through the same encrypted DB3 key pool used by routeChat.
+ * Streams a plain-text final response through the same automation-scoped or platform key pool used by routeChat.
  * Provider failover is allowed only before visible output, so text from two models is never mixed.
  */
 export async function routeChatStream(
