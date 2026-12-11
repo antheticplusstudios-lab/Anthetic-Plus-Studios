@@ -1,4 +1,5 @@
-import { Link } from "@tanstack/react-router";
+import { Link, useLocation, useNavigate } from "@tanstack/react-router";
+import GooeyNav from "@/components/ui/GooeyNav";
 import { ArrowRight, Check, ChevronDown, Globe, LayoutDashboard, Menu, X } from "lucide-react";
 import { useEffect, useState } from "react";
 import { AuthDialog } from "@/components/auth-dialog";
@@ -74,6 +75,8 @@ const linkCls =
 export function SiteHeader() {
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
+  const location = useLocation();
+  const navigate = useNavigate();
   const { data: user, isLoading } = useCurrentUser();
   const t = useT();
   const signedIn = !!user;
@@ -112,25 +115,29 @@ export function SiteHeader() {
             onNavigate={() => setOpen(false)}
           />
 
-          <nav
-            aria-label="Main"
-            className="mx-0 hidden min-w-0 flex-1 items-center justify-center gap-0 min-[1280px]:flex"
-          >
-            {NAV.map((item) => (
-              <Link
-                key={item.to}
-                to={item.to}
-                activeOptions={{ exact: item.exact }}
-                className={cn(linkCls, "group")}
-              >
-                {t(item.en, item.bn)}
-                <span
-                  aria-hidden
-                  className="absolute inset-x-4 -bottom-0.5 mx-auto h-0.5 w-0 rounded-full bg-primary transition-all duration-300 group-data-[status=active]:w-5"
-                />
-              </Link>
-            ))}
-          </nav>
+          <div className="mx-0 hidden min-w-0 flex-1 items-center justify-center min-[1280px]:flex">
+            <GooeyNav
+              items={NAV.map((item) => ({ label: t(item.en, item.bn) }))}
+              activeIndex={Math.max(0, NAV.findIndex((item) => item.exact ? location.pathname === item.to : location.pathname === item.to || location.pathname.startsWith(`${item.to}/`)))}
+              onChange={(index) => {
+                const destination = NAV[index];
+                if (destination) void navigate({ to: destination.to });
+              }}
+              theme="dark"
+              size="md"
+              frame={false}
+              color="var(--primary)"
+              activeTextColor="var(--primary-foreground)"
+              particleCount={12}
+              spread={38}
+              animationTime={520}
+              timeVariance={180}
+              gooeyness={0.45}
+              wobble={0.35}
+              hoverEffect
+              className="max-w-full"
+            />
+          </div>
 
           <div className="flex shrink-0 items-center gap-1.5 sm:gap-2">
             <LanguagePicker className="max-[380px]:px-1" />
