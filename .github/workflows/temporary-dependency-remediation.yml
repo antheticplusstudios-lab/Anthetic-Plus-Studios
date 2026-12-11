@@ -1,0 +1,38 @@
+name: Temporary dependency remediation
+
+on:
+  push:
+    branches: [fix/reliability-security-hardening]
+
+permissions:
+  contents: write
+
+concurrency:
+  group: temporary-dependency-remediation
+  cancel-in-progress: true
+
+jobs:
+  remediate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: fix/reliability-security-hardening
+          persist-credentials: true
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22.13.0
+      - name: Upgrade Zod to patched major and repair compatible lockfile dependencies
+        run: |
+          npm install zod@^4.6.7 --save --no-audit --no-fund
+          npm audit fix --no-fund
+      - name: Commit dependency remediation
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add package.json package-lock.json
+          if ! git diff --cached --quiet; then
+            git commit -m "fix: remediate vulnerable production npm dependencies"
+            git push origin HEAD:fix/reliability-security-hardening
+          fi
