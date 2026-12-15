@@ -58,8 +58,9 @@ export default function TextType({
     let timer = 0;
     let disposed = false;
     const current = () => values[sentence] ?? "";
-    const graphemes = (value: string) => typeof Intl !== "undefined" && "Segmenter" in Intl
-      ? Array.from(new Intl.Segmenter(undefined, { granularity: "grapheme" }).segment(value), (part) => part.segment)
+    const Segmenter = (Intl as unknown as { Segmenter?: new (locale?: string, options?: { granularity: "grapheme" }) => { segment: (input: string) => Iterable<{ segment: string }> } }).Segmenter;
+    const graphemes = (value: string) => Segmenter
+      ? Array.from(new Segmenter(undefined, { granularity: "grapheme" }).segment(value), (part) => part.segment)
       : Array.from(value);
 
     const tick = () => {
