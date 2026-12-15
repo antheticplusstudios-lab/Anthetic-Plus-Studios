@@ -33,7 +33,7 @@
   color: var(--sb-text-color);
   background: color-mix(in srgb, var(--sb-tint) calc(var(--sb-tint-opacity) * 100%), transparent);
   box-shadow: 0 10px 24px -14px rgba(0,0,0,.45),
-    0 0 calc(12px * var(--sb-glow) * var(--sb-active)) color-mix(in srgb, var(--sb-line-color) 24%, transparent);
+    0 0 var(--sb-glow-size, 3px) color-mix(in srgb, var(--sb-line-color) 24%, transparent);
   -webkit-backdrop-filter: blur(var(--sb-blur));
   backdrop-filter: blur(var(--sb-blur));
   cursor: pointer;
@@ -50,14 +50,14 @@
   padding: var(--sb-thickness);
   border-radius: inherit;
   background: conic-gradient(from var(--sb-angle),
-    transparent 0deg,
-    transparent calc(360deg - var(--sb-shine-size) - var(--sb-shine-fade)),
-    color-mix(in srgb, var(--sb-line-color) calc(28% * var(--sb-idle)), transparent) calc(360deg - var(--sb-shine-size)),
-    color-mix(in srgb, var(--sb-line-color) calc((55% + 45% * var(--sb-intensity)) * (var(--sb-idle) + var(--sb-active) * (1 - var(--sb-idle)))), transparent) 360deg);
+    transparent 0deg 300deg,
+    color-mix(in srgb, var(--sb-line-color) 38%, transparent) 340deg,
+    var(--sb-line-color) 360deg);
   -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
   -webkit-mask-composite: xor;
   mask-composite: exclude;
-  filter: drop-shadow(0 0 calc(7px * var(--sb-glow)) color-mix(in srgb, var(--sb-line-color) 42%, transparent));
+  opacity: var(--sb-light-opacity, .35);
+  filter: drop-shadow(0 0 var(--sb-glow-size, 3px) color-mix(in srgb, var(--sb-line-color) 42%, transparent));
   pointer-events: none;
 }
 .specular-button::after {
@@ -66,7 +66,7 @@
   inset: 0;
   border-radius: inherit;
   background: radial-gradient(ellipse at 50% 0%, color-mix(in srgb, var(--sb-line-color) calc(7% * var(--sb-glow)), transparent), transparent 70%);
-  opacity: calc(var(--sb-idle) + var(--sb-active) * (1 - var(--sb-idle)));
+  opacity: var(--sb-light-opacity, .35);
   pointer-events: none;
 }
 .specular-button:hover { transform: translateY(-1px); }
