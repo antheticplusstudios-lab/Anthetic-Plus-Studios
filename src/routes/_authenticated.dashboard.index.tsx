@@ -1,6 +1,7 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { Activity, ArrowRight, Bot, Clock, CreditCard, UsersRound } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import TextType from "@/components/TextType";
 import { useInstances, useProfile } from "@/hooks/use-portal";
 import { automations } from "@/lib/automations";
 import { daysRemaining, statusClass, statusLabels } from "@/lib/portal";
@@ -55,9 +56,7 @@ function DashboardOverview() {
           day: "numeric",
         })}
       </p>
-      <h1 className="mt-2 text-3xl font-extrabold sm:text-4xl">
-        Welcome back{profile?.company_name ? `, ${profile.company_name}` : ""}.
-      </h1>
+      <TextType as="h1" text={`Welcome back${profile?.company_name ? `, ${profile.company_name}` : ""}.`} loop={false} typingSpeed={34} className="mt-2 text-3xl font-extrabold sm:text-4xl" />
       <p className="mt-2 text-muted-foreground">
         Your automations at a glance. Tap “Manage” on any one to change settings, view chats or get
         help.

@@ -12,6 +12,7 @@ import { Textarea } from "@/components/ui/textarea";
 import { Label } from "@/components/ui/label";
 import { CONTACT_TOPICS, contactSchema } from "@/lib/contact-schema";
 import { submitContact, type ContactResult } from "@/lib/contact.functions";
+import TextType from "@/components/TextType";
 
 export const Route = createFileRoute("/contact")({
   head: () => ({
@@ -91,9 +92,13 @@ function ContactPage() {
       <main className="mx-auto grid max-w-6xl gap-8 px-4 py-16 sm:px-6 sm:py-20 lg:grid-cols-[minmax(0,.9fr)_minmax(0,1.1fr)] lg:gap-12">
         <section className="relative">
           <Hero3D />
-          <h1 className="relative text-4xl font-extrabold tracking-tight md:text-5xl">
-            {t("Let's talk", "আসুন কথা বলি")}
-          </h1>
+          <TextType
+            as="h1"
+            text={t("Let's talk", "আসুন কথা বলি")}
+            loop={false}
+            typingSpeed={34}
+            className="relative text-4xl font-extrabold tracking-tight md:text-5xl"
+          />
           <p className="relative mt-3 text-muted-foreground">
             {t(
               "Tell us what takes too much time in your business. We’ll discuss where AI automation can help and recommend a practical next step.",

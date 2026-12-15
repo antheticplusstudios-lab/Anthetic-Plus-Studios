@@ -16,12 +16,14 @@ import { getSystemStatus } from "@/lib/status.functions";
 import { isListedProduct } from "@/lib/storefront";
 import { useT } from "@/lib/i18n";
 import MagicBento from "@/components/MagicBento";
+import CardSwap from "@/components/CardSwap";
 
 const SYSTEMS = [
   {
     slug: "voice-sms-receptionist",
     icon: PhoneCall,
     name: "Voice & SMS Receptionist",
+    description: ["Answer calls and texts, book appointments and send complex requests to your team.", "কল ও মেসেজের উত্তর, অ্যাপয়েন্টমেন্ট বুকিং এবং জটিল অনুরোধ টিমের কাছে পাঠায়."],
     flow: [
       ["Answers calls", "কল ধরে"],
       ["Texts back", "এসএমএস পাঠায়"],
@@ -33,6 +35,7 @@ const SYSTEMS = [
     slug: "lead-capture-qualifier",
     icon: Target,
     name: "Lead Capture & Qualifier",
+    description: ["Collect contact details, understand buying intent and route qualified prospects for follow-up.", "যোগাযোগের তথ্য সংগ্রহ, ক্রয়ের আগ্রহ যাচাই এবং সম্ভাব্য গ্রাহকদের ফলো-আপে পাঠায়."],
     flow: [
       ["Captures", "তথ্য নেয়"],
       ["Qualifies", "যাচাই করে"],
@@ -44,6 +47,7 @@ const SYSTEMS = [
     slug: "knowledge-base-support",
     icon: BookOpen,
     name: "Knowledge Base Support",
+    description: ["Give customers accurate answers from your approved business documents and policies.", "আপনার অনুমোদিত ব্যবসায়িক ডকুমেন্ট ও নীতিমালা থেকে সঠিক উত্তর দেয়."],
     flow: [
       ["Learns your docs", "ডকস শেখে"],
       ["Answers", "উত্তর দেয়"],
@@ -55,6 +59,7 @@ const SYSTEMS = [
     slug: "social-dm-assistant",
     icon: MessagesSquare,
     name: "Social DM Assistant",
+    description: ["Reply to social messages, qualify enquiries and keep conversations moving.", "সোশ্যাল মেসেজের উত্তর, অনুসন্ধান যাচাই এবং কথোপকথন সচল রাখে."],
     flow: [
       ["Handles DMs", "ডিএম সামলায়"],
       ["Answers", "উত্তর দেয়"],
@@ -85,36 +90,18 @@ export function FourSystems() {
             "আমরা সাধারণ চ্যাটবট বিক্রি করি না। প্রতিটি সিস্টেম একটি কাজের জন্য কনফিগার করা, চলার সময় মনিটর করা, এবং প্রয়োজনে আপনার টিমে হস্তান্তর করে।",
           )}
         </p>
-        <div className="mt-12 grid gap-4 md:grid-cols-2">
-          {systems.map((s) => (
-            <Link
-              key={s.slug}
-              to="/automations/$slug"
-              params={{ slug: s.slug }}
-              className="group surface-card lift p-6"
-            >
-              <div className="flex items-center gap-3">
-                <span className="grid h-10 w-10 place-items-center rounded-2xl bg-accent text-primary">
-                  <s.icon className="h-5 w-5" />
-                </span>
-                <h3 className="text-lg font-extrabold">{s.name}</h3>
-              </div>
-              <ol className="mt-5 flex flex-wrap items-center gap-2 text-sm">
-                {s.flow.map(([fe, fb], i) => (
-                  <li key={fe} className="flex items-center gap-2">
-                    <span className="rounded-full border border-border bg-surface px-3 py-1 font-medium text-body">
-                      {t(fe, fb)}
-                    </span>
-                    {i < s.flow.length - 1 && (
-                      <span aria-hidden className="text-primary">
-                        →
-                      </span>
-                    )}
-                  </li>
-                ))}
-              </ol>
-            </Link>
-          ))}
+        <div className="mt-10">
+          <CardSwap
+            theme="dark"
+            delay={4600}
+            items={systems.map((s) => ({
+              title: s.name,
+              description: t(s.description[0], s.description[1]),
+              icon: <s.icon className="size-6" aria-hidden="true" />,
+              href: `/automations/${s.slug}`,
+              features: s.flow.map(([en, bn]) => t(en, bn)),
+            }))}
+          />
         </div>
       </div>
     </section>

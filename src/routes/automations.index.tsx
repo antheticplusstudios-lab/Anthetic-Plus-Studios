@@ -5,6 +5,7 @@ import { SiteFooter } from "@/components/site-footer";
 import { Button } from "@/components/ui/button";
 import { automations } from "@/lib/automations";
 import { useT } from "@/lib/i18n";
+import TextType from "@/components/TextType";
 
 export const Route = createFileRoute("/automations/")({
   head: () => ({
@@ -40,12 +41,18 @@ function AutomationsPage() {
               <p className="text-sm font-bold uppercase tracking-wide text-primary">
                 {t("Automation solutions", "অটোমেশন সমাধান")}
               </p>
-              <h1 className="mt-3 max-w-3xl text-4xl font-semibold sm:text-6xl">
-                {t(
+              <TextType
+                as="h1"
+                className="mt-3 max-w-3xl text-4xl font-semibold sm:text-6xl"
+                text={t(
                   "Four focused systems. Built around real business work.",
                   "চারটি নির্দিষ্ট সিস্টেম। বাস্তব ব্যবসার কাজকে ঘিরে তৈরি।",
                 )}
-              </h1>
+                typingSpeed={34}
+                initialDelay={140}
+                loop={false}
+                pauseDuration={0}
+              />
             </div>
             <p className="max-w-xl text-base leading-8 text-muted-foreground md:pb-1 md:text-lg">
               {t(

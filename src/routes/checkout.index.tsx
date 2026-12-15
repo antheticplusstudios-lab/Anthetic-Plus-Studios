@@ -4,6 +4,7 @@ import { SiteHeader } from "@/components/site-header";
 import { SiteFooter } from "@/components/site-footer";
 import { Button } from "@/components/ui/button";
 import { useT } from "@/lib/i18n";
+import TextType from "@/components/TextType";
 
 export const Route = createFileRoute("/checkout/")({
   head: () => ({
@@ -33,12 +34,16 @@ function CheckoutPage() {
       <main className="container-page grid min-h-[65vh] items-center gap-12 py-16 sm:py-20 lg:grid-cols-[minmax(0,1.2fr)_minmax(18rem,.8fr)] lg:gap-16">
         <section>
           <span className="eyebrow">{t("Custom packages", "কাস্টম প্যাকেজ")}</span>
-          <h1 className="h-display mt-5">
-            {t(
+          <TextType
+            as="h1"
+            text={t(
               "Your business is not a one-size-fits-all price tag.",
               "আপনার ব্যবসার জন্য এক মাপের মূল্যতালিকা নয়।",
             )}
-          </h1>
+            loop={false}
+            typingSpeed={34}
+            className="h-display mt-5"
+          />
           <p className="lead mt-5">
             {t(
               "Autumic scopes each automation around your goals, workflows, channels and existing tools. We’ll start with a free consultation, understand what needs to change, and prepare a proposal for your requirements.",

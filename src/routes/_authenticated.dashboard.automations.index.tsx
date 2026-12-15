@@ -1,6 +1,7 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { AlertTriangle, ArrowUpRight, CheckCircle2, Plus } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import TextType from "@/components/TextType";
 import { useInstances, useProfile } from "@/hooks/use-portal";
 import { RequestPhoneLine } from "@/components/request-phone-line";
 import { automations, SLUG_BY_ENGINE_KIND } from "@/lib/automations";
@@ -49,7 +50,7 @@ function Page() {
     <div className="page-enter">
       <div className="flex flex-wrap items-end justify-between gap-4">
         <div>
-          <h1 className="text-3xl font-extrabold">My Automations</h1>
+          <TextType as="h1" text="My Automations" loop={false} typingSpeed={34} className="text-3xl font-extrabold" />
           <p className="mt-2 text-muted-foreground">
             Live status, setup progress and what to do next.
           </p>

@@ -1,5 +1,6 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { Button } from "@/components/ui/button";
+import TextType from "@/components/TextType";
 import { StatusPill, money, shortDate } from "@/components/admin-ui";
 import { useMyPayments, useInstances } from "@/hooks/use-portal";
 import { automations, SLUG_BY_ENGINE_KIND, type EngineKind } from "@/lib/automations";
@@ -42,7 +43,7 @@ function OrdersPage() {
     <div className="grid gap-6">
       <div className="flex flex-wrap items-end justify-between gap-3">
         <div>
-          <h1 className="text-2xl font-extrabold">My Orders</h1>
+          <TextType as="h1" text="My Orders" loop={false} typingSpeed={34} className="text-2xl font-extrabold" />
           <p className="text-sm text-muted-foreground">
             Track payment verification and open your live automations.
           </p>
