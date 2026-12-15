@@ -1,6 +1,7 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { Activity, ArrowRight, Bot, Clock, CreditCard, UsersRound } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import TextType from "@/components/TextType";
 import { useInstances, useProfile } from "@/hooks/use-portal";
 import { automations } from "@/lib/automations";
 import { daysRemaining, statusClass, statusLabels } from "@/lib/portal";
