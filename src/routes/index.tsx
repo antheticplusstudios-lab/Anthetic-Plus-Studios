@@ -177,60 +177,60 @@ function Index() {
 
   const magicBentoItems: MagicBentoItem[] = [
     {
-      label: t("INTELLIGENCE", "বুদ্ধিমত্তা"),
-      title: t("Analytics that tell the story", "ডেটা অ্যানালিটিক্স"),
+      label: t("AI RECEPTIONIST", "AI রিসেপশনিস্ট"),
+      title: t("Never miss a customer call", "কোনো গ্রাহক কল মিস নয়"),
       description: t(
-        "Turn activity and conversations into clear business signals.",
-        "কার্যক্রম ও কথোপকথনকে স্পষ্ট ব্যবসায়িক তথ্যে রূপান্তর করুন।",
+        "Answer calls and messages, handle common questions and route important requests to your team.",
+        "কল ও মেসেজের উত্তর দিন, সাধারণ প্রশ্ন সামলান এবং গুরুত্বপূর্ণ অনুরোধ টিমের কাছে পাঠান।",
+      ),
+      visual: "collaboration",
+    },
+    {
+      label: t("LEAD GENERATION", "লিড জেনারেশন"),
+      title: t("Capture and qualify every lead", "প্রতিটি লিড সংগ্রহ ও যাচাই"),
+      description: t(
+        "Collect customer details, qualify intent and send sales-ready enquiries to the right person.",
+        "গ্রাহকের তথ্য সংগ্রহ, আগ্রহ যাচাই এবং উপযুক্ত বিক্রয়কর্মীর কাছে প্রস্তুত লিড পাঠান।",
       ),
       visual: "analytics",
     },
     {
-      label: t("CONTROL", "নিয়ন্ত্রণ"),
-      title: t("One operational dashboard", "একটি অপারেশনাল ড্যাশবোর্ড"),
+      label: t("CUSTOMER SUPPORT", "গ্রাহক সহায়তা"),
+      title: t("Support grounded in your knowledge", "আপনার তথ্যভিত্তিক সহায়তা"),
       description: t(
-        "See usage, performance and the systems that run your business.",
-        "ব্যবহার, পারফরম্যান্স এবং আপনার ব্যবসার সিস্টেমগুলো এক জায়গায় দেখুন।",
+        "Give consistent answers from your approved business information, with a human handoff when needed.",
+        "অনুমোদিত ব্যবসায়িক তথ্য থেকে নির্ভরযোগ্য উত্তর দিন এবং প্রয়োজনে মানুষের কাছে হস্তান্তর করুন।",
       ),
       visual: "dashboard",
-    },
-    {
-      label: t("TEAMWORK", "টিমওয়ার্ক"),
-      title: t("Human and AI collaboration", "মানুষ ও AI-এর সমন্বয়"),
-      description: t(
-        "Keep people in control with clear handoffs and shared context.",
-        "স্পষ্ট হ্যান্ডঅফ ও শেয়ার করা তথ্যের মাধ্যমে মানুষকে নিয়ন্ত্রণে রাখুন।",
-      ),
-      visual: "collaboration",
       colSpan: 2,
       rowSpan: 2,
     },
     {
-      label: t("WORKFLOWS", "ওয়ার্কফ্লো"),
-      title: t("Automations that keep moving", "নিরবচ্ছিন্ন অটোমেশন"),
+      label: t("SOCIAL & MESSAGING", "সোশ্যাল ও মেসেজিং"),
+      title: t("Keep every conversation moving", "প্রতিটি কথোপকথন সচল রাখুন"),
       description: t(
-        "Connect triggers, actions and checks into repeatable workflows.",
-        "ট্রিগার, অ্যাকশন ও যাচাইকে পুনরাবৃত্তিযোগ্য ওয়ার্কফ্লোতে যুক্ত করুন।",
+        "Respond across supported messaging channels, qualify enquiries and keep follow-ups organised.",
+        "সমর্থিত মেসেজিং চ্যানেলে উত্তর দিন, অনুসন্ধান যাচাই করুন এবং ফলো-আপ গুছিয়ে রাখুন।",
       ),
       visual: "automation",
       colSpan: 2,
       rowSpan: 2,
     },
     {
-      label: t("ECOSYSTEM", "ইকোসিস্টেম"),
-      title: t("Your tools, connected", "আপনার সব টুল সংযুক্ত"),
+      label: t("OPERATIONS", "অপারেশনস"),
+      title: t("See usage and system health", "ব্যবহার ও সিস্টেমের অবস্থা দেখুন"),
       description: t(
-        "Bring the services your team already uses into one flow.",
-        "আপনার টিমের ব্যবহৃত সার্ভিসগুলোকে একটি প্রবাহে আনুন।",
+        "Track conversations, leads, usage and deployment status from your Autumic dashboard.",
+        "Autumic ড্যাশবোর্ড থেকে কথোপকথন, লিড, ব্যবহার ও ডিপ্লয়মেন্টের অবস্থা দেখুন।",
       ),
       visual: "integration",
     },
     {
-      label: t("PROTECTION", "সুরক্ষা"),
-      title: t("Security built into the system", "সিস্টেমে অন্তর্নির্মিত নিরাপত্তা"),
+      label: t("SECURITY", "নিরাপত্তা"),
+      title: t("Business data stays separated", "ব্যবসার তথ্য আলাদা ও সুরক্ষিত"),
       description: t(
-        "Keep access and customer data protected by design.",
-        "শুরু থেকেই অ্যাক্সেস ও গ্রাহকের তথ্য সুরক্ষিত রাখুন।",
+        "Domain-bound deployments and separated client data help keep each business environment isolated.",
+        "ডোমেইন-নির্দিষ্ট ডিপ্লয়মেন্ট ও আলাদা ক্লায়েন্ট ডেটা প্রতিটি ব্যবসার পরিবেশ পৃথক রাখে।",
       ),
       visual: "security",
     },
@@ -264,14 +264,14 @@ function Index() {
               <span className="eyebrow">{t("THE AUTUMIC PLATFORM", "AUTUMIC প্ল্যাটফর্ম")}</span>
               <h2 className="h-section mt-4">
                 {t(
-                  "Everything your operation needs, working together.",
-                  "আপনার অপারেশনের প্রয়োজনীয় সবকিছু, একসাথে কাজ করছে।",
+                  "AI systems for customer conversations, lead generation and daily operations.",
+                  "গ্রাহকের কথোপকথন, লিড জেনারেশন ও দৈনন্দিন কাজের জন্য AI সিস্টেম।",
                 )}
               </h2>
               <p className="lead mx-auto mt-4 max-w-2xl">
                 {t(
-                  "Explore the intelligence, workflows, integrations and safeguards behind every Autumic system.",
-                  "প্রতিটি Autumic সিস্টেমের পেছনের বুদ্ধিমত্তা, ওয়ার্কফ্লো, ইন্টিগ্রেশন ও নিরাপত্তা দেখুন।",
+                  "See how Autumic connects AI reception, lead qualification, customer support and messaging with operational visibility and safeguards.",
+                  "AI রিসেপশন, লিড যাচাই, গ্রাহক সহায়তা ও মেসেজিংকে অপারেশনাল নিয়ন্ত্রণ ও নিরাপত্তার সাথে কীভাবে যুক্ত করে দেখুন।",
                 )}
               </p>
             </div>
