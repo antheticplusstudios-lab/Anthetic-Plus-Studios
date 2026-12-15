@@ -88,7 +88,13 @@ function Page() {
 
   return (
     <div className="page-enter">
-      <TextType as="h1" text="Profile Settings" loop={false} typingSpeed={34} className="text-3xl font-extrabold" />
+      <TextType
+        as="h1"
+        text="Profile Settings"
+        loop={false}
+        typingSpeed={34}
+        className="text-3xl font-extrabold"
+      />
       <p className="mt-2 text-muted-foreground">
         Your target domain locks every automation you buy — the widget only runs on this exact
         website.

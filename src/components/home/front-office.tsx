@@ -23,7 +23,10 @@ const SYSTEMS = [
     slug: "voice-sms-receptionist",
     icon: PhoneCall,
     name: "Voice & SMS Receptionist",
-    description: ["Answer calls and texts, book appointments and send complex requests to your team.", "কল ও মেসেজের উত্তর, অ্যাপয়েন্টমেন্ট বুকিং এবং জটিল অনুরোধ টিমের কাছে পাঠায়."],
+    description: [
+      "Answer calls and texts, book appointments and send complex requests to your team.",
+      "কল ও মেসেজের উত্তর, অ্যাপয়েন্টমেন্ট বুকিং এবং জটিল অনুরোধ টিমের কাছে পাঠায়.",
+    ],
     flow: [
       ["Answers calls", "কল ধরে"],
       ["Texts back", "এসএমএস পাঠায়"],
@@ -35,7 +38,10 @@ const SYSTEMS = [
     slug: "lead-capture-qualifier",
     icon: Target,
     name: "Lead Capture & Qualifier",
-    description: ["Collect contact details, understand buying intent and route qualified prospects for follow-up.", "যোগাযোগের তথ্য সংগ্রহ, ক্রয়ের আগ্রহ যাচাই এবং সম্ভাব্য গ্রাহকদের ফলো-আপে পাঠায়."],
+    description: [
+      "Collect contact details, understand buying intent and route qualified prospects for follow-up.",
+      "যোগাযোগের তথ্য সংগ্রহ, ক্রয়ের আগ্রহ যাচাই এবং সম্ভাব্য গ্রাহকদের ফলো-আপে পাঠায়.",
+    ],
     flow: [
       ["Captures", "তথ্য নেয়"],
       ["Qualifies", "যাচাই করে"],
@@ -47,7 +53,10 @@ const SYSTEMS = [
     slug: "knowledge-base-support",
     icon: BookOpen,
     name: "Knowledge Base Support",
-    description: ["Give customers accurate answers from your approved business documents and policies.", "আপনার অনুমোদিত ব্যবসায়িক ডকুমেন্ট ও নীতিমালা থেকে সঠিক উত্তর দেয়."],
+    description: [
+      "Give customers accurate answers from your approved business documents and policies.",
+      "আপনার অনুমোদিত ব্যবসায়িক ডকুমেন্ট ও নীতিমালা থেকে সঠিক উত্তর দেয়.",
+    ],
     flow: [
       ["Learns your docs", "ডকস শেখে"],
       ["Answers", "উত্তর দেয়"],
@@ -59,7 +68,10 @@ const SYSTEMS = [
     slug: "social-dm-assistant",
     icon: MessagesSquare,
     name: "Social DM Assistant",
-    description: ["Reply to social messages, qualify enquiries and keep conversations moving.", "সোশ্যাল মেসেজের উত্তর, অনুসন্ধান যাচাই এবং কথোপকথন সচল রাখে."],
+    description: [
+      "Reply to social messages, qualify enquiries and keep conversations moving.",
+      "সোশ্যাল মেসেজের উত্তর, অনুসন্ধান যাচাই এবং কথোপকথন সচল রাখে.",
+    ],
     flow: [
       ["Handles DMs", "ডিএম সামলায়"],
       ["Answers", "উত্তর দেয়"],

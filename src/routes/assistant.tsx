@@ -30,7 +30,13 @@ function AssistantPage() {
     <div className="min-h-screen bg-background">
       <SiteHeader />
       <main className="mx-auto max-w-3xl px-4 py-8">
-        <TextType as="h1" text="Autumic Assistant" loop={false} typingSpeed={34} className="mb-4 text-2xl font-extrabold tracking-tight" />
+        <TextType
+          as="h1"
+          text="Autumic Assistant"
+          loop={false}
+          typingSpeed={34}
+          className="mb-4 text-2xl font-extrabold tracking-tight"
+        />
         <AssistantConsole variant="full" />
       </main>
     </div>

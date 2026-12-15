@@ -42,7 +42,15 @@ export function PageHero({
         >
           <div className="max-w-3xl">
             <span className="eyebrow">{eyebrow}</span>
-            <TextType as="h1" text={title} loop={false} typingSpeed={34} initialDelay={140} pauseDuration={0} className="h-display mt-5" />
+            <TextType
+              as="h1"
+              text={title}
+              loop={false}
+              typingSpeed={34}
+              initialDelay={140}
+              pauseDuration={0}
+              className="h-display mt-5"
+            />
             <p className="lead mt-5 max-w-2xl">{lead}</p>
           </div>
           {children && (

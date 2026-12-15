@@ -76,7 +76,13 @@ function Page() {
           <p className="text-sm font-bold text-primary">
             Automation · {instance.client_id || instance.id.slice(0, 8)}
           </p>
-          <TextType as="h1" text={meta?.name ?? instance.automation_slug} loop={false} typingSpeed={34} className="mt-2 text-3xl font-extrabold" />
+          <TextType
+            as="h1"
+            text={meta?.name ?? instance.automation_slug}
+            loop={false}
+            typingSpeed={34}
+            className="mt-2 text-3xl font-extrabold"
+          />
           <p className="mt-2 text-sm text-muted-foreground">{instance.website_domain}</p>
         </div>
         <div className="text-right">

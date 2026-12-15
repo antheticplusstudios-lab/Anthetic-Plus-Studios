@@ -109,7 +109,16 @@ export default function SecurityPage() {
               <ShieldCheck className="h-3.5 w-3.5 text-primary" />{" "}
               {t("Trust centre", "আস্থা কেন্দ্র")}
             </span>
-            <TextType as="h1" className="mt-5 text-4xl font-black tracking-tight sm:text-5xl" text={t("Built so your customer data never leaves its lane", "আপনার গ্রাহকের ডেটা নির্ধারিত সীমানায় সুরক্ষিত রাখার জন্য তৈরি")} loop={false} typingSpeed={34} />
+            <TextType
+              as="h1"
+              className="mt-5 text-4xl font-black tracking-tight sm:text-5xl"
+              text={t(
+                "Built so your customer data never leaves its lane",
+                "আপনার গ্রাহকের ডেটা নির্ধারিত সীমানায় সুরক্ষিত রাখার জন্য তৈরি",
+              )}
+              loop={false}
+              typingSpeed={34}
+            />
             <p className="mt-4 text-lg text-muted-foreground">
               {t(
                 "Every automation runs inside a tenant boundary enforced by the database, not by application code that can be bypassed.",
