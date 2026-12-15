@@ -60,10 +60,7 @@ export const Card = forwardRef<
   HTMLDivElement,
   { children: ReactNode; className?: string; customClass?: string }
 >(({ children, className = "", customClass = "" }, ref) => (
-  <div
-    ref={ref}
-    className={["card-swap-card", customClass, className].filter(Boolean).join(" ")}
-  >
+  <div ref={ref} className={["card-swap-card", customClass, className].filter(Boolean).join(" ")}>
     {children}
     <span className="card-swap-card-rim" aria-hidden="true" />
   </div>
