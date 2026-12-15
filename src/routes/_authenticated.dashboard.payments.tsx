@@ -37,7 +37,7 @@ function Page() {
   return (
     <div className="page-enter">
       {renewing && <ReactivationModal instance={renewing} onClose={() => setRenewing(null)} />}
-      <h1 className="text-3xl font-extrabold">Subscription Payments</h1>
+      <TextType as="h1" text="Subscription Payments" loop={false} typingSpeed={34} className="text-3xl font-extrabold" />
       <p className="mt-2 text-muted-foreground">
         Submit transaction references and track manual verification.
       </p>
