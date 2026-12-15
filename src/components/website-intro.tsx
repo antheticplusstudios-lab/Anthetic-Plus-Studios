@@ -17,20 +17,20 @@ export function WebsiteIntro() {
   const pathname = useRouterState({ select: (state) => state.location.pathname });
   const [visible, setVisible] = useState(false);
   const [exiting, setExiting] = useState(false);
-  const timerRef = useRef<ReturnType<typeof window.setTimeout> | null>(null);
-  const exitTimerRef = useRef<ReturnType<typeof window.setTimeout> | null>(null);
+  const timerRef = useRef<number | null>(null);
+  const exitTimerRef = useRef<number | null>(null);
 
   useEffect(() => {
     if (!isPublicPage(pathname)) {
       setVisible(false);
-      if (timerRef.current) window.clearTimeout(timerRef.current);
-      if (exitTimerRef.current) window.clearTimeout(exitTimerRef.current);
+      if (timerRef.current !== null) window.clearTimeout(timerRef.current);
+      if (exitTimerRef.current !== null) window.clearTimeout(exitTimerRef.current);
       timerRef.current = null;
       exitTimerRef.current = null;
       return;
     }
 
-    if (visible || timerRef.current) return;
+    if (visible || timerRef.current !== null) return;
 
     try {
       if (window.sessionStorage.getItem(INTRO_SESSION_KEY)) return;
@@ -59,8 +59,8 @@ export function WebsiteIntro() {
   useEffect(() => {
     if (isPublicPage(pathname)) return;
     setVisible(false);
-    if (timerRef.current) window.clearTimeout(timerRef.current);
-    if (exitTimerRef.current) window.clearTimeout(exitTimerRef.current);
+    if (timerRef.current !== null) window.clearTimeout(timerRef.current);
+    if (exitTimerRef.current !== null) window.clearTimeout(exitTimerRef.current);
     timerRef.current = null;
     exitTimerRef.current = null;
   }, [pathname]);
@@ -71,8 +71,8 @@ export function WebsiteIntro() {
     document.body.style.overflow = "hidden";
     const onKeyDown = (event: KeyboardEvent) => {
       if (event.key !== "Escape") return;
-      if (timerRef.current) window.clearTimeout(timerRef.current);
-      if (exitTimerRef.current) window.clearTimeout(exitTimerRef.current);
+      if (timerRef.current !== null) window.clearTimeout(timerRef.current);
+      if (exitTimerRef.current !== null) window.clearTimeout(exitTimerRef.current);
       setExiting(true);
       timerRef.current = null;
       exitTimerRef.current = window.setTimeout(() => {
@@ -90,8 +90,8 @@ export function WebsiteIntro() {
   if (!visible) return null;
 
   const skip = () => {
-    if (timerRef.current) window.clearTimeout(timerRef.current);
-    if (exitTimerRef.current) window.clearTimeout(exitTimerRef.current);
+    if (timerRef.current !== null) window.clearTimeout(timerRef.current);
+    if (exitTimerRef.current !== null) window.clearTimeout(exitTimerRef.current);
     setExiting(true);
     timerRef.current = null;
     exitTimerRef.current = window.setTimeout(() => {
