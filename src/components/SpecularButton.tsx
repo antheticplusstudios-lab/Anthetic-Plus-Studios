@@ -88,7 +88,7 @@ export const SpecularButton = React.forwardRef<HTMLButtonElement, SpecularButton
       const rect = event.currentTarget.getBoundingClientRect();
       const x = event.clientX - (rect.left + rect.width / 2);
       const y = event.clientY - (rect.top + rect.height / 2);
-      setAngle((Math.atan2(y, x) * 180) / Math.PI + 90 + 360) % 360;
+      setAngle((((Math.atan2(y, x) * 180) / Math.PI + 90 + 360) % 360));
       setActive(true);
     };
 
