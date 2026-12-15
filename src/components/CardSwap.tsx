@@ -203,8 +203,8 @@ const CardSwap = forwardRef<CardSwapHandle, Props>(function CardSwap(
           const visible = offset < Math.min(visibleCards, count);
           const isDragging = offset === 0 && drag;
           const transform = isDragging
-            ? `translate3d(${drag.dx}px,${drag.dy}px,0) rotate(${drag.dx * 0.035}deg)`
-            : `translate3d(${offset * cardDistance}px,${-offset * verticalDistance}px,${-offset * depth}px) rotate(${offset * skewAmount}deg) scale(${Math.max(0.72, 1 - offset * 0.075)})`;
+            ? `translate3d(calc(-50% + ${drag.dx}px),calc(-50% + ${drag.dy}px),0) rotate(${drag.dx * 0.035}deg)`
+            : `translate3d(calc(-50% + ${offset * cardDistance}px),calc(-50% + ${-offset * verticalDistance}px),${-offset * depth}px) rotate(${offset * skewAmount}deg) scale(${Math.max(0.72, 1 - offset * 0.075)})`;
           return (
             <div
               key={index}
