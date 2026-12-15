@@ -33,7 +33,10 @@ export function WebsiteIntro() {
     };
     syncTheme();
     const observer = new MutationObserver(syncTheme);
-    observer.observe(root, { attributes: true, attributeFilter: ["class", "data-theme", "data-color-scheme", "style"] });
+    observer.observe(root, {
+      attributes: true,
+      attributeFilter: ["class", "data-theme", "data-color-scheme", "style"],
+    });
     return () => observer.disconnect();
   }, []);
 
@@ -56,7 +59,10 @@ export function WebsiteIntro() {
 
     setVisible(true);
     setExiting(false);
-    timerRef.current = window.setTimeout(() => setExiting(true), INTRO_DURATION - INTRO_EXIT_DURATION);
+    timerRef.current = window.setTimeout(
+      () => setExiting(true),
+      INTRO_DURATION - INTRO_EXIT_DURATION,
+    );
     exitTimerRef.current = window.setTimeout(() => {
       setVisible(false);
       timerRef.current = null;
