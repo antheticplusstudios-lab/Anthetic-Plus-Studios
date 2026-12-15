@@ -45,11 +45,7 @@ function MetallicLogoImage({
 export function Brand({ compact = false }: { compact?: boolean }) {
   return (
     <span
-      className={`brand-3d-stage ${
-        compact
-          ? "inline-flex items-center"
-          : "inline-flex min-w-0 items-center gap-1.5 sm:gap-2"
-      }`}
+      className={`brand-3d-stage ${compact ? "inline-flex items-center" : "inline-flex min-w-0 items-center gap-1.5 sm:gap-2"}`}
     >
       <MetallicLogoImage
         src="/brand/autumics-symbol.svg"
