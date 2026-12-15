@@ -50,7 +50,13 @@ function Page() {
     <div className="page-enter">
       <div className="flex flex-wrap items-end justify-between gap-4">
         <div>
-          <TextType as="h1" text="My Automations" loop={false} typingSpeed={34} className="text-3xl font-extrabold" />
+          <TextType
+            as="h1"
+            text="My Automations"
+            loop={false}
+            typingSpeed={34}
+            className="text-3xl font-extrabold"
+          />
           <p className="mt-2 text-muted-foreground">
             Live status, setup progress and what to do next.
           </p>

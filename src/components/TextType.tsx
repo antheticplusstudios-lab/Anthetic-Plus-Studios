@@ -58,10 +58,21 @@ export default function TextType({
     let timer = 0;
     let disposed = false;
     const current = () => values[sentence] ?? "";
-    const Segmenter = (Intl as unknown as { Segmenter?: new (locale?: string, options?: { granularity: "grapheme" }) => { segment: (input: string) => Iterable<{ segment: string }> } }).Segmenter;
-    const graphemes = (value: string) => Segmenter
-      ? Array.from(new Segmenter(undefined, { granularity: "grapheme" }).segment(value), (part) => part.segment)
-      : Array.from(value);
+    const Segmenter = (
+      Intl as unknown as {
+        Segmenter?: new (
+          locale?: string,
+          options?: { granularity: "grapheme" },
+        ) => { segment: (input: string) => Iterable<{ segment: string }> };
+      }
+    ).Segmenter;
+    const graphemes = (value: string) =>
+      Segmenter
+        ? Array.from(
+            new Segmenter(undefined, { granularity: "grapheme" }).segment(value),
+            (part) => part.segment,
+          )
+        : Array.from(value);
 
     const tick = () => {
       if (disposed) return;
@@ -71,13 +82,23 @@ export default function TextType({
         position = Math.min(chars.length, position + 1);
         const last = document.createElement("span");
         last.textContent = chars[position - 1] ?? "";
-        output.replaceChildren(document.createTextNode(chars.slice(0, position - 1).join("")), last);
+        output.replaceChildren(
+          document.createTextNode(chars.slice(0, position - 1).join("")),
+          last,
+        );
         if (typeEffect !== "none") {
-          gsap.fromTo(last, { opacity: 0, filter: typeEffect === "blur" ? "blur(5px)" : "none" }, { opacity: 1, filter: "blur(0px)", duration: 0.22, ease: "power2.out" });
+          gsap.fromTo(
+            last,
+            { opacity: 0, filter: typeEffect === "blur" ? "blur(5px)" : "none" },
+            { opacity: 1, filter: "blur(0px)", duration: 0.22, ease: "power2.out" },
+          );
         }
         if (position >= chars.length) {
           if (!loop && sentence === values.length - 1) return;
-          timer = window.setTimeout(() => { deleting = true; tick(); }, pauseDuration);
+          timer = window.setTimeout(() => {
+            deleting = true;
+            tick();
+          }, pauseDuration);
           return;
         }
         timer = window.setTimeout(tick, typingSpeed);
@@ -108,7 +129,12 @@ export default function TextType({
       <span className="text-type__sr">{values.join(" ")}</span>
       <span className="text-type__content" aria-hidden="true" ref={outputRef} />
       {showCursor && (
-        <span ref={cursorRef} className={`text-type__cursor text-type__cursor--${cursorStyle}`} style={{ color: cursorColor }} aria-hidden="true">
+        <span
+          ref={cursorRef}
+          className={`text-type__cursor text-type__cursor--${cursorStyle}`}
+          style={{ color: cursorColor }}
+          aria-hidden="true"
+        >
           {cursorStyle === "character" ? cursorCharacter : <span className="text-type__shape" />}
         </span>
       )}
