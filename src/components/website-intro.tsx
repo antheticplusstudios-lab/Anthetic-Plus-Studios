@@ -202,7 +202,9 @@ export function WebsiteIntro() {
 
       <div className="autumic-intro__footer" aria-hidden="true">
         <span>THINK</span>
-        <span className="autumic-intro__progress"><i /></span>
+        <span className="autumic-intro__progress">
+          <i />
+        </span>
         <span>CREATE</span>
         <span className="autumic-intro__footer-dot">•</span>
         <span>AUTOMATE</span>
