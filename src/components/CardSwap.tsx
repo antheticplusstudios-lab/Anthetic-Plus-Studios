@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState, type ReactNode } from "react";
+import { useEffect, useState, type CSSProperties, type ReactNode } from "react";
 import { ArrowRight, ChevronLeft, ChevronRight } from "lucide-react";
 import "./CardSwap.css";
 
@@ -14,8 +14,8 @@ export type CardSwapItem = {
   features?: string[];
 };
 
-export function Card({ children, className = "" }: { children: ReactNode; className?: string }) {
-  return <article className={`card-swap-card ${className}`}>{children}</article>;
+export function Card({ children, className = "", style }: { children: ReactNode; className?: string; style?: CSSProperties }) {
+  return <article className={`card-swap-card ${className}`} style={style}>{children}</article>;
 }
 
 export default function CardSwap({
@@ -47,7 +47,7 @@ export default function CardSwap({
           const offset = (index - active + items.length) % items.length;
           const visible = offset < 3;
           return (
-            <Card key={item.title} className="card-swap-slot" >
+            <Card key={item.title} className="card-swap-slot" style={{ zIndex: items.length - offset }}>
               <div className="card-swap-card-inner" style={{ transform: `translate3d(${offset * 14}px,${offset * 13}px,${-offset * 42}px) rotate(${offset * 1.3}deg) scale(${1 - offset * .045})`, opacity: visible ? 1 - offset * .18 : 0, zIndex: items.length - offset, pointerEvents: offset === 0 ? "auto" : "none" }}>
                 <div className="card-swap-card-top">
                   <span className="card-swap-icon">{item.icon}</span>
