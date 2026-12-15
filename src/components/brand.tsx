@@ -13,13 +13,13 @@ function MetallicLogoImage({
   lightMode?: boolean;
 }) {
   return (
-    <span className={`relative inline-block shrink-0 ${className}`}>
+    <span className={`brand-3d-face relative inline-block shrink-0 ${className}`}>
       <img
         src={src}
         alt={alt}
         aria-hidden={alt ? undefined : true}
         draggable={false}
-        className="block h-full w-full object-contain invert dark:invert-0"
+        className="brand-3d-art block h-full w-full object-contain invert dark:invert-0"
       />
       <MetallicPaint
         imageSrc={src}
@@ -30,9 +30,9 @@ function MetallicLogoImage({
         distortion={0.08}
         edgeBend={0.72}
         angle={70}
-        speed={0.55}
+        speed={0.42}
         scale={0.88}
-        mouseTilt={0.22}
+        mouseTilt={0.16}
         lightMode={lightMode}
         intro
         className="pointer-events-none"
@@ -45,9 +45,7 @@ function MetallicLogoImage({
 export function Brand({ compact = false }: { compact?: boolean }) {
   return (
     <span
-      className={
-        compact ? "inline-flex items-center" : "inline-flex min-w-0 items-center gap-1.5 sm:gap-2"
-      }
+      className={`brand-3d-stage ${compact ? "inline-flex items-center" : "inline-flex min-w-0 items-center gap-1.5 sm:gap-2"}`}
     >
       <MetallicLogoImage
         src="/brand/autumics-symbol.svg"
@@ -55,7 +53,7 @@ export function Brand({ compact = false }: { compact?: boolean }) {
         className="aspect-[467/211] h-8 max-[380px]:h-7 sm:h-9"
       />
       {!compact && (
-        <span className="block min-w-0 leading-none">
+        <span className="brand-3d-wordmark block min-w-0 leading-none">
           <MetallicLogoImage
             src="/brand/autumics-wordmark.svg"
             alt="Autumic"

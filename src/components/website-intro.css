@@ -554,3 +554,62 @@
 @media (prefers-reduced-motion: reduce) {
   .autumic-intro__spiral { display: none; }
 }
+
+
+/* Precision pass: establish real perspective for the identity lockup and keep
+   the logo's entrance on the compositor instead of animating layout properties. */
+.autumic-intro__content {
+  perspective: 1100px;
+  perspective-origin: 50% 42%;
+}
+.autumic-intro__identity {
+  transform-style: preserve-3d;
+  backface-visibility: hidden;
+  will-change: transform, opacity;
+}
+.autumic-intro__symbol,
+.autumic-intro__wordmark {
+  backface-visibility: hidden;
+  transform-style: preserve-3d;
+  will-change: transform, opacity, filter;
+}
+.autumic-intro__symbol {
+  filter:
+    drop-shadow(0 1px 0 rgba(255,255,255,.34))
+    drop-shadow(0 4px 0 rgba(78,145,208,.22))
+    drop-shadow(0 12px 26px color-mix(in oklab, var(--primary) 26%, transparent));
+}
+.autumic-intro__wordmark {
+  filter:
+    drop-shadow(0 1px 0 rgba(255,255,255,.22))
+    drop-shadow(0 8px 22px color-mix(in oklab, var(--primary) 20%, transparent));
+}
+.autumic-intro__symbol {
+  animation-timing-function: cubic-bezier(.16,1,.3,1);
+}
+.autumic-intro__wordmark {
+  animation-timing-function: cubic-bezier(.16,1,.3,1);
+}
+.autumic-intro__spiral {
+  contain: paint;
+}
+.autumic-intro__stage,
+.autumic-intro__network {
+  backface-visibility: hidden;
+  transform-style: preserve-3d;
+}
+@media (max-width: 640px) {
+  .autumic-intro__spiral {
+    opacity: .52;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .autumic-intro__identity,
+  .autumic-intro__symbol,
+  .autumic-intro__wordmark,
+  .autumic-intro__stage,
+  .autumic-intro__network {
+    will-change: auto;
+    transform: none !important;
+  }
+}
