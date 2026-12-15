@@ -1,21 +1,22 @@
 name: Repair formatting and verify
 
 on:
-  push:
+  pull_request:
     branches:
       - main
 
 permissions:
   contents: write
+  pull-requests: write
 
 jobs:
   repair-and-verify:
-    if: github.event.head_commit.message == 'ci: run formatting repair'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: main
+          ref: ${{ github.event.pull_request.head.ref }}
+          fetch-depth: 0
       - uses: actions/setup-node@v4
         with:
           node-version: 22.13.0
@@ -43,11 +44,13 @@ jobs:
       - name: Verify production build, typecheck, and unit tests
         run: npm run build
       - name: Commit verified formatting repair
+        env:
+          BRANCH: ${{ github.event.pull_request.head.ref }}
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           if ! git diff --quiet; then
             git add src
             git commit -m "fix: resolve Prettier lint failures"
-            git push origin main
+            git push origin "HEAD:$BRANCH"
           fi
