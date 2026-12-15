@@ -13,6 +13,10 @@
   animation: autumic-intro-in 420ms cubic-bezier(0.2, 0.7, 0.2, 1) both;
 }
 
+.autumic-intro.is-exiting {
+  animation: autumic-intro-out 420ms cubic-bezier(0.4, 0, 1, 1) both;
+}
+
 .autumic-intro__grain {
   position: absolute;
   inset: -50%;
@@ -163,6 +167,10 @@
 .autumic-intro__skip:focus-visible {
   outline: 2px solid #dce3f5;
   outline-offset: 4px;
+}
+
+@keyframes autumic-intro-out {
+  to { opacity: 0; filter: blur(5px); }
 }
 
 @keyframes autumic-intro-in {
