@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { useRouterState } from "@tanstack/react-router";
+import "./website-intro.css";
 
 const INTRO_SESSION_KEY = "autumic:intro:seen:v1";
 const INTRO_DURATION = 3800;
@@ -15,13 +16,17 @@ function isPublicPage(pathname: string) {
 export function WebsiteIntro() {
   const pathname = useRouterState({ select: (state) => state.location.pathname });
   const [visible, setVisible] = useState(false);
+  const [exiting, setExiting] = useState(false);
   const timerRef = useRef<ReturnType<typeof window.setTimeout> | null>(null);
+  const exitTimerRef = useRef<ReturnType<typeof window.setTimeout> | null>(null);
 
   useEffect(() => {
     if (!isPublicPage(pathname)) {
       setVisible(false);
       if (timerRef.current) window.clearTimeout(timerRef.current);
+      if (exitTimerRef.current) window.clearTimeout(exitTimerRef.current);
       timerRef.current = null;
+      exitTimerRef.current = null;
       return;
     }
 
@@ -37,14 +42,19 @@ export function WebsiteIntro() {
     if (window.matchMedia?.("(prefers-reduced-motion: reduce)").matches) return;
 
     setVisible(true);
-    timerRef.current = window.setTimeout(() => {
+    setExiting(false);
+    timerRef.current = window.setTimeout(() => setExiting(true), INTRO_DURATION - 420);
+    exitTimerRef.current = window.setTimeout(() => {
       setVisible(false);
       timerRef.current = null;
+      exitTimerRef.current = null;
     }, INTRO_DURATION);
 
     return () => {
       if (timerRef.current) window.clearTimeout(timerRef.current);
+      if (exitTimerRef.current) window.clearTimeout(exitTimerRef.current);
       timerRef.current = null;
+      exitTimerRef.current = null;
     };
     // The intro is intentionally started once for the initial public route.
     // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -54,7 +64,9 @@ export function WebsiteIntro() {
     if (isPublicPage(pathname)) return;
     setVisible(false);
     if (timerRef.current) window.clearTimeout(timerRef.current);
+    if (exitTimerRef.current) window.clearTimeout(exitTimerRef.current);
     timerRef.current = null;
+    exitTimerRef.current = null;
   }, [pathname]);
 
   useEffect(() => {
@@ -74,13 +86,18 @@ export function WebsiteIntro() {
   if (!visible) return null;
 
   const skip = () => {
-    setVisible(false);
     if (timerRef.current) window.clearTimeout(timerRef.current);
+    if (exitTimerRef.current) window.clearTimeout(exitTimerRef.current);
+    setExiting(true);
     timerRef.current = null;
+    exitTimerRef.current = window.setTimeout(() => {
+      setVisible(false);
+      exitTimerRef.current = null;
+    }, 420);
   };
 
   return (
-    <div className="autumic-intro" role="dialog" aria-modal="true" aria-label="Autumic introduction">
+    <div className={`autumic-intro${exiting ? " is-exiting" : ""}`} role="dialog" aria-modal="true" aria-label="Autumic introduction">
       <div className="autumic-intro__grain" aria-hidden="true" />
       <div className="autumic-intro__light" aria-hidden="true" />
       <div className="autumic-intro__content">
