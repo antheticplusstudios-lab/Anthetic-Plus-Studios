@@ -527,6 +527,10 @@
   -webkit-mask-image: radial-gradient(ellipse 78% 74% at 50% 48%, #000 24%, transparent 100%);
   mask-image: radial-gradient(ellipse 78% 74% at 50% 48%, #000 24%, transparent 100%);
 }
+.autumic-intro__spiral.is-light {
+  mix-blend-mode: multiply;
+  opacity: .3;
+}
 .autumic-intro__spiral .line-spiral-container,
 .autumic-intro__spiral .line-spiral-canvas {
   width: 100%;
