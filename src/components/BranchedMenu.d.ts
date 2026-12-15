@@ -11,7 +11,10 @@ export interface BranchedMenuProps {
   items?: BranchedMenuItem[];
   defaultOpen?: number | number[];
   defaultActive?: string;
-  onSelect?: (value: string, item: BranchedMenuItem | { value: string; label: string; icon?: unknown }) => void;
+  onSelect?: (
+    value: string,
+    item: BranchedMenuItem | { value: string; label: string; icon?: unknown },
+  ) => void;
   onToggle?: (index: number, open: boolean) => void;
   color?: string;
   accentColor?: string;
