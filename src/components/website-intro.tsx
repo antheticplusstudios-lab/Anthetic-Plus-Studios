@@ -119,7 +119,7 @@ export function WebsiteIntro() {
       aria-label="Autumic introduction"
     >
       <div className="autumic-intro__ambient" aria-hidden="true" />
-      <div className="autumic-intro__spiral" aria-hidden="true">
+      <div className={`autumic-intro__spiral${lightMode ? " is-light" : ""}`} aria-hidden="true">
         <LineSpiral
           colors={["#e7f3ff", "#70b7ff", "#3979ff"]}
           lines={6}
