@@ -101,7 +101,11 @@ export function WebsiteIntro() {
   };
 
   return (
-    <div\n      className={`autumic-intro${exiting ? " is-exiting" : ""}`}\n      role="region"\n      aria-label="Autumic introduction"\n    >
+    <div
+      className={`autumic-intro${exiting ? " is-exiting" : ""}`}
+      role="region"
+      aria-label="Autumic introduction"
+    >
       <div className="autumic-intro__grain" aria-hidden="true" />
       <div className="autumic-intro__light" aria-hidden="true" />
       <div className="autumic-intro__content">
