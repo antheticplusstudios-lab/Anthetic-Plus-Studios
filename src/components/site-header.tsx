@@ -136,44 +136,28 @@ export function SiteHeader() {
           <div className="flex shrink-0 items-center gap-1.5 sm:gap-2">
             <LanguagePicker className="max-[380px]:px-1" />
             <ThemeToggle />
-            {!isLoading &&
-              (signedIn ? (
-                <SpecularButton
-                  asChild
-                  size="sm"
-                  className="hidden min-[1280px]:inline-flex"
-                  radius={12}
-                  tintOpacity={0.06}
-                  textColor="var(--foreground)"
-                  lineColor="var(--foreground)"
-                  baseColor="var(--border)"
-                >
-                  <Link to="/dashboard">
-                    <LayoutDashboard /> {t("Dashboard", "ড্যাশবোর্ড")}
-                  </Link>
-                </SpecularButton>
-              ) : (
-                <>
-                  <AuthDialog mode="signin">
-                    <Button variant="pill" size="sm" className="hidden h-10 px-5 sm:inline-flex">
-                      {t("Sign In", "সাইন ইন")}
-                    </Button>
-                  </AuthDialog>
-                  <AuthDialog mode="signup">
-                    <SpecularButton
-                      size="sm"
-                      className="hidden sm:inline-flex"
-                      radius={12}
-                      tintOpacity={0.06}
-                      textColor="var(--foreground)"
-                      lineColor="var(--foreground)"
-                      baseColor="var(--border)"
-                    >
-                      {t("Get Started", "শুরু করুন")} <ArrowRight />
-                    </SpecularButton>
-                  </AuthDialog>
-                </>
-              ))}
+            {!isLoading && !signedIn && (
+              <>
+                <AuthDialog mode="signin">
+                  <Button variant="pill" size="sm" className="hidden h-10 px-5 sm:inline-flex">
+                    {t("Sign In", "সাইন ইন")}
+                  </Button>
+                </AuthDialog>
+                <AuthDialog mode="signup">
+                  <SpecularButton
+                    size="sm"
+                    className="hidden sm:inline-flex"
+                    radius={12}
+                    tintOpacity={0.06}
+                    textColor="var(--foreground)"
+                    lineColor="var(--foreground)"
+                    baseColor="var(--border)"
+                  >
+                    {t("Get Started", "শুরু করুন")} <ArrowRight />
+                  </SpecularButton>
+                </AuthDialog>
+              </>
+            )}
             <Button
               variant="ghost"
               size="icon"
