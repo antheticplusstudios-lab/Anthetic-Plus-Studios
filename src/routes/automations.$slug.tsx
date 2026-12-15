@@ -1,4 +1,5 @@
 import { useT } from "@/lib/i18n";
+import TextType from "@/components/TextType";
 import { createFileRoute, Link, notFound } from "@tanstack/react-router";
 import { ArrowRight, BadgeCheck, Clock3, GlobeLock, ShieldCheck, Zap } from "lucide-react";
 import { SiteHeader } from "@/components/site-header";
@@ -51,9 +52,15 @@ function AutomationDetail() {
             <span className="inline-flex items-center gap-2 rounded-full border border-primary/25 bg-primary/5 px-3 py-1.5 text-xs font-bold text-primary">
               {item.badge}
             </span>
-            <h1 className="mt-6 max-w-3xl text-4xl font-extrabold leading-[1.06] tracking-tight sm:text-6xl">
-              {item.name}
-            </h1>
+            <TextType
+              as="h1"
+              className="mt-6 max-w-3xl text-4xl font-extrabold leading-[1.06] tracking-tight sm:text-6xl"
+              text={item.name}
+              typingSpeed={34}
+              initialDelay={140}
+              loop={false}
+              pauseDuration={0}
+            />
             <p className="mt-5 max-w-2xl text-lg leading-8 text-muted-foreground">
               {item.description}
             </p>
