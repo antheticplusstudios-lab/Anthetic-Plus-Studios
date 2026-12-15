@@ -1,5 +1,6 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { Button } from "@/components/ui/button";
+import TextType from "@/components/TextType";
 import { StatusPill, money, shortDate } from "@/components/admin-ui";
 import { useMyPayments, useInstances } from "@/hooks/use-portal";
 import { automations, SLUG_BY_ENGINE_KIND, type EngineKind } from "@/lib/automations";
