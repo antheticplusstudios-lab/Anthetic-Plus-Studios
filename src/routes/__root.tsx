@@ -153,8 +153,8 @@ function RootComponent() {
           <PageTransition>
             <Outlet />
           </PageTransition>
+          <WebsiteIntro />
         </MaintenanceGate>
-        <WebsiteIntro />
         <Toaster position="top-right" richColors closeButton />
         <WhatsAppFloat />
       </LangProvider>
