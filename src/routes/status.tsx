@@ -6,6 +6,7 @@ import { Activity, CheckCircle2, CircleAlert, RefreshCw } from "lucide-react";
 import { SiteHeader } from "@/components/site-header";
 import { SiteFooter } from "@/components/site-footer";
 import TextType from "@/components/TextType";
+import TextType from "@/components/TextType";
 import { Reveal, StaggerGroup, StaggerItem } from "@/components/motion";
 import { Button } from "@/components/ui/button";
 import { getSystemStatus } from "@/lib/status.functions";
