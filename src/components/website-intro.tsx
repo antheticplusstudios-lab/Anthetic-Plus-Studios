@@ -30,7 +30,7 @@ export function WebsiteIntro() {
       return;
     }
 
-    if (visible || timerRef.current !== null) return;
+    if (timerRef.current !== null) return;
 
     if (window.matchMedia?.("(prefers-reduced-motion: reduce)").matches) {
       setVisible(false);
