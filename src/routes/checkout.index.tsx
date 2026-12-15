@@ -5,6 +5,7 @@ import { SiteFooter } from "@/components/site-footer";
 import { Button } from "@/components/ui/button";
 import { useT } from "@/lib/i18n";
 import TextType from "@/components/TextType";
+import TextType from "@/components/TextType";
 
 export const Route = createFileRoute("/checkout/")({
   head: () => ({
