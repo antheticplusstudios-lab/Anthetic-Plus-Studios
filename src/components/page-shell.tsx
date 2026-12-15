@@ -4,6 +4,7 @@ import { SiteFooter } from "@/components/site-footer";
 import { cn } from "@/lib/utils";
 import { Entrance } from "@/components/motion";
 import { Hero3D } from "@/components/hero-3d";
+import TextType from "@/components/TextType";
 
 /** Shared marketing chrome: header, page body, footer. */
 export function MarketingPage({ children }: { children: ReactNode }) {
@@ -41,7 +42,7 @@ export function PageHero({
         >
           <div className="max-w-3xl">
             <span className="eyebrow">{eyebrow}</span>
-            <h1 className="h-display mt-5">{title}</h1>
+            <TextType as="h1" text={title} loop={false} typingSpeed={34} initialDelay={140} pauseDuration={0} className="h-display mt-5" />
             <p className="lead mt-5 max-w-2xl">{lead}</p>
           </div>
           {children && (
