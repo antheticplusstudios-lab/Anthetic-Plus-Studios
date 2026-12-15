@@ -2,7 +2,6 @@ import { createFileRoute } from "@tanstack/react-router";
 import { SiteHeader } from "@/components/site-header";
 import { AssistantConsole } from "@/components/assistant/assistant-console";
 import TextType from "@/components/TextType";
-import TextType from "@/components/TextType";
 
 export const Route = createFileRoute("/assistant")({
   head: () => ({
