@@ -58,17 +58,23 @@ export default function TextType({
     let timer = 0;
     let disposed = false;
     const current = () => values[sentence] ?? "";
+    const graphemes = (value: string) => typeof Intl !== "undefined" && "Segmenter" in Intl
+      ? Array.from(new Intl.Segmenter(undefined, { granularity: "grapheme" }).segment(value), (part) => part.segment)
+      : Array.from(value);
 
     const tick = () => {
       if (disposed) return;
       const value = current();
+      const chars = graphemes(value);
       if (!deleting) {
-        position = Math.min(value.length, position + 1);
-        output.textContent = value.slice(0, position);
-        if (typeEffect !== "none" && output.lastElementChild) {
-          gsap.fromTo(output.lastElementChild, { opacity: 0, filter: typeEffect === "blur" ? "blur(5px)" : "none" }, { opacity: 1, filter: "blur(0px)", duration: 0.22, ease: "power2.out" });
+        position = Math.min(chars.length, position + 1);
+        const last = document.createElement("span");
+        last.textContent = chars[position - 1] ?? "";
+        output.replaceChildren(document.createTextNode(chars.slice(0, position - 1).join("")), last);
+        if (typeEffect !== "none") {
+          gsap.fromTo(last, { opacity: 0, filter: typeEffect === "blur" ? "blur(5px)" : "none" }, { opacity: 1, filter: "blur(0px)", duration: 0.22, ease: "power2.out" });
         }
-        if (position >= value.length) {
+        if (position >= chars.length) {
           if (!loop && sentence === values.length - 1) return;
           timer = window.setTimeout(() => { deleting = true; tick(); }, pauseDuration);
           return;
@@ -76,7 +82,7 @@ export default function TextType({
         timer = window.setTimeout(tick, typingSpeed);
       } else {
         position = Math.max(0, position - 1);
-        output.textContent = value.slice(0, position);
+        output.textContent = graphemes(value).slice(0, position).join("");
         if (position === 0) {
           deleting = false;
           sentence = (sentence + 1) % values.length;
