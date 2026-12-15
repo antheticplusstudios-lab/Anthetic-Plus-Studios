@@ -2,7 +2,6 @@ import { useEffect, useRef, useState } from "react";
 import { useRouterState } from "@tanstack/react-router";
 import "./website-intro.css";
 
-const INTRO_SESSION_KEY = "autumic:intro:seen:v2";
 const INTRO_DURATION = 5200;
 
 function isPublicPage(pathname: string) {
@@ -10,8 +9,8 @@ function isPublicPage(pathname: string) {
 }
 
 /**
- * A one-time cinematic AI identity reveal for public pages.
- * Uses the official brand assets and never blocks authenticated workspaces.
+ * A cinematic AI identity reveal on every full page load for public pages.
+ * It overlays the current route without changing navigation or blocking authenticated workspaces.
  */
 export function WebsiteIntro() {
   const pathname = useRouterState({ select: (state) => state.location.pathname });
@@ -31,13 +30,6 @@ export function WebsiteIntro() {
     }
 
     if (visible || timerRef.current !== null) return;
-
-    try {
-      if (window.sessionStorage.getItem(INTRO_SESSION_KEY)) return;
-      window.sessionStorage.setItem(INTRO_SESSION_KEY, "1");
-    } catch {
-      // Storage can be unavailable in privacy modes; the intro still works for this visit.
-    }
 
     if (window.matchMedia?.("(prefers-reduced-motion: reduce)").matches) return;
 
