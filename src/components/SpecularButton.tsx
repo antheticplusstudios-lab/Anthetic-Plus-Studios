@@ -28,34 +28,37 @@ export interface SpecularButtonProps extends React.ButtonHTMLAttributes<HTMLButt
 }
 
 export const SpecularButton = React.forwardRef<HTMLButtonElement, SpecularButtonProps>(
-  ({
-    children = "Get Started",
-    size = "lg",
-    radius = 18,
-    tint = "#ffffff",
-    tintOpacity = 0.04,
-    blur = 0,
-    textColor = "#f5f5f5",
-    lineColor = "#ffffff",
-    baseColor = "#525252",
-    intensity = 1,
-    idleIntensity = 0.35,
-    shineSize = 10,
-    shineFade = 34,
-    thickness = 1.2,
-    glow = 1,
-    followMouse = true,
-    proximity = 250,
-    autoAnimate = false,
-    speed = 0.35,
-    disabled,
-    className,
-    style,
-    asChild = false,
-    onPointerMove,
-    onPointerLeave,
-    ...props
-  }, ref) => {
+  (
+    {
+      children = "Get Started",
+      size = "lg",
+      radius = 18,
+      tint = "#ffffff",
+      tintOpacity = 0.04,
+      blur = 0,
+      textColor = "#f5f5f5",
+      lineColor = "#ffffff",
+      baseColor = "#525252",
+      intensity = 1,
+      idleIntensity = 0.35,
+      shineSize = 10,
+      shineFade = 34,
+      thickness = 1.2,
+      glow = 1,
+      followMouse = true,
+      proximity = 250,
+      autoAnimate = false,
+      speed = 0.35,
+      disabled,
+      className,
+      style,
+      asChild = false,
+      onPointerMove,
+      onPointerLeave,
+      ...props
+    },
+    ref,
+  ) => {
     const localRef = React.useRef<HTMLElement | null>(null);
     const [angle, setAngle] = React.useState(35);
     const [active, setActive] = React.useState(false);
@@ -88,7 +91,7 @@ export const SpecularButton = React.forwardRef<HTMLButtonElement, SpecularButton
       const rect = event.currentTarget.getBoundingClientRect();
       const x = event.clientX - (rect.left + rect.width / 2);
       const y = event.clientY - (rect.top + rect.height / 2);
-      setAngle((((Math.atan2(y, x) * 180) / Math.PI + 90 + 360) % 360));
+      setAngle(((Math.atan2(y, x) * 180) / Math.PI + 90 + 360) % 360);
       setActive(true);
     };
 
@@ -106,27 +109,29 @@ export const SpecularButton = React.forwardRef<HTMLButtonElement, SpecularButton
         onPointerMove={handlePointerMove}
         onPointerLeave={handlePointerLeave}
         className={cn("specular-button", `specular-button--${size}`, className)}
-        style={{
-          "--sb-radius": `${radius}px`,
-          "--sb-tint": tint,
-          "--sb-tint-opacity": tintOpacity,
-          "--sb-blur": `${blur}px`,
-          "--sb-text-color": textColor,
-          "--sb-line-color": lineColor,
-          "--sb-base-color": baseColor,
-          "--sb-angle": `${angle}deg`,
-          "--sb-intensity": intensity,
-          "--sb-idle": idleIntensity,
-          "--sb-shine-size": `${shineSize}deg`,
-          "--sb-shine-fade": `${shineFade}deg`,
-          "--sb-thickness": `${thickness}px`,
-          "--sb-glow": glow,
-          "--sb-proximity": `${proximity}px`,
-          "--sb-active": active ? 1 : 0,
-          "--sb-light-opacity": Math.min(1, intensity * (active ? 1 : idleIntensity)),
-          "--sb-glow-size": `${Math.max(0, glow) * (active ? 10 : 3)}px`,
-          ...style,
-        } as React.CSSProperties}
+        style={
+          {
+            "--sb-radius": `${radius}px`,
+            "--sb-tint": tint,
+            "--sb-tint-opacity": tintOpacity,
+            "--sb-blur": `${blur}px`,
+            "--sb-text-color": textColor,
+            "--sb-line-color": lineColor,
+            "--sb-base-color": baseColor,
+            "--sb-angle": `${angle}deg`,
+            "--sb-intensity": intensity,
+            "--sb-idle": idleIntensity,
+            "--sb-shine-size": `${shineSize}deg`,
+            "--sb-shine-fade": `${shineFade}deg`,
+            "--sb-thickness": `${thickness}px`,
+            "--sb-glow": glow,
+            "--sb-proximity": `${proximity}px`,
+            "--sb-active": active ? 1 : 0,
+            "--sb-light-opacity": Math.min(1, intensity * (active ? 1 : idleIntensity)),
+            "--sb-glow-size": `${Math.max(0, glow) * (active ? 10 : 3)}px`,
+            ...style,
+          } as React.CSSProperties
+        }
       >
         <span className="specular-button__label">{children}</span>
       </Comp>
