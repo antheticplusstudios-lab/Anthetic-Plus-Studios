@@ -5,6 +5,7 @@ import { AuthDialog } from "@/components/auth-dialog";
 import { HomeBrand } from "@/components/home-brand";
 import { AnimatePresence, motion, useReducedMotion, glide } from "@/components/motion";
 import { Button } from "@/components/ui/button";
+import { SpecularButton } from "@/components/SpecularButton";
 import { ThemeToggle } from "@/components/theme-toggle";
 import { useCurrentUser } from "@/hooks/use-portal";
 import { cn } from "@/lib/utils";
@@ -137,16 +138,20 @@ export function SiteHeader() {
             <ThemeToggle />
             {!isLoading &&
               (signedIn ? (
-                <Button
+                <SpecularButton
                   asChild
-                  variant="hero"
                   size="sm"
-                  className="hidden h-10 px-5 min-[1280px]:inline-flex"
+                  className="hidden min-[1280px]:inline-flex"
+                  radius={12}
+                  tintOpacity={0.06}
+                  textColor="var(--foreground)"
+                  lineColor="var(--foreground)"
+                  baseColor="var(--border)"
                 >
                   <Link to="/dashboard">
                     <LayoutDashboard /> {t("Dashboard", "ড্যাশবোর্ড")}
                   </Link>
-                </Button>
+                </SpecularButton>
               ) : (
                 <>
                   <AuthDialog mode="signin">
@@ -155,9 +160,17 @@ export function SiteHeader() {
                     </Button>
                   </AuthDialog>
                   <AuthDialog mode="signup">
-                    <Button variant="hero" size="sm" className="hidden h-10 px-5 sm:inline-flex">
+                    <SpecularButton
+                      size="sm"
+                      className="hidden sm:inline-flex"
+                      radius={12}
+                      tintOpacity={0.06}
+                      textColor="var(--foreground)"
+                      lineColor="var(--foreground)"
+                      baseColor="var(--border)"
+                    >
                       {t("Get Started", "শুরু করুন")} <ArrowRight />
-                    </Button>
+                    </SpecularButton>
                   </AuthDialog>
                 </>
               ))}
@@ -199,11 +212,20 @@ export function SiteHeader() {
               ))}
               <div className="mt-2 grid gap-2 border-t border-border pt-3">
                 {signedIn ? (
-                  <Button asChild variant="hero" className="h-11 w-full">
+                  <SpecularButton
+                    asChild
+                    size="md"
+                    className="w-full"
+                    radius={14}
+                    tintOpacity={0.06}
+                    textColor="var(--foreground)"
+                    lineColor="var(--foreground)"
+                    baseColor="var(--border)"
+                  >
                     <Link to="/dashboard" onClick={() => setOpen(false)}>
                       <LayoutDashboard /> {t("Dashboard", "ড্যাশবোর্ড")}
                     </Link>
-                  </Button>
+                  </SpecularButton>
                 ) : (
                   <>
                     <AuthDialog mode="signin">
@@ -212,9 +234,17 @@ export function SiteHeader() {
                       </Button>
                     </AuthDialog>
                     <AuthDialog mode="signup">
-                      <Button variant="hero" className="h-11 w-full">
+                      <SpecularButton
+                        size="md"
+                        className="w-full"
+                        radius={14}
+                        tintOpacity={0.06}
+                        textColor="var(--foreground)"
+                        lineColor="var(--foreground)"
+                        baseColor="var(--border)"
+                      >
                         {t("Get Started", "শুরু করুন")}
-                      </Button>
+                      </SpecularButton>
                     </AuthDialog>
                   </>
                 )}

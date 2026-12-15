@@ -18,6 +18,7 @@ import {
   Zap,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { SpecularButton } from "@/components/SpecularButton";
 import { AiOrb, type AiOrbState } from "@/components/assistant/ai-orb";
 import { getAssistantConfig } from "@/lib/assistant-agent.functions";
 import { useAssistantSession, type ChatEntry } from "@/assistant/use-assistant-session";
@@ -258,16 +259,40 @@ export function HomeHero() {
             )}
           </p>
           <div className="mt-8 flex flex-wrap justify-center gap-3 lg:justify-start">
-            <Button variant="hero" size="xl" asChild>
+            <SpecularButton
+              asChild
+              size="lg"
+              radius={18}
+              tintOpacity={0.07}
+              textColor="#ffffff"
+              lineColor="#ffffff"
+              baseColor="#737373"
+              intensity={1}
+              idleIntensity={0.3}
+              followMouse
+              proximity={250}
+              className="min-h-12"
+            >
               <Link to="/contact">
                 {t("Book a free consultation", "বিনামূল্যে পরামর্শ নিন")} <ArrowRight />
               </Link>
-            </Button>
-            <Button variant="pill" size="xl" asChild>
+            </SpecularButton>
+            <SpecularButton
+              asChild
+              size="lg"
+              radius={18}
+              tintOpacity={0.025}
+              textColor="#ffffff"
+              lineColor="#ffffff"
+              baseColor="#525252"
+              intensity={0.8}
+              idleIntensity={0.22}
+              className="min-h-12"
+            >
               <Link to="/automations">
-                <PlayCircle className="text-primary" /> {t("Explore solutions", "সমাধানগুলো দেখুন")}
+                <PlayCircle /> {t("Explore solutions", "সমাধানগুলো দেখুন")}
               </Link>
-            </Button>
+            </SpecularButton>
           </div>
           <ul className="mt-10 grid grid-cols-2 gap-4 text-left sm:grid-cols-4 lg:grid-cols-2">
             {HIGHLIGHTS.map((h) => (

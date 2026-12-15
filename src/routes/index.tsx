@@ -15,6 +15,7 @@ import {
 import { SiteHeader } from "@/components/site-header";
 import { SiteFooter } from "@/components/site-footer";
 import { Button } from "@/components/ui/button";
+import { SpecularButton } from "@/components/SpecularButton";
 import {
   Accordion,
   AccordionContent,
@@ -320,11 +321,20 @@ function Index() {
                   )}
                 </p>
               </div>
-              <Button size="lg" className="shrink-0" asChild>
+              <SpecularButton
+                asChild
+                size="lg"
+                radius={16}
+                tintOpacity={0.05}
+                textColor="var(--foreground)"
+                lineColor="var(--foreground)"
+                baseColor="var(--border)"
+                className="shrink-0"
+              >
                 <Link to="/automations">
                   {t("Explore all products", "সব প্রোডাক্ট দেখুন")} <ArrowRight />
                 </Link>
-              </Button>
+              </SpecularButton>
             </Reveal>
           </div>
         </section>
