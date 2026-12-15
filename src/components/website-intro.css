@@ -67,24 +67,24 @@
   opacity: 0;
   animation: autumic-intro-particle 3.8s var(--delay, 0ms) ease-in-out infinite;
 }
-.autumic-intro__particles i:nth-child(1) { --particle: 2; --delay: 0ms; }
-.autumic-intro__particles i:nth-child(2) { --particle: 7; --delay: 180ms; }
-.autumic-intro__particles i:nth-child(3) { --particle: 12; --delay: 360ms; }
-.autumic-intro__particles i:nth-child(4) { --particle: 17; --delay: 540ms; }
-.autumic-intro__particles i:nth-child(5) { --particle: 22; --delay: 720ms; }
-.autumic-intro__particles i:nth-child(6) { --particle: 27; --delay: 900ms; }
-.autumic-intro__particles i:nth-child(7) { --particle: 32; --delay: 1080ms; }
-.autumic-intro__particles i:nth-child(8) { --particle: 37; --delay: 1260ms; }
-.autumic-intro__particles i:nth-child(9) { --particle: 42; --delay: 1440ms; }
-.autumic-intro__particles i:nth-child(10) { --particle: 47; --delay: 1620ms; }
-.autumic-intro__particles i:nth-child(11) { --particle: 52; --delay: 1800ms; }
-.autumic-intro__particles i:nth-child(12) { --particle: 57; --delay: 1980ms; }
-.autumic-intro__particles i:nth-child(13) { --particle: 62; --delay: 2160ms; }
-.autumic-intro__particles i:nth-child(14) { --particle: 67; --delay: 2340ms; }
-.autumic-intro__particles i:nth-child(15) { --particle: 72; --delay: 2520ms; }
-.autumic-intro__particles i:nth-child(16) { --particle: 77; --delay: 2700ms; }
-.autumic-intro__particles i:nth-child(17) { --particle: 82; --delay: 2880ms; }
-.autumic-intro__particles i:nth-child(18) { --particle: 87; --delay: 3060ms; }
+.autumic-intro__particles i:nth-child(1) { left: 8%; top: 18%; --delay: 0ms; }
+.autumic-intro__particles i:nth-child(2) { left: 22%; top: 72%; --delay: 180ms; }
+.autumic-intro__particles i:nth-child(3) { left: 34%; top: 28%; --delay: 360ms; }
+.autumic-intro__particles i:nth-child(4) { left: 48%; top: 84%; --delay: 540ms; }
+.autumic-intro__particles i:nth-child(5) { left: 62%; top: 16%; --delay: 720ms; }
+.autumic-intro__particles i:nth-child(6) { left: 76%; top: 58%; --delay: 900ms; }
+.autumic-intro__particles i:nth-child(7) { left: 89%; top: 32%; --delay: 1080ms; }
+.autumic-intro__particles i:nth-child(8) { left: 14%; top: 48%; --delay: 1260ms; }
+.autumic-intro__particles i:nth-child(9) { left: 28%; top: 91%; --delay: 1440ms; }
+.autumic-intro__particles i:nth-child(10) { left: 42%; top: 8%; --delay: 1620ms; }
+.autumic-intro__particles i:nth-child(11) { left: 56%; top: 62%; --delay: 1800ms; }
+.autumic-intro__particles i:nth-child(12) { left: 70%; top: 38%; --delay: 1980ms; }
+.autumic-intro__particles i:nth-child(13) { left: 84%; top: 82%; --delay: 2160ms; }
+.autumic-intro__particles i:nth-child(14) { left: 94%; top: 52%; --delay: 2340ms; }
+.autumic-intro__particles i:nth-child(15) { left: 5%; top: 88%; --delay: 2520ms; }
+.autumic-intro__particles i:nth-child(16) { left: 38%; top: 54%; --delay: 2700ms; }
+.autumic-intro__particles i:nth-child(17) { left: 66%; top: 94%; --delay: 2880ms; }
+.autumic-intro__particles i:nth-child(18) { left: 92%; top: 12%; --delay: 3060ms; }
 
 .autumic-intro__stage {
   z-index: 0;
