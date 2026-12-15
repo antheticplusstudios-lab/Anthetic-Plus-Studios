@@ -33,7 +33,7 @@
     radial-gradient(ellipse 34% 38% at 50% 49%, rgba(46, 115, 194, .23), transparent 76%),
     radial-gradient(ellipse 68% 70% at 50% 50%, rgba(24, 54, 91, .2), transparent 72%),
     linear-gradient(145deg, #03060c 0%, #080e19 48%, #03060c 100%);
-  animation: autumic-intro-breathe 5.2s ease-in-out both;
+  animation: autumic-intro-breathe 7.4s ease-in-out both;
 }
 
 .autumic-intro__grid {
@@ -307,7 +307,7 @@
   background: linear-gradient(90deg, rgba(104, 173, 241, .5), #d6edff);
   transform: scaleX(0);
   transform-origin: left center;
-  animation: autumic-intro-progress 4.8s 180ms linear both;
+  animation: autumic-intro-progress 7.1s 180ms linear both;
 }
 .autumic-intro__skip {
   position: absolute;
@@ -421,5 +421,95 @@
   .autumic-intro * {
     animation: none !important;
     transition: none !important;
+  }
+}
+
+
+/* First-paint intro polish: inherit the live site palette and keep motion compositor-friendly. */
+.autumic-intro {
+  --intro-ink: var(--foreground);
+  --intro-muted: var(--muted-foreground);
+  --intro-accent: var(--primary);
+  color: var(--intro-ink);
+  background: var(--background);
+  will-change: opacity, transform;
+}
+.autumic-intro__ambient {
+  background:
+    radial-gradient(ellipse 38% 42% at 50% 48%, color-mix(in oklab, var(--primary) 17%, transparent), transparent 74%),
+    radial-gradient(ellipse 72% 72% at 50% 50%, color-mix(in oklab, var(--accent) 24%, transparent), transparent 76%),
+    linear-gradient(145deg, var(--background), var(--surface) 52%, var(--background));
+}
+.autumic-intro__grid {
+  background-image:
+    linear-gradient(color-mix(in oklab, var(--foreground) 7%, transparent) 1px, transparent 1px),
+    linear-gradient(90deg, color-mix(in oklab, var(--foreground) 7%, transparent) 1px, transparent 1px);
+}
+.autumic-intro__core,
+.autumic-intro__orbit {
+  border-color: color-mix(in oklab, var(--primary) 25%, transparent);
+  box-shadow: 0 0 34px color-mix(in oklab, var(--primary) 9%, transparent);
+}
+.autumic-intro__core {
+  background: radial-gradient(circle, color-mix(in oklab, var(--primary) 15%, transparent), color-mix(in oklab, var(--accent) 5%, transparent) 48%, transparent 72%);
+}
+.autumic-intro__core::before,
+.autumic-intro__core::after {
+  border-color: color-mix(in oklab, var(--primary) 32%, transparent);
+}
+.autumic-intro__core span,
+.autumic-intro__orbit::after,
+.autumic-intro__network circle {
+  background: var(--primary);
+  fill: var(--primary);
+  box-shadow: 0 0 18px color-mix(in oklab, var(--primary) 45%, transparent);
+}
+.autumic-intro__network path {
+  stroke: color-mix(in oklab, var(--primary) 34%, transparent);
+}
+.autumic-intro__symbol,
+.autumic-intro__wordmark {
+  filter: drop-shadow(0 0 20px color-mix(in oklab, var(--primary) 18%, transparent));
+}
+.autumic-intro__tagline {
+  color: var(--intro-ink);
+}
+.autumic-intro__descriptor,
+.autumic-intro__footer {
+  color: color-mix(in oklab, var(--intro-muted) 78%, transparent);
+}
+.autumic-intro__footer-dot {
+  color: var(--intro-accent);
+}
+.autumic-intro__progress {
+  background: color-mix(in oklab, var(--foreground) 15%, transparent);
+}
+.autumic-intro__progress i {
+  background: linear-gradient(90deg, color-mix(in oklab, var(--primary) 55%, transparent), var(--primary));
+}
+.autumic-intro__skip {
+  border-color: var(--border);
+  color: var(--foreground);
+  background: color-mix(in oklab, var(--card) 72%, transparent);
+  box-shadow: 0 8px 28px color-mix(in oklab, var(--foreground) 7%, transparent);
+}
+.autumic-intro__skip:hover {
+  border-color: var(--ring);
+  color: var(--foreground);
+  background: var(--card);
+}
+.autumic-intro__skip:focus-visible {
+  outline-color: var(--ring);
+}
+.autumic-intro.is-exiting {
+  animation: autumic-intro-out 850ms cubic-bezier(.22, 1, .36, 1) both;
+}
+@keyframes autumic-intro-out {
+  0% { opacity: 1; transform: scale(1); }
+  100% { opacity: 0; transform: scale(1.018); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .autumic-intro {
+    display: none !important;
   }
 }
