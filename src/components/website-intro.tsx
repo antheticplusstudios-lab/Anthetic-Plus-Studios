@@ -50,12 +50,8 @@ export function WebsiteIntro() {
       exitTimerRef.current = null;
     }, INTRO_DURATION);
 
-    return () => {
-      if (timerRef.current) window.clearTimeout(timerRef.current);
-      if (exitTimerRef.current) window.clearTimeout(exitTimerRef.current);
-      timerRef.current = null;
-      exitTimerRef.current = null;
-    };
+    // Root shell remains mounted for the app lifetime. Avoid effect cleanup here:
+    // React Strict Mode replays mount effects in development.
     // The intro is intentionally started once for the initial public route.
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
@@ -74,7 +70,15 @@ export function WebsiteIntro() {
     const previousOverflow = document.body.style.overflow;
     document.body.style.overflow = "hidden";
     const onKeyDown = (event: KeyboardEvent) => {
-      if (event.key === "Escape") setVisible(false);
+      if (event.key !== "Escape") return;
+      if (timerRef.current) window.clearTimeout(timerRef.current);
+      if (exitTimerRef.current) window.clearTimeout(exitTimerRef.current);
+      setExiting(true);
+      timerRef.current = null;
+      exitTimerRef.current = window.setTimeout(() => {
+        setVisible(false);
+        exitTimerRef.current = null;
+      }, 420);
     };
     window.addEventListener("keydown", onKeyDown);
     return () => {
