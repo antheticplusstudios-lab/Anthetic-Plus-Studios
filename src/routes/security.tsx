@@ -12,10 +12,9 @@ import {
 } from "lucide-react";
 import { SiteHeader } from "@/components/site-header";
 import { SiteFooter } from "@/components/site-footer";
-import TextType from "@/components/TextType";
-import TextType from "@/components/TextType";
 import { LiftCard, Reveal, StaggerGroup, StaggerItem } from "@/components/motion";
 import { Hero3D } from "@/components/hero-3d";
+import TextType from "@/components/TextType";
 
 export const Route = createFileRoute("/security")({
   head: () => ({
