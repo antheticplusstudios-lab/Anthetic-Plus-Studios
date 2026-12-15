@@ -123,6 +123,8 @@ export const SpecularButton = React.forwardRef<HTMLButtonElement, SpecularButton
           "--sb-glow": glow,
           "--sb-proximity": `${proximity}px`,
           "--sb-active": active ? 1 : 0,
+          "--sb-light-opacity": Math.min(1, intensity * (active ? 1 : idleIntensity)),
+          "--sb-glow-size": `${Math.max(0, glow) * (active ? 10 : 3)}px`,
           ...style,
         } as React.CSSProperties}
       >
