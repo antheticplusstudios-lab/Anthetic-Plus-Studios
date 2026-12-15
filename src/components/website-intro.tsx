@@ -2,7 +2,8 @@ import { useEffect, useRef, useState } from "react";
 import { useRouterState } from "@tanstack/react-router";
 import "./website-intro.css";
 
-const INTRO_DURATION = 5200;
+const INTRO_DURATION = 7800;
+const INTRO_EXIT_DURATION = 850;
 
 function isPublicPage(pathname: string) {
   return !/^\/(admin|dashboard|client|workspace|auth|login|signup|api)(\/|$)/i.test(pathname);
@@ -14,7 +15,7 @@ function isPublicPage(pathname: string) {
  */
 export function WebsiteIntro() {
   const pathname = useRouterState({ select: (state) => state.location.pathname });
-  const [visible, setVisible] = useState(false);
+  const [visible, setVisible] = useState(() => isPublicPage(pathname));
   const [exiting, setExiting] = useState(false);
   const timerRef = useRef<number | null>(null);
   const exitTimerRef = useRef<number | null>(null);
@@ -31,11 +32,14 @@ export function WebsiteIntro() {
 
     if (visible || timerRef.current !== null) return;
 
-    if (window.matchMedia?.("(prefers-reduced-motion: reduce)").matches) return;
+    if (window.matchMedia?.("(prefers-reduced-motion: reduce)").matches) {
+      setVisible(false);
+      return;
+    }
 
     setVisible(true);
     setExiting(false);
-    timerRef.current = window.setTimeout(() => setExiting(true), INTRO_DURATION - 520);
+    timerRef.current = window.setTimeout(() => setExiting(true), INTRO_DURATION - INTRO_EXIT_DURATION);
     exitTimerRef.current = window.setTimeout(() => {
       setVisible(false);
       timerRef.current = null;
@@ -69,7 +73,7 @@ export function WebsiteIntro() {
       exitTimerRef.current = window.setTimeout(() => {
         setVisible(false);
         exitTimerRef.current = null;
-      }, 520);
+      }, INTRO_EXIT_DURATION);
     };
     window.addEventListener("keydown", onKeyDown);
     return () => {
@@ -88,7 +92,7 @@ export function WebsiteIntro() {
     exitTimerRef.current = window.setTimeout(() => {
       setVisible(false);
       exitTimerRef.current = null;
-    }, 520);
+    }, INTRO_EXIT_DURATION);
   };
 
   return (
@@ -135,6 +139,7 @@ export function WebsiteIntro() {
             className="autumic-intro__symbol"
             src="/brand/autumics-symbol.svg"
             alt=""
+            fetchPriority="high"
             draggable={false}
           />
           <span className="autumic-intro__divider" aria-hidden="true" />
@@ -142,6 +147,7 @@ export function WebsiteIntro() {
             className="autumic-intro__wordmark"
             src="/brand/autumics-wordmark.svg"
             alt="Autumic"
+            fetchPriority="high"
             draggable={false}
           />
         </div>
