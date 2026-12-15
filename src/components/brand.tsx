@@ -35,7 +35,8 @@ function MetallicLogoImage({
         mouseTilt={0.22}
         lightMode={lightMode}
         intro
-        className="pointer-events-none absolute inset-0"
+        className="pointer-events-none"
+        style={{ position: "absolute", inset: 0, width: "100%", height: "100%" }}
       />
     </span>
   );
