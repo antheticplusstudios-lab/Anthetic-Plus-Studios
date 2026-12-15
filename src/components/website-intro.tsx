@@ -128,7 +128,9 @@ export function WebsiteIntro() {
       </div>
       <div className="autumic-intro__footer" aria-hidden="true">
         <span>INTELLIGENT SYSTEMS</span>
-        <span className="autumic-intro__progress"><i /></span>
+        <span className="autumic-intro__progress">
+          <i />
+        </span>
         <span>EXCEPTIONAL OPERATIONS</span>
       </div>
       <button className="autumic-intro__skip" type="button" onClick={skip}>
