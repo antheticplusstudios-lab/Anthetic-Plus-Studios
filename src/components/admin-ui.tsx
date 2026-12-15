@@ -1,3 +1,4 @@
+import TextType from "@/components/TextType";
 import type { ReactNode } from "react";
 import { Inbox } from "lucide-react";
 import { Button } from "@/components/ui/button";
@@ -25,9 +26,7 @@ export function AdminPage({
           <p className="text-[11px] font-semibold uppercase tracking-[0.22em] text-muted-foreground">
             Control Center
           </p>
-          <h1 className="mt-2 break-words text-2xl font-semibold tracking-tight sm:text-3xl">
-            {title}
-          </h1>
+          <TextType as="h1" text={title} loop={false} typingSpeed={34} className="mt-2 break-words text-2xl font-semibold tracking-tight sm:text-3xl" />
           <p className="mt-2 max-w-2xl text-sm leading-relaxed text-muted-foreground">{subtitle}</p>
         </div>
         {actions && <div className="flex flex-wrap items-center gap-2">{actions}</div>}
