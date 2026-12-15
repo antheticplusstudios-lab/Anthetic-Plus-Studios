@@ -1,4 +1,4 @@
-import type { CSSProperties } from "react";
+import type { CSSProperties, ReactElement } from "react";
 
 export interface LineSpiralProps {
   colors?: string[];
@@ -32,6 +32,6 @@ export interface LineSpiralProps {
   style?: CSSProperties;
 }
 
-declare function LineSpiral(props: LineSpiralProps): JSX.Element;
+declare function LineSpiral(props: LineSpiralProps): ReactElement;
 
 export default LineSpiral;
