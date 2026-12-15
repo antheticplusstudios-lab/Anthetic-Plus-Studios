@@ -179,19 +179,28 @@ function Index() {
     {
       label: t("INTELLIGENCE", "বুদ্ধিমত্তা"),
       title: t("Analytics that tell the story", "ডেটা অ্যানালিটিক্স"),
-      description: t("Turn activity and conversations into clear business signals.", "কার্যক্রম ও কথোপকথনকে স্পষ্ট ব্যবসায়িক তথ্যে রূপান্তর করুন।"),
+      description: t(
+        "Turn activity and conversations into clear business signals.",
+        "কার্যক্রম ও কথোপকথনকে স্পষ্ট ব্যবসায়িক তথ্যে রূপান্তর করুন।",
+      ),
       visual: "analytics",
     },
     {
       label: t("CONTROL", "নিয়ন্ত্রণ"),
       title: t("One operational dashboard", "একটি অপারেশনাল ড্যাশবোর্ড"),
-      description: t("See usage, performance and the systems that run your business.", "ব্যবহার, পারফরম্যান্স এবং আপনার ব্যবসার সিস্টেমগুলো এক জায়গায় দেখুন।"),
+      description: t(
+        "See usage, performance and the systems that run your business.",
+        "ব্যবহার, পারফরম্যান্স এবং আপনার ব্যবসার সিস্টেমগুলো এক জায়গায় দেখুন।",
+      ),
       visual: "dashboard",
     },
     {
       label: t("TEAMWORK", "টিমওয়ার্ক"),
       title: t("Human and AI collaboration", "মানুষ ও AI-এর সমন্বয়"),
-      description: t("Keep people in control with clear handoffs and shared context.", "স্পষ্ট হ্যান্ডঅফ ও শেয়ার করা তথ্যের মাধ্যমে মানুষকে নিয়ন্ত্রণে রাখুন।"),
+      description: t(
+        "Keep people in control with clear handoffs and shared context.",
+        "স্পষ্ট হ্যান্ডঅফ ও শেয়ার করা তথ্যের মাধ্যমে মানুষকে নিয়ন্ত্রণে রাখুন।",
+      ),
       visual: "collaboration",
       colSpan: 2,
       rowSpan: 2,
@@ -199,7 +208,10 @@ function Index() {
     {
       label: t("WORKFLOWS", "ওয়ার্কফ্লো"),
       title: t("Automations that keep moving", "নিরবচ্ছিন্ন অটোমেশন"),
-      description: t("Connect triggers, actions and checks into repeatable workflows.", "ট্রিগার, অ্যাকশন ও যাচাইকে পুনরাবৃত্তিযোগ্য ওয়ার্কফ্লোতে যুক্ত করুন।"),
+      description: t(
+        "Connect triggers, actions and checks into repeatable workflows.",
+        "ট্রিগার, অ্যাকশন ও যাচাইকে পুনরাবৃত্তিযোগ্য ওয়ার্কফ্লোতে যুক্ত করুন।",
+      ),
       visual: "automation",
       colSpan: 2,
       rowSpan: 2,
@@ -207,13 +219,19 @@ function Index() {
     {
       label: t("ECOSYSTEM", "ইকোসিস্টেম"),
       title: t("Your tools, connected", "আপনার সব টুল সংযুক্ত"),
-      description: t("Bring the services your team already uses into one flow.", "আপনার টিমের ব্যবহৃত সার্ভিসগুলোকে একটি প্রবাহে আনুন।"),
+      description: t(
+        "Bring the services your team already uses into one flow.",
+        "আপনার টিমের ব্যবহৃত সার্ভিসগুলোকে একটি প্রবাহে আনুন।",
+      ),
       visual: "integration",
     },
     {
       label: t("PROTECTION", "সুরক্ষা"),
       title: t("Security built into the system", "সিস্টেমে অন্তর্নির্মিত নিরাপত্তা"),
-      description: t("Keep access and customer data protected by design.", "শুরু থেকেই অ্যাক্সেস ও গ্রাহকের তথ্য সুরক্ষিত রাখুন।"),
+      description: t(
+        "Keep access and customer data protected by design.",
+        "শুরু থেকেই অ্যাক্সেস ও গ্রাহকের তথ্য সুরক্ষিত রাখুন।",
+      ),
       visual: "security",
     },
   ];
@@ -245,10 +263,16 @@ function Index() {
             <div className="mx-auto mb-10 max-w-3xl text-center">
               <span className="eyebrow">{t("THE AUTUMIC PLATFORM", "AUTUMIC প্ল্যাটফর্ম")}</span>
               <h2 className="h-section mt-4">
-                {t("Everything your operation needs, working together.", "আপনার অপারেশনের প্রয়োজনীয় সবকিছু, একসাথে কাজ করছে।")}
+                {t(
+                  "Everything your operation needs, working together.",
+                  "আপনার অপারেশনের প্রয়োজনীয় সবকিছু, একসাথে কাজ করছে।",
+                )}
               </h2>
               <p className="lead mx-auto mt-4 max-w-2xl">
-                {t("Explore the intelligence, workflows, integrations and safeguards behind every Autumic system.", "প্রতিটি Autumic সিস্টেমের পেছনের বুদ্ধিমত্তা, ওয়ার্কফ্লো, ইন্টিগ্রেশন ও নিরাপত্তা দেখুন।")}
+                {t(
+                  "Explore the intelligence, workflows, integrations and safeguards behind every Autumic system.",
+                  "প্রতিটি Autumic সিস্টেমের পেছনের বুদ্ধিমত্তা, ওয়ার্কফ্লো, ইন্টিগ্রেশন ও নিরাপত্তা দেখুন।",
+                )}
               </p>
             </div>
             <MagicBento

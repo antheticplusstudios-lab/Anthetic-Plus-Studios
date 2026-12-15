@@ -216,8 +216,16 @@ export function HomeHero() {
             <span className="h-1.5 w-1.5 rounded-full bg-success" />{" "}
             {t("AI automation company", "AI অটোমেশন কোম্পানি")}
           </span>
-          <div className="mx-auto mt-5 w-full max-w-[760px] lg:mx-0" aria-label="Autumic — Intelligent systems. Exceptional operations.">
-            <h1 className="sr-only">{t("Autumic — Intelligent systems. Exceptional operations.", "Autumic — বুদ্ধিমান সিস্টেম। অসাধারণ কার্যক্রম।")}</h1>
+          <div
+            className="mx-auto mt-5 w-full max-w-[760px] lg:mx-0"
+            aria-label="Autumic — Intelligent systems. Exceptional operations."
+          >
+            <h1 className="sr-only">
+              {t(
+                "Autumic — Intelligent systems. Exceptional operations.",
+                "Autumic — বুদ্ধিমান সিস্টেম। অসাধারণ কার্যক্রম।",
+              )}
+            </h1>
             <div className="h-[190px] w-full sm:h-[230px] lg:h-[210px]">
               <TechText
                 text="AUTUMIC"
@@ -237,7 +245,10 @@ export function HomeHero() {
               />
             </div>
             <p className="mx-auto mt-1 max-w-xl text-balance text-2xl font-semibold leading-tight tracking-tight text-white sm:text-3xl lg:mx-0 lg:text-4xl">
-              {t("Intelligent systems. Exceptional operations.", "বুদ্ধিমান সিস্টেম। অসাধারণ কার্যক্রম।")}
+              {t(
+                "Intelligent systems. Exceptional operations.",
+                "বুদ্ধিমান সিস্টেম। অসাধারণ কার্যক্রম।",
+              )}
             </p>
           </div>
           <p className="lead mx-auto mt-5 max-w-lg lg:mx-0">
