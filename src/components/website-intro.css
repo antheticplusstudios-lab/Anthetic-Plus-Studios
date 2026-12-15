@@ -1,0 +1,228 @@
+.autumic-intro {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  isolation: isolate;
+  color: #f5f5f7;
+  background:
+    radial-gradient(ellipse 58% 48% at 50% 48%, rgba(65, 70, 82, 0.2), transparent 72%),
+    #050608;
+  animation: autumic-intro-in 420ms cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+
+.autumic-intro.is-exiting {
+  animation: autumic-intro-out 420ms cubic-bezier(0.4, 0, 1, 1) both;
+}
+
+.autumic-intro__grain {
+  position: absolute;
+  inset: -50%;
+  z-index: -1;
+  pointer-events: none;
+  opacity: 0.12;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.2'/%3E%3C/svg%3E");
+  transform: translate3d(0, 0, 0);
+}
+
+.autumic-intro__light {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: min(72vw, 760px);
+  height: 1px;
+  opacity: 0;
+  background: linear-gradient(90deg, transparent, rgba(235, 240, 255, 0.9), transparent);
+  box-shadow: 0 0 24px 2px rgba(205, 216, 245, 0.24);
+  transform: translate(-50%, -50%) scaleX(0.05);
+  animation: autumic-intro-beam 1.25s 180ms cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+
+.autumic-intro__content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 20px;
+  width: min(90vw, 680px);
+  transform: translateY(-2vh);
+}
+
+.autumic-intro__identity {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(14px, 3vw, 28px);
+  width: 100%;
+}
+
+.autumic-intro__symbol {
+  display: block;
+  width: clamp(104px, 17vw, 166px);
+  height: auto;
+  max-height: 82px;
+  object-fit: contain;
+  opacity: 0;
+  filter: drop-shadow(0 0 22px rgba(225, 232, 255, 0.2));
+  transform: translateX(34px) scale(1.22);
+  animation: autumic-intro-symbol 1.05s 380ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.autumic-intro__divider {
+  display: block;
+  width: 1px;
+  height: clamp(30px, 5vw, 48px);
+  background: linear-gradient(transparent, rgba(230, 233, 242, 0.7), transparent);
+  opacity: 0;
+  transform: scaleY(0.2);
+  animation: autumic-intro-divider 520ms 1.05s ease-out forwards;
+}
+
+.autumic-intro__wordmark {
+  display: block;
+  width: clamp(150px, 27vw, 280px);
+  height: auto;
+  opacity: 0;
+  clip-path: inset(0 100% 0 0);
+  transform: translateX(-20px);
+  animation: autumic-intro-wordmark 1s 980ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.autumic-intro__tagline {
+  margin: 0;
+  color: rgba(218, 222, 233, 0.68);
+  font-size: clamp(9px, 1.2vw, 11px);
+  font-weight: 600;
+  letter-spacing: 0.42em;
+  line-height: 1;
+  opacity: 0;
+  transform: translateY(9px);
+  animation: autumic-intro-tagline 760ms 1.72s cubic-bezier(0.2, 0.7, 0.2, 1) forwards;
+}
+
+.autumic-intro__footer {
+  position: absolute;
+  right: max(24px, env(safe-area-inset-right));
+  bottom: max(28px, env(safe-area-inset-bottom));
+  left: max(24px, env(safe-area-inset-left));
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(10px, 2vw, 22px);
+  color: rgba(188, 194, 208, 0.38);
+  font-size: 8px;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  white-space: nowrap;
+  opacity: 0;
+  animation: autumic-intro-footer 500ms 2.05s ease-out forwards;
+}
+
+.autumic-intro__progress {
+  display: block;
+  width: clamp(44px, 9vw, 90px);
+  height: 1px;
+  overflow: hidden;
+  background: rgba(255, 255, 255, 0.15);
+}
+
+.autumic-intro__progress i {
+  display: block;
+  width: 100%;
+  height: 100%;
+  background: rgba(236, 240, 250, 0.85);
+  transform: scaleX(0);
+  transform-origin: left center;
+  animation: autumic-intro-progress 3.35s 180ms linear both;
+}
+
+.autumic-intro__skip {
+  position: absolute;
+  top: max(24px, env(safe-area-inset-top));
+  right: max(24px, env(safe-area-inset-right));
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 40px;
+  padding: 0 13px;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  border-radius: 999px;
+  color: rgba(245, 246, 250, 0.72);
+  background: rgba(255, 255, 255, 0.045);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  backdrop-filter: blur(12px);
+  transition: color 180ms ease, border-color 180ms ease, background 180ms ease;
+  animation: autumic-intro-footer 500ms 1.2s ease-out both;
+}
+
+.autumic-intro__skip:hover {
+  border-color: rgba(255, 255, 255, 0.34);
+  color: #fff;
+  background: rgba(255, 255, 255, 0.09);
+}
+
+.autumic-intro__skip:focus-visible {
+  outline: 2px solid #dce3f5;
+  outline-offset: 4px;
+}
+
+@keyframes autumic-intro-out {
+  to { opacity: 0; filter: blur(5px); }
+}
+
+@keyframes autumic-intro-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes autumic-intro-beam {
+  0% { opacity: 0; transform: translate(-50%, -50%) scaleX(0.05); }
+  35% { opacity: 0.9; }
+  100% { opacity: 0.22; transform: translate(-50%, -50%) scaleX(1); }
+}
+
+@keyframes autumic-intro-symbol {
+  0% { opacity: 0; transform: translateX(34px) scale(1.22); filter: blur(8px) drop-shadow(0 0 22px rgba(225, 232, 255, 0.2)); }
+  65% { opacity: 1; }
+  100% { opacity: 1; transform: translateX(0) scale(1); filter: blur(0) drop-shadow(0 0 22px rgba(225, 232, 255, 0.2)); }
+}
+
+@keyframes autumic-intro-divider {
+  to { opacity: 1; transform: scaleY(1); }
+}
+
+@keyframes autumic-intro-wordmark {
+  0% { opacity: 0; clip-path: inset(0 100% 0 0); transform: translateX(-20px); }
+  100% { opacity: 1; clip-path: inset(0 0 0 0); transform: translateX(0); }
+}
+
+@keyframes autumic-intro-tagline {
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes autumic-intro-footer {
+  to { opacity: 1; }
+}
+
+@keyframes autumic-intro-progress {
+  to { transform: scaleX(1); }
+}
+
+@media (max-width: 520px) {
+  .autumic-intro__identity { gap: 12px; }
+  .autumic-intro__symbol { width: clamp(82px, 22vw, 112px); }
+  .autumic-intro__wordmark { width: clamp(132px, 38vw, 188px); }
+  .autumic-intro__footer { font-size: 6px; letter-spacing: 0.12em; }
+  .autumic-intro__tagline { letter-spacing: 0.28em; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .autumic-intro,
+  .autumic-intro * {
+    animation: none !important;
+    transition: none !important;
+  }
+}

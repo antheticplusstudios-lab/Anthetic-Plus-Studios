@@ -20,6 +20,7 @@ import { Toaster } from "@/components/ui/sonner";
 import { LangProvider } from "@/lib/i18n";
 import { PageTransition } from "@/components/motion";
 import { WhatsAppFloat } from "@/components/whatsapp-float";
+import { WebsiteIntro } from "@/components/website-intro";
 
 function NotFoundComponent() {
   return (
@@ -152,6 +153,7 @@ function RootComponent() {
           <PageTransition>
             <Outlet />
           </PageTransition>
+          <WebsiteIntro />
         </MaintenanceGate>
         <Toaster position="top-right" richColors closeButton />
         <WhatsAppFloat />
