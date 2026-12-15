@@ -189,6 +189,29 @@
   color-scheme: dark;
 }
 
+/* Keep the homepage hero's original palette and all animation styling intact. */
+:root:not(.dark):not(.midnight) .home-hero {
+  --primary: oklch(0.55 0.21 262);
+  --primary-foreground: oklch(0.99 0.005 255);
+  --accent: oklch(0.93 0.04 255);
+  --accent-foreground: oklch(0.35 0.15 262);
+  --violet-soft: oklch(0.94 0.024 262);
+  --ring: oklch(0.53 0.186 262 / 62%);
+  --electric: oklch(0.62 0.2 255);
+  --hero-glow: radial-gradient(ellipse 62% 72% at 72% 32%, oklch(0.62 0.2 255 / 12%), transparent 76%), linear-gradient(180deg, oklch(0.965 0.016 255), oklch(0.985 0.008 255));
+}
+.dark .home-hero,
+.midnight .home-hero {
+  --primary: oklch(0.68 0.17 258);
+  --primary-foreground: oklch(0.15 0.04 265);
+  --accent: oklch(0.28 0.07 262);
+  --accent-foreground: oklch(0.94 0.018 262);
+  --violet-soft: var(--accent);
+  --ring: oklch(0.78 0.217 262 / 68%);
+  --electric: oklch(0.72 0.16 252);
+  --hero-glow: radial-gradient(ellipse 66% 80% at 75% 32%, oklch(0.72 0.16 252 / 15%), transparent 76%), linear-gradient(180deg, oklch(0.18 0.04 265), oklch(0.15 0.035 265));
+}
+
 @layer base {
   * {
     border-color: var(--color-border);
@@ -662,10 +685,6 @@
   }
 }
 
-/* Neutral monochrome surfaces for the marketing site. React Bits visuals retain their own authored palettes. */
-:root {
-  --marketing-neutral: 1;
-}
 /* ---------- AntheticPlus marketing system ---------- */
 @utility container-page {
   margin-inline: auto;
