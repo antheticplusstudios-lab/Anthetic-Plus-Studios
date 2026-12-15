@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { useRouterState } from "@tanstack/react-router";
 import "./website-intro.css";
+import LineSpiral from "./LineSpiral";
 
 const INTRO_DURATION = 7800;
 const INTRO_EXIT_DURATION = 850;
@@ -17,8 +18,24 @@ export function WebsiteIntro() {
   const pathname = useRouterState({ select: (state) => state.location.pathname });
   const [visible, setVisible] = useState(() => isPublicPage(pathname));
   const [exiting, setExiting] = useState(false);
+  const [lightMode, setLightMode] = useState(false);
   const timerRef = useRef<number | null>(null);
   const exitTimerRef = useRef<number | null>(null);
+
+  useEffect(() => {
+    const root = document.documentElement;
+    const syncTheme = () => {
+      const theme = root.getAttribute("data-theme") || root.getAttribute("data-color-scheme");
+      const explicitLight = root.classList.contains("light") || theme === "light";
+      const explicitDark = root.classList.contains("dark") || theme === "dark";
+      const scheme = window.getComputedStyle(root).colorScheme;
+      setLightMode(explicitLight || (!explicitDark && scheme === "light"));
+    };
+    syncTheme();
+    const observer = new MutationObserver(syncTheme);
+    observer.observe(root, { attributes: true, attributeFilter: ["class", "data-theme", "data-color-scheme", "style"] });
+    return () => observer.disconnect();
+  }, []);
 
   useEffect(() => {
     if (!isPublicPage(pathname)) {
@@ -102,6 +119,28 @@ export function WebsiteIntro() {
       aria-label="Autumic introduction"
     >
       <div className="autumic-intro__ambient" aria-hidden="true" />
+      <div className="autumic-intro__spiral" aria-hidden="true">
+        <LineSpiral
+          colors={["#e7f3ff", "#70b7ff", "#3979ff"]}
+          lines={6}
+          layers={3}
+          twist={1.05}
+          speed={0.72}
+          spin={0.16}
+          streaks={0.48}
+          glow={0.52}
+          brightness={0.82}
+          blur={0.22}
+          fade={0.34}
+          opacity={0.78}
+          mouseInteraction
+          mouseStrength={0.72}
+          clickBurst
+          lightMode={lightMode}
+          paused={!visible || exiting}
+          dpr={1.25}
+        />
+      </div>
       <div className="autumic-intro__grid" aria-hidden="true" />
       <div className="autumic-intro__particles" aria-hidden="true">
         {Array.from({ length: 18 }, (_, index) => (
