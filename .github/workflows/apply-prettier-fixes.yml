@@ -1,0 +1,48 @@
+name: Apply Prettier fixes
+
+on:
+  push:
+    branches:
+      - fix/quality-checks-dec-2026
+
+permissions:
+  contents: write
+
+jobs:
+  format:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: fix/quality-checks-dec-2026
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22.13.0
+          cache: npm
+      - run: npm ci --no-audit --no-fund
+      - name: Format lint-failing files
+        run: |
+          npx prettier --write \
+            'src/components/CardSwap.tsx' \
+            'src/components/TextType.tsx' \
+            'src/components/admin-ui.tsx' \
+            'src/components/home/front-office.tsx' \
+            'src/components/page-shell.tsx' \
+            'src/routes/_authenticated.dashboard.automations.$id.tsx' \
+            'src/routes/_authenticated.dashboard.automations.index.tsx' \
+            'src/routes/_authenticated.dashboard.index.tsx' \
+            'src/routes/_authenticated.dashboard.orders.tsx' \
+            'src/routes/_authenticated.dashboard.payments.tsx' \
+            'src/routes/_authenticated.dashboard.profile.tsx' \
+            'src/routes/assistant.tsx' \
+            'src/routes/security.tsx' \
+            'src/routes/status.tsx'
+      - name: Commit formatting fixes
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          if ! git diff --quiet; then
+            git add src
+            git commit -m "fix: apply Prettier formatting to lint failures"
+            git push
+          fi
