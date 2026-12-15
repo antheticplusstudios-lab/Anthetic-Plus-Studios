@@ -18,7 +18,6 @@ import {
   Zap,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { SpecularButton } from "@/components/SpecularButton";
 import { AiOrb, type AiOrbState } from "@/components/assistant/ai-orb";
 import { getAssistantConfig } from "@/lib/assistant-agent.functions";
 import { useAssistantSession, type ChatEntry } from "@/assistant/use-assistant-session";
@@ -258,41 +257,29 @@ export function HomeHero() {
               "আমরা তৈরি করি এমন AI কর্মী, যারা ২৪/৭ গ্রাহকের উত্তর দেয়, বিক্রয় বাড়াতে সহায়তা করে এবং ব্যবসার কাজ স্বয়ংক্রিয় করে।",
             )}
           </p>
-          <div className="mt-8 flex flex-wrap justify-center gap-3 lg:justify-start">
-            <SpecularButton
+          <div className="mx-auto mt-8 flex w-full max-w-[340px] flex-col items-stretch gap-3 lg:mx-0 lg:w-auto lg:max-w-none lg:flex-row lg:items-center">
+            <Button
               asChild
-              size="lg"
-              radius={18}
-              tintOpacity={0.07}
-              textColor="#ffffff"
-              lineColor="#ffffff"
-              baseColor="#737373"
-              intensity={1}
-              idleIntensity={0.3}
-              followMouse
-              proximity={250}
-              className="min-h-12"
+              variant="hero"
+              size="xl"
+              className="h-14 w-full rounded-xl px-5 text-[15px] font-semibold shadow-glow lg:w-auto lg:px-6"
             >
-              <Link to="/contact">
-                {t("Book a free consultation", "বিনামূল্যে পরামর্শ নিন")} <ArrowRight />
+              <Link to="/contact" className="flex-nowrap whitespace-nowrap">
+                {t("Book a free consultation", "বিনামূল্যে পরামর্শ নিন")}
+                <ArrowRight className="ml-1 h-4 w-4" />
               </Link>
-            </SpecularButton>
-            <SpecularButton
+            </Button>
+            <Button
               asChild
-              size="lg"
-              radius={18}
-              tintOpacity={0.025}
-              textColor="#ffffff"
-              lineColor="#ffffff"
-              baseColor="#525252"
-              intensity={0.8}
-              idleIntensity={0.22}
-              className="min-h-12"
+              variant="outline"
+              size="xl"
+              className="h-14 w-full rounded-xl border-white/15 bg-white/[0.045] px-5 text-[15px] font-semibold text-white/90 shadow-none backdrop-blur-sm hover:border-white/25 hover:bg-white/[0.09] hover:text-white lg:w-auto lg:px-6"
             >
-              <Link to="/automations">
-                <PlayCircle /> {t("Explore solutions", "সমাধানগুলো দেখুন")}
+              <Link to="/automations" className="flex-nowrap whitespace-nowrap">
+                <PlayCircle className="mr-1 h-4 w-4" />
+                {t("Explore solutions", "সমাধানগুলো দেখুন")}
               </Link>
-            </SpecularButton>
+            </Button>
           </div>
           <ul className="mt-10 grid grid-cols-2 gap-4 text-left sm:grid-cols-4 lg:grid-cols-2">
             {HIGHLIGHTS.map((h) => (
