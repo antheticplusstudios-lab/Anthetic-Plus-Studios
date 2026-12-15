@@ -105,7 +105,10 @@ function StatusPage() {
         <Reveal className="relative mx-auto max-w-4xl">
           <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
             <div>
-              <h1 className="flex items-center gap-2 text-3xl font-black tracking-tight"><Activity className="h-6 w-6 text-primary" />{" "}<TextType as="span" text={t("System status", "সিস্টেমের অবস্থা")} loop={false} typingSpeed={34} /></h1>
+              <h1 className="flex items-center gap-2 text-3xl font-black tracking-tight">
+                <Activity className="h-6 w-6 text-primary" />
+                <TextType as="span" text={t("System status", "সিস্টেমের অবস্থা")} loop={false} typingSpeed={34} />
+              </h1>
               <p className="mt-2 text-muted-foreground">
                 {allOk
                   ? t("All systems operational.", "সব সিস্টেম সচল রয়েছে।")
