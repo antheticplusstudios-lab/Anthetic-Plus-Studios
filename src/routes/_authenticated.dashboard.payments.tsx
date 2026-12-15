@@ -2,6 +2,7 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { CircleAlert, Clock, CreditCard, RefreshCw } from "lucide-react";
 import { useState } from "react";
 import { Button } from "@/components/ui/button";
+import TextType from "@/components/TextType";
 import { ReactivationModal } from "@/components/reactivation-modal";
 import { useInstances, useMyPayments } from "@/hooks/use-portal";
 import { automations } from "@/lib/automations";
