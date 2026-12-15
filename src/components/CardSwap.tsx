@@ -14,12 +14,7 @@ import {
   type ReactNode,
 } from "react";
 import { HugeiconsIcon } from "@hugeicons/react";
-import {
-  BeachIcon,
-  BridgeIcon,
-  CloudIcon,
-  SunsetIcon,
-} from "@hugeicons/core-free-icons";
+import { BeachIcon, BridgeIcon, CloudIcon, SunsetIcon } from "@hugeicons/core-free-icons";
 import "./CardSwap.css";
 
 export type CardSwapItem = {
@@ -67,9 +62,7 @@ export const Card = forwardRef<
 >(({ children, className = "", customClass = "" }, ref) => (
   <div
     ref={ref}
-    className={["card-swap-card", customClass, className]
-      .filter(Boolean)
-      .join(" ")}
+    className={["card-swap-card", customClass, className].filter(Boolean).join(" ")}
   >
     {children}
     <span className="card-swap-card-rim" aria-hidden="true" />
@@ -84,18 +77,12 @@ function ItemCard({ item }: { item: CardSwapItem }) {
         {(item.icon || item.title) && (
           <div className="card-swap-head">
             {item.icon && <span className="card-swap-icon">{item.icon}</span>}
-            {item.title && (
-              <span className="card-swap-title">{item.title}</span>
-            )}
+            {item.title && <span className="card-swap-title">{item.title}</span>}
           </div>
         )}
         {item.image && (
           <div className="card-swap-media">
-            <img
-              src={item.image}
-              alt={item.alt ?? item.title ?? ""}
-              draggable={false}
-            />
+            <img src={item.image} alt={item.alt ?? item.title ?? ""} draggable={false} />
           </div>
         )}
         {(item.description || item.features?.length || item.href) && (
@@ -176,10 +163,7 @@ const CardSwap = forwardRef<CardSwapHandle, Props>(function CardSwap(
   },
   ref,
 ) {
-  const customCards = useMemo(
-    () => Children.toArray(children).filter(isValidElement),
-    [children],
-  );
+  const customCards = useMemo(() => Children.toArray(children).filter(isValidElement), [children]);
   const cards = useMemo(
     () =>
       customCards.length
@@ -214,11 +198,7 @@ const CardSwap = forwardRef<CardSwapHandle, Props>(function CardSwap(
     [count, onChange],
   );
 
-  useImperativeHandle(
-    ref,
-    () => ({ next: () => move(1), prev: () => move(-1) }),
-    [move],
-  );
+  useImperativeHandle(ref, () => ({ next: () => move(1), prev: () => move(-1) }), [move]);
 
   useEffect(() => {
     if (!autoplay || paused || drag || count < 2) return;
@@ -226,10 +206,7 @@ const CardSwap = forwardRef<CardSwapHandle, Props>(function CardSwap(
     return () => window.clearTimeout(timer);
   }, [active, autoplay, count, delay, drag, move, paused]);
 
-  const handlePointerDown = (
-    event: React.PointerEvent<HTMLDivElement>,
-    index: number,
-  ) => {
+  const handlePointerDown = (event: React.PointerEvent<HTMLDivElement>, index: number) => {
     if (!draggable || index !== active || event.button > 0) return;
     startRef.current = { x: event.clientX, y: event.clientY };
     event.currentTarget.setPointerCapture(event.pointerId);
