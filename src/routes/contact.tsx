@@ -13,6 +13,7 @@ import { Label } from "@/components/ui/label";
 import { CONTACT_TOPICS, contactSchema } from "@/lib/contact-schema";
 import { submitContact, type ContactResult } from "@/lib/contact.functions";
 import TextType from "@/components/TextType";
+import TextType from "@/components/TextType";
 
 export const Route = createFileRoute("/contact")({
   head: () => ({
