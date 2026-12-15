@@ -13,6 +13,7 @@ import {
 import { SiteHeader } from "@/components/site-header";
 import { SiteFooter } from "@/components/site-footer";
 import TextType from "@/components/TextType";
+import TextType from "@/components/TextType";
 import { LiftCard, Reveal, StaggerGroup, StaggerItem } from "@/components/motion";
 import { Hero3D } from "@/components/hero-3d";
 
