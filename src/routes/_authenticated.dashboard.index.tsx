@@ -56,7 +56,13 @@ function DashboardOverview() {
           day: "numeric",
         })}
       </p>
-      <TextType as="h1" text={`Welcome back${profile?.company_name ? `, ${profile.company_name}` : ""}.`} loop={false} typingSpeed={34} className="mt-2 text-3xl font-extrabold sm:text-4xl" />
+      <TextType
+        as="h1"
+        text={`Welcome back${profile?.company_name ? `, ${profile.company_name}` : ""}.`}
+        loop={false}
+        typingSpeed={34}
+        className="mt-2 text-3xl font-extrabold sm:text-4xl"
+      />
       <p className="mt-2 text-muted-foreground">
         Your automations at a glance. Tap “Manage” on any one to change settings, view chats or get
         help.
