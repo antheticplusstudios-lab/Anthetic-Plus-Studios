@@ -52,7 +52,7 @@ export function Reveal({
   delay = 0,
   y = 22,
   className,
-  once = true,
+  once = false,
 }: {
   children: ReactNode;
   delay?: number;
@@ -94,7 +94,7 @@ export function StaggerGroup({ children, className }: { children: ReactNode; cla
       variants={stagger}
       initial="hidden"
       whileInView="show"
-      viewport={{ once: true, margin: "-70px" }}
+      viewport={{ once: false, margin: "-70px" }}
     >
       {children}
     </motion.div>
